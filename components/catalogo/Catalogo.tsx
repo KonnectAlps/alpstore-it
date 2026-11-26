@@ -53,7 +53,7 @@ export function Catalogo({ schede, opzioni, paginaIniziale }: { schede: Scheda[]
           <button type="button" className="btn btn-ghost btn-filo mt-6" onClick={() => cambiaFiltri(NESSUNO)}>Azzera i filtri</button>
         </div>
       ) : (
-        <ul className="mt-6 grid grid-cols-2 gap-gutter tablet:mt-12 desktop:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-gutter tablet:mt-12 desktop:grid-cols-3">
           {visibili.map((s) => <CardProdotto key={s.id} scheda={s} />)}
         </ul>
       )}

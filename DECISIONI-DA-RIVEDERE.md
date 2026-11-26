@@ -6,12 +6,12 @@ Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto
 
 - Le card del catalogo hanno «Aggiungi».
 - La card dei cavi ha «Scegli la lunghezza». Se un cavo è nella selezione, la card mostra lo stato e non «Rimuovi».
+- Da 1024 px il catalogo ha 3 card per riga invece delle 4 del wireframe (richiesta di Ruggi, 26/11). Sotto restano 2. Una pagina da 12 prodotti passa da 3 a 4 righe. Vale anche per le viste per ambito.
 
 ## Differenze rispetto ai disegni
 
 - Nelle schede su mobile, l'etichetta dell'ambito dei servizi sta sopra il titolo e non di fianco: i nomi per esteso non ci stanno.
 - Card strette su mobile: etichetta con iniziale maiuscola e angoli da 12 px; «Video-sorveglianza» può andare a capo.
-- A 1024 px l'etichetta «Videosorveglianza e accessi» nelle card va su due righe.
 - Stato della paginazione: «Pagina 1 di 5 · 57 prodotti» non sta nello spazio disegnato. Su schermi stretti va sopra i comandi; su mobile si legge «1 di 5».
 - Le tendine dei filtri sono più larghe che nel disegno.
 - Pannello filtri su mobile: scelta singola con pulsanti rotondi (il disegno mostra caselle multiple).
