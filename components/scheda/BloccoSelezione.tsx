@@ -68,13 +68,13 @@ export function BloccoSelezione({ id }: { id: string }) {
         {prezzo !== null && <span className="text-small text-muted">Prezzo di listino</span>}
       </p>
 
-      <div className="mt-4 flex flex-col items-stretch gap-4 tablet:flex-row tablet:flex-wrap tablet:items-end tablet:gap-x-6">
+      <div className="mt-4 flex flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-end tablet:gap-x-6">
         <label className="block">
           <span className="etichetta mb-1 block">Pezzi</span>
           <input type="number" inputMode="numeric" min={1} max={PEZZI_MASSIMI} value={pezzi}
             onChange={(e) => setPezzi(e.target.value)} onBlur={() => setPezzi(String(numero()))} className="campo tabular w-[90px]" />
         </label>
-        <button type="submit" className="btn btn-primario tablet:max-w-[340px] tablet:grow tablet:basis-[300px]" disabled={daScegliere}
+        <button type="submit" className="btn btn-primario" disabled={daScegliere}
           aria-describedby={daScegliere ? 'scegli-lunghezza' : undefined}>
           Aggiungi alla selezione
           <Freccia />

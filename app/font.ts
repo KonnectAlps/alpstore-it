@@ -7,6 +7,8 @@ export const roboto = localFont({
     { path: '../node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2', weight: '400', style: 'normal' },
     { path: '../node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2', weight: '500', style: 'normal' },
     { path: '../node_modules/@fontsource/roboto/files/roboto-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    // 700 serve solo ai pulsanti (vedi .btn in globals.css)
+    { path: '../node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2', weight: '700', style: 'normal' },
   ],
   variable: '--font-roboto',
   display: 'swap',

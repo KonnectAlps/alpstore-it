@@ -43,9 +43,9 @@ export function CardProdotto({ scheda }: { scheda: Scheda }) {
         <p className="flex min-h-7 items-center gap-2 text-small">
           {pezzi > 0 && (<><Check size={16} strokeWidth={1.5} aria-hidden="true" className="flex-none" />Nella selezione · {pezziTesto(pezzi)}</>)}
         </p>
-        <div className="flex flex-col items-stretch gap-2 tablet:flex-row tablet:flex-wrap tablet:items-center">
+        <div className="flex flex-col items-start gap-2 tablet:flex-row tablet:flex-wrap tablet:items-center">
           {conVarianti ? (
-            <Link href={href} className="btn btn-bordo btn-sm">
+            <Link href={href} className="btn btn-bordo btn-sm btn-lungo">
               Scegli la lunghezza<span className="sr-only"> di {scheda.nome}</span>
               <Freccia />
             </Link>

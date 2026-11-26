@@ -121,7 +121,7 @@ export function Pillola() {
                     </Link>
                   </p>
                 )}
-                <Link href="/selezione/" className="btn btn-primario mt-6 !flex w-full">Rivedi e invia<Freccia /></Link>
+                <Link href="/selezione/" className="btn btn-primario mt-6 !flex w-fit">Rivedi e invia<Freccia /></Link>
               </>
             )}
           </div>

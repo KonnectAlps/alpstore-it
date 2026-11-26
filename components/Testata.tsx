@@ -62,7 +62,7 @@ export function Testata({ accediUrl }: { accediUrl: string }) {
           </nav>
           <div className="ml-auto flex items-center gap-3 large:col-span-3 large:justify-end">
             <LinkEsterno href={accediUrl} className="hidden min-h-target items-center gap-2 px-2 font-medium underline-offset-8 hover:underline desktop:inline-flex">Accedi</LinkEsterno>
-            <Link href="/configuratore/" className="btn btn-primario !hidden tablet:!inline-flex tablet:min-w-[198px]">Configura ora<Freccia /></Link>
+            <Link href="/configuratore/" className="btn btn-primario !hidden tablet:!inline-flex">Configura ora<Freccia /></Link>
             <button ref={pulsante} type="button" onClick={() => setAperto((a) => !a)}
               aria-expanded={aperto} aria-controls="menu-mobile"
               className="relative flex size-10 items-center justify-center rounded-field bg-surface-light before:absolute before:-inset-1 tablet:size-12 desktop:hidden">
@@ -75,7 +75,7 @@ export function Testata({ accediUrl }: { accediUrl: string }) {
       <div id="menu-mobile" hidden={!aperto}
         className="fixed inset-x-0 bottom-0 top-[65px] overflow-y-auto bg-paper tablet:top-[73px] desktop:hidden">
         <div className="contenitore pb-12 pt-4">
-          <Link href="/configuratore/" onClick={() => setAperto(false)} className="btn btn-primario !flex w-full tablet:!hidden">Configura ora<Freccia /></Link>
+          <Link href="/configuratore/" onClick={() => setAperto(false)} className="btn btn-primario !flex w-fit tablet:!hidden">Configura ora<Freccia /></Link>
           <nav aria-label="Menu" className="mt-6 tablet:mt-0">
             <ul>
               {VOCI.map((v) => (

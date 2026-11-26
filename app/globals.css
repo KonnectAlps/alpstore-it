@@ -26,12 +26,15 @@
   .etichetta { font-weight: 500; font-size: var(--text-small); line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; }
 
   /* Bottoni: stessi valori dei pulsanti di KonnectAlps (app/globals.css del loro sito).
-     Due soli tipi: verde pieno e con bordo. Misura grande (testo 20 px) e piccola (14 px). */
+     Due soli tipi: verde pieno e con bordo. Misura grande (testo 20 px) e piccola (14 px).
+     Sono larghi quanto il contenuto.
+     Spessore 700: il CSS di KonnectAlps dichiara 600, ma il sito carica Roboto solo in
+     400, 500 e 700, quindi il browser disegna il testo dei pulsanti a 700. */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     min-height: var(--control-h-mobile); padding: 8px 20px;
     border: 1px solid transparent; border-radius: var(--radius-button);
-    font-weight: 600; font-size: 1.25rem; line-height: 1.5; text-align: center; white-space: nowrap; cursor: pointer;
+    font-weight: 700; font-size: 1.25rem; line-height: 1.5; text-align: center; white-space: nowrap; cursor: pointer;
     transition: opacity 0.3s ease-in-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease-in-out;
   }
   .btn:has(.btn-icona) { padding: 8px 10px 8px 20px; }
@@ -125,9 +128,13 @@
     .card-prodotto .chip { text-transform: none; letter-spacing: 0; border-radius: var(--radius-field); padding-inline: 8px; }
   }
   /* Bottoni dentro le card: possono andare a capo */
-  .card-prodotto .btn { white-space: normal; line-height: 1.25; }
-  /* Su mobile la card è larga circa 112-130 px: margini interni ridotti per tenere la freccia */
+  .card-prodotto .btn { white-space: normal; line-height: 1.25; max-width: 100%; }
+  /* «Scegli la lunghezza» va su due righe: su mobile ha bisogno di margini ridotti */
   @media (max-width: 639px) {
+    .card-prodotto .btn.btn-lungo:has(.btn-icona) { gap: 6px; padding-inline: 10px 6px; }
+  }
+  /* Sotto 390 px la card lascia circa 112 px: margini interni ridotti per tenere la freccia */
+  @media (max-width: 389px) {
     .card-prodotto .btn { gap: 6px; padding-inline: 8px; }
     .card-prodotto .btn:has(.btn-icona) { padding-inline: 10px 6px; }
   }

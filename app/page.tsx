@@ -33,8 +33,8 @@ export default function Home() {
         <div className="desktop:col-span-5">
           <p className="max-w-[52ch] text-lead">Catalogo di KonnectAlps: scegli apparati e servizi, componi la selezione, invia la richiesta. Ti ricontattiamo; il sito non incassa nulla.</p>
           <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
-            <Link href="/configuratore/" className="btn btn-primario w-full tablet:w-auto tablet:min-w-[204px]">Configura ora<Freccia /></Link>
-            <Link href="/prodotti/" className="btn btn-bordo w-full tablet:w-auto">Sfoglia i prodotti<Freccia /></Link>
+            <Link href="/configuratore/" className="btn btn-primario">Configura ora<Freccia /></Link>
+            <Link href="/prodotti/" className="btn btn-bordo">Sfoglia i prodotti<Freccia /></Link>
           </div>
         </div>
       </section>

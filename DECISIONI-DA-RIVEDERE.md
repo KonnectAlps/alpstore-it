@@ -27,7 +27,9 @@ Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni preced
 
 ## Pulsanti come KonnectAlps
 
-Richiesta di Ruggi del 26/11: pulsanti verdi e secondari uguali a quelli di KonnectAlps, con i secondari con il bordo e non «ghost». Valori copiati dal codice di KonnectAlps (`components/ui/button.tsx`, `app/globals.css`): angoli 16 px, Roboto 600, bordo 1 px, freccia in un tondo pieno, al passaggio del mouse ingrandimento e rotazione della freccia. Lo stile sta in `app/globals.css` (`.btn`, `.btn-primario`, `.btn-bordo`, `.btn-sm`); la freccia in `components/ui/Freccia.tsx`.
+Richiesta di Ruggi del 26/11: pulsanti verdi e secondari uguali a quelli di KonnectAlps, con i secondari con il bordo e non «ghost». Valori copiati dal codice di KonnectAlps (`components/ui/button.tsx`, `app/globals.css`) e confrontati in Chrome headless con il loro CSS compilato: angoli 16 px, bordo 1 px, larghezza pari al contenuto (anche su mobile), freccia in un tondo pieno, al passaggio del mouse ingrandimento e rotazione della freccia. Lo stile sta in `app/globals.css` (`.btn`, `.btn-primario`, `.btn-bordo`, `.btn-sm`); la freccia in `components/ui/Freccia.tsx`.
+
+**Spessore del testo 700, non 600.** Il loro CSS dichiara 600, ma il sito carica Roboto solo in 400, 500 e 700: il browser disegna i pulsanti a 700. AlpStore usa 700 per avere lo stesso aspetto e carica un file di font in più. Per tornare a 600 basta `font-weight` in `.btn`. Se KonnectAlps caricherà il 600, andrà ricontrollato.
 
 **Cosa contraddice:** il design system dice «nessun bordo sui componenti» e prevede il secondario «ghost». `DESIGN-SYSTEM.md` non è stato modificato: **va aggiornato.**
 
@@ -41,9 +43,10 @@ Scelte mie, da confermare:
 - **Focus non copiato:** resta quello di AlpStore. L'anello verde di KonnectAlps sul bianco ha un contrasto di circa 1,3:1.
 - Pulsante non attivo: sbiadito al 50%, ma resta raggiungibile da tastiera dove serve leggere il motivo.
 - Con «movimento ridotto» attivo non ci sono ingrandimenti né rotazioni.
-- Nelle card su mobile i margini interni sono ridotti. Sotto 390 px «Mostra n prodotti» nel pannello filtri usa testo da 16 px.
+- Eccezioni per lo spazio: sotto 390 px le card hanno margini interni ridotti e «Mostra n prodotti» usa testo da 16 px; sotto 640 px «Scegli la lunghezza» va su due righe con margini ridotti.
+- I pulsanti piccoli senza freccia sono alti 44 px (su KonnectAlps circa 39) per il tocco.
 - Non sono pulsanti e non cambiano: filtri a pillola, numeri di pagina, schede degli ambiti, menu, pillola della selezione, scelta della lunghezza dei cavi.
-- In Home e nella pagina 404 i due pulsanti vanno su due righe se non ci stanno (per esempio a 1024 px); su mobile sono larghi quanto la pagina.
+- In Home e nella pagina 404 i due pulsanti vanno su due righe se non ci stanno.
 
 ## Differenze rispetto ai disegni
 

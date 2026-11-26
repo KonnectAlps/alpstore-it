@@ -12,8 +12,8 @@ export default function NonTrovata() {
         L&apos;indirizzo non esiste o la pagina è stata spostata. Torna al catalogo o scrivici: ti aiutiamo a trovare quello che cerchi.
       </p>
       <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
-        <Link href="/prodotti/" className="btn btn-primario w-full tablet:w-auto tablet:min-w-[204px]">Vai ai prodotti<Freccia /></Link>
-        <Link href="/contatti/" className="btn btn-bordo w-full tablet:w-auto">Scrivi al team<Freccia /></Link>
+        <Link href="/prodotti/" className="btn btn-primario">Vai ai prodotti<Freccia /></Link>
+        <Link href="/contatti/" className="btn btn-bordo">Scrivi al team<Freccia /></Link>
       </div>
     </div>
   );

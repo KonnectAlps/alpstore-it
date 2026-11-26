@@ -139,7 +139,7 @@ function PannelloFiltri({ filtri, opzioni, schede, cambia }: { filtri: Filtri; o
         </div>
         <div className="filetto flex flex-none items-center justify-between gap-3 border-t px-6 py-3 max-[389px]:px-4">
           <button type="button" className="btn btn-bordo btn-sm" onClick={() => setBozza(NESSUNO)}>Azzera</button>
-          <button type="button" className="btn btn-primario min-w-0 max-w-[300px] flex-1 max-[389px]:text-[1rem]" onClick={() => { cambia(bozza); chiudi(); }}>
+          <button type="button" className="btn btn-primario max-[389px]:text-[1rem]" onClick={() => { cambia(bozza); chiudi(); }}>
             {quanti === 1 ? 'Mostra 1 prodotto' : `Mostra ${quanti} prodotti`}
             <Freccia />
           </button>
