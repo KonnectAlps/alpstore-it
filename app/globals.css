@@ -54,6 +54,9 @@
   .btn-sm { min-height: var(--target-min); min-width: var(--target-min); gap: 8px; font-size: var(--text-small); }
   .btn-sm .btn-icona { width: 26px; height: 26px; }
 
+  /* Etichette lunghe: sotto i 640 px possono andare a capo */
+  @media (max-width: 639px) { .btn-a-capo { white-space: normal; line-height: 1.25; max-width: 100%; text-align: left; } }
+
   @media (min-width: 1024px) {
     .btn:not(:disabled, [aria-disabled="true"]):hover { transform: scale(1.05); }
     .btn:not(:disabled, [aria-disabled="true"]):active { transform: scale(0.97); }
@@ -183,3 +186,50 @@
 
 /* Con la pillola in pagina, l'elemento raggiunto con la tastiera non deve finirci sotto. */
 html:has(button[aria-controls="pannello-selezione"]) { scroll-padding-bottom: 88px; }
+
+/* Testi legali completi: solo spaziature e gerarchia, il testo non si tocca.
+   Fuori dai layer perché la regola dei titoli nei token non è in un layer. */
+.testo-legale { overflow-wrap: break-word; }
+.testo-legale p, .testo-legale ul, .testo-legale ol, .testo-legale table { margin-top: 1rem; }
+.testo-legale h2 {
+  font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  font-weight: 600; font-size: 1.25rem; line-height: 1.35; margin-top: 2.5rem;
+}
+.testo-legale section[id], .testo-legale h2[id] { scroll-margin-top: 96px; }
+.testo-legale ul { list-style: disc; padding-left: 1.25rem; }
+.testo-legale ol { list-style: decimal; padding-left: 2rem; }
+.testo-legale li { margin-top: 0.5rem; }
+.testo-legale a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.testo-legale strong { font-weight: 600; }
+.testo-legale code { font-family: inherit; font-weight: 500; }
+.testo-legale table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.testo-legale th, .testo-legale td { text-align: left; vertical-align: top; padding: 0.625rem 0.75rem 0.625rem 0; border-bottom: 1px solid var(--hairline-light); }
+.testo-legale th { font-weight: 600; }
+.testo-legale nav { margin-top: 2rem; border-block: 1px solid var(--hairline-light); padding-block: 1rem; }
+.testo-legale nav p { margin: 0; font-weight: 600; font-size: var(--text-small); letter-spacing: 0.06em; }
+.testo-legale nav ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+.testo-legale nav li { margin: 0; }
+.testo-legale nav a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: 400; }
+
+/* Corpo degli articoli. Fuori dai layer per lo stesso motivo dei testi legali. */
+.testo-articolo { overflow-wrap: break-word; }
+.testo-articolo > * + * { margin-top: 1rem; }
+.testo-articolo > :first-child { margin-top: 0; }
+.testo-articolo h2 {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", system-ui, sans-serif;
+  font-weight: 700; font-size: var(--text-h4); line-height: 1.2; margin-top: 2.5rem; scroll-margin-top: 96px;
+}
+.testo-articolo > h2:first-child { margin-top: 0; }
+.testo-articolo ul { list-style: disc; padding-left: 1.25rem; }
+.testo-articolo ol { list-style: decimal; padding-left: 2rem; }
+.testo-articolo li + li { margin-top: 0.5rem; }
+.testo-articolo a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.testo-articolo strong { font-weight: 600; }
+.testo-articolo code { font-family: inherit; font-weight: 500; }
+.testo-articolo table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.testo-articolo caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+.testo-articolo th, .testo-articolo td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--hairline-light); }
+.testo-articolo th { font-weight: 600; }
+.testo-articolo .parametri th { width: 9.5rem; font-weight: 500; }
+.testo-articolo .parametri tbody tr:first-child > * { border-top: 1px solid var(--hairline-light); }
+@media (max-width: 639px) { .testo-articolo .parametri th { width: 7.5rem; padding-right: 0.75rem; } }

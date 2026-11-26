@@ -1,6 +1,6 @@
 # Decisioni da rivedere
 
-Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 2.
+Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 3.
 
 ## Già approvate da Ruggi
 
@@ -112,6 +112,34 @@ Scelte mie, da confermare:
 **Testi scritti da me in fase 2:** «Canone mensile», «Canone annuale», «Pezzi», «Per {prodotto}» e gli annunci per i lettori di schermo («Selezione sostituita.», «… rimosso dalla selezione.», «Codice QR che riapre la selezione», «Periodo del canone di … per …», «Voci della richiesta inviata»), oltre alle frasi del documento. I testi dei moduli, degli errori, di Selezione, Richiesta inviata, Contatti, Servizi e viste per ambito vengono dai lotti. Per gli errori valgono le versioni corte del lotto 2, che sostituiscono quelle del lotto 1.
 
 **Nero:** nella pagina Servizi, in «Prima della consegna», il livello decorativo con il colore tenue della connettività (giallo) risulta molto acceso.
+
+## Fase 3: proposte mie, da approvare
+
+**Documenti e condizioni**
+
+- I tre testi legali completi hanno una pagina propria (`/documenti/…/`), raggiunta con «Testo completo». La Carta dei servizi apre il PDF con «Testo completo (PDF)».
+- I testi sono quelli del vecchio sito, confrontati carattere per carattere. Ho tolto solo le tre etichette decorative sopra i titoli. Ho dato un titolo di blocco all'indice e aggiornato i collegamenti ai PDF e alle pagine.
+- Il titolo della pagina è il titolo originale del documento. Le pagine dei testi non hanno una descrizione per i motori di ricerca: non esiste nei contenuti.
+
+**Esempi**
+
+- Ordine dell'indice come nel lotto 2. La Home non cambia.
+- «Prodotti usati»: etichetta dell'ambito e nome; per i servizi c'è «Vedi i servizi», i prodotti a catalogo sono collegati alla scheda, le voci generiche sono solo testo.
+- «Quattro» nella descrizione della pagina è calcolato dal numero dei file.
+
+**Articoli e guide**
+
+- Un file Markdown per articolo in `content/articoli/`, con i dati in cima. Nel testo sono ammessi paragrafi, titoli `##`, elenchi, tabelle, grassetto, corsivo e link. HTML, immagini nel testo e citazioni fermano la build.
+- Componente aggiunto per leggere il Markdown: `marked` 18.2.1 (licenza MIT, nessuna dipendenza). Ho scelto questa versione invece della 18.3.0, uscita da due giorni.
+- I parametri dei router sono tabelle «voce, valore», con le etichette «Linea IoT» e «Linea 5G» **aggiunte da me**. I modelli a cui si riferiscono le righe, annotati nel lotto 3, non sono pubblicati.
+- Il sommario si crea dai titoli `##`.
+- Riquadro a lato: «Prodotti citati» se l'articolo collega prodotti, altrimenti «Citati nell'articolo» con i servizi.
+- Copertine: **non ritagliate**. Il disegno prevede una fascia larga e bassa (3,5:1), che taglierebbe le scritte. Su desktop l'immagine è intera con due fasce ai lati; sotto 1024 px è in 16:9.
+- Il testo alternativo viene dal nome del file. Ho rinominato le tre copertine perché il nome le descriva. Anche nell'indice il testo alternativo è quello del file.
+- Nell'indice ogni riquadro ha un solo link, il pulsante: il resto non è cliccabile.
+- Il filtro per categoria funziona nel browser, senza indirizzi separati. Si vedono solo le categorie con almeno un articolo.
+- Ordine: dal più recente; le guide senza data in fondo, in ordine di titolo.
+- Le guide celle frigo ed energia aprono il configuratore con il caso già scelto (approvato da Ruggi il 26/11, ma non disegnato).
 
 ## Da decidere nelle fasi successive
 

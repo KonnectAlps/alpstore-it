@@ -1,8 +1,25 @@
 {
-  "ordine": 4,
+  "ordine": 2,
   "inHome": false,
   "stato": "In corso",
   "ambito": "iot",
   "titoloScheda": "Impianti in zona di confine, senza roaming",
-  "testoScheda": "Per una società elettrica: connettività IoT solo sulle reti italiane, per evitare costi di roaming, con rete privata e allarmi."
+  "testoScheda": "Per una società elettrica: connettività IoT solo sulle reti italiane, per evitare costi di roaming, con rete privata e allarmi.",
+  "testoElenco": "Per una società elettrica: connettività IoT solo sulle reti italiane, per evitare costi di roaming, con rete privata e allarmi.",
+  "introduzione": "Una società elettrica con impianti in una valle alpina vicino al confine porta i dati di cabine e centraline al suo centro di controllo. Progetto in corso: il cliente sarà indicato a lavori conclusi.",
+  "situazione": "Cabine e centraline sono lontane dalla rete fissa. Vicino al confine un apparato può agganciarsi a una rete estera e generare costi di roaming. I dati dell'impianto non devono passare su internet.",
+  "soluzione": "La connettività IoT è limitata alle reti italiane: dove il segnale manca l'apparato resta senza servizio, ma senza costi. Si misura la copertura nel punto esatto e, dove serve, si punta un'antenna direzionale sulla cella italiana. I dati viaggiano su un APN dedicato o su una VPN gestita. Un allarme avvisa se un impianto cambia rete o va offline.",
+  "prodottiUsati": [
+    {
+      "nome": "Router industriali con porte seriali"
+    },
+    {
+      "servizio": "connettivita-iot"
+    },
+    {
+      "servizio": "vpn-gestita"
+    }
+  ],
+  "titoloPagina": "IoT senza roaming per impianti di confine · AlpStore",
+  "descrizionePagina": "Connettività IoT solo sulle reti italiane per cabine e centraline vicino al confine, con rete privata e allarmi. Progetto in corso."
 }

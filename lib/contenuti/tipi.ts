@@ -38,6 +38,25 @@ export interface Recapiti {
 export interface Esempio {
   slug: string; ordine: number; inHome: boolean; stato: 'Concluso' | 'In corso';
   ambito: string; titoloScheda: string; testoScheda: string;
+  /** Testo del riquadro nella pagina «Esempi di soluzione» (più lungo di quello in Home). */
+  testoElenco: string; introduzione: string; situazione: string; soluzione: string;
+  prodottiUsati: ({ nome: string } | { servizio: string } | { prodotto: string })[];
+  titoloPagina: string; descrizionePagina: string;
+}
+export interface Documento {
+  id: string; voceIndice: string; titolo: string; riassunto: string;
+  testoCompleto:
+    | { tipo: 'pagina'; file: string; titolo: string; html: string }
+    | { tipo: 'pdf'; file: string };
+}
+export interface Articolo {
+  slug: string; titolo: string; categoria: 'guide' | 'approfondimenti'; ambito: string;
+  /** null finché la data di pubblicazione non è scritta nel file. */
+  data: string | null; dataIso: string | null;
+  estratto: string; introduzione: string; copertina: string | null;
+  titoloPagina: string; descrizionePagina: string; notaFinale: string | null; configuratore: string | null;
+  collegati: { tipo: 'prodotto' | 'servizio'; id: string }[];
+  html: string; sezioni: { id: string; testo: string }[];
 }
 export interface Contenuti {
   prodotti: Prodotto[];
@@ -49,4 +68,6 @@ export interface Contenuti {
   impostazioni: { compatibilitaDedotteAttive: boolean };
   esempi: Esempio[];
   vociSpeciali: VoceSpeciale[];
+  documenti: Documento[];
+  articoli: Articolo[];
 }

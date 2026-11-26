@@ -1,0 +1,45 @@
+[
+  {
+    "id": "privacy",
+    "voceIndice": "Privacy",
+    "titolo": "Informativa privacy",
+    "riassunto": "L'informativa spiega come KonnectAlps S.r.l., titolare del trattamento, usa i dati di chi visita il sito, dei clienti e delle persone che lavorano per loro. Elenca i dati trattati: contatto, fiscali, identificazione del rappresentante, tecnici dei servizi, aree riservate e navigazione. Dice perché si trattano (contratto, obblighi di legge, sicurezza, consenso per le comunicazioni commerciali e le statistiche), per quanto tempo si conservano e quali diritti si hanno. I dati delle carte di pagamento non vengono trattati. Per le questioni di privacy si scrive a privacy@konnectalps.it. Ultimo aggiornamento: 25/10/2026.",
+    "testoCompleto": {
+      "tipo": "pagina",
+      "file": "privacy.html",
+      "titolo": "Informativa privacy e cookie"
+    }
+  },
+  {
+    "id": "condizioni-generali",
+    "voceIndice": "Condizioni generali",
+    "titolo": "Condizioni generali",
+    "riassunto": "Le condizioni generali regolano i servizi di comunicazione elettronica di KonnectAlps, di cui AlpStore è un marchio. Il contratto è a tempo indeterminato e senza durata minima, salvo che la proposta indichi diversamente. Il cliente può recedere in ogni momento con 30 giorni di preavviso; KonnectAlps con 60. Il testo spiega come si conclude il contratto e si attiva il servizio, che cosa spetta al cliente, quando il servizio può essere sospeso, come si fatturano i canoni e come si presentano i reclami. Versione del 7 novembre 2026.",
+    "testoCompleto": {
+      "tipo": "pagina",
+      "file": "condizioni-generali.html",
+      "titolo": "Condizioni generali di contratto"
+    }
+  },
+  {
+    "id": "condizioni-connettivita",
+    "voceIndice": "Condizioni di connettività",
+    "titolo": "Condizioni di connettività",
+    "riassunto": "Queste condizioni regolano le linee dati incluse negli apparati e nei progetti AlpStore: connettività IoT 4G e NB-IoT e connessione 5G. Sono linee per soli dati, senza chiamate né SMS, e funzionano solo sulle reti italiane. Si usano su apparati forniti o approvati da KonnectAlps e per le esigenze dell'azienda. Prima dell'attivazione servono i dati dell'azienda e del legale rappresentante. Ogni linea ha un costo di attivazione e un canone mensile; oltre il volume incluso la linea non si blocca e il traffico in più si paga a consumo. Il servizio usa reti di operatori terzi: copertura e velocità non sono garantite. Revisione 7 dell'8 novembre 2026.",
+    "testoCompleto": {
+      "tipo": "pagina",
+      "file": "condizioni-connettivita.html",
+      "titolo": "Condizioni d'uso delle linee IoT e della Connessione 5G"
+    }
+  },
+  {
+    "id": "carta-dei-servizi",
+    "voceIndice": "Carta dei servizi",
+    "titolo": "Carta dei servizi",
+    "riassunto": "La carta dei servizi dice che cosa KonnectAlps si impegna a garantire ai clienti: i principi, la qualità del servizio (continuità, regolarità, tempi di ripristino), l'assistenza, i reclami, i rimborsi e gli indennizzi. Va letta insieme alle condizioni generali. Per reclami e segnalazioni risponde il Servizio Clienti di KonnectAlps, al +39 0471 840048, nei giorni feriali dalle 8.30 alle 19.30. Ultimo aggiornamento: 17 settembre 2025.",
+    "testoCompleto": {
+      "tipo": "pdf",
+      "file": "carta-dei-servizi-konnectalps.pdf"
+    }
+  }
+]

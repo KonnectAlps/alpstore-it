@@ -17,15 +17,19 @@ export function contenuti(): Contenuti {
 
 export interface Immagine { alt: string; larghezza: number; altezza: number; versioni: { w: number; url: string }[] }
 
-export function immagineProdotto(p: Prodotto): Immagine | null {
-  if (!p.immagine) return null;
-  let manifesto: Record<string, Immagine>;
-  try { manifesto = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.generato', 'immagini.json'), 'utf8')); }
-  catch { return null; }
-  const voce = manifesto[`prodotti/${p.immagine}`];
-  if (!voce) return null;
-  return { ...voce, alt: p.testoAlternativo ?? voce.alt };
+function dalManifesto(chiave: string): Immagine | null {
+  try {
+    const manifesto: Record<string, Immagine> = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.generato', 'immagini.json'), 'utf8'));
+    return manifesto[chiave] ?? null;
+  } catch { return null; }
 }
+
+export function immagineProdotto(p: Prodotto): Immagine | null {
+  const voce = p.immagine ? dalManifesto(`prodotti/${p.immagine}`) : null;
+  return voce && { ...voce, alt: p.testoAlternativo ?? voce.alt };
+}
+
+export const immagineArticolo = (copertina: string | null) => (copertina ? dalManifesto(`articoli/${copertina}`) : null);
 
 const confronta = new Intl.Collator('it', { numeric: true, sensitivity: 'base' }).compare;
 

@@ -1,8 +1,22 @@
 {
-  "ordine": 2,
+  "ordine": 3,
   "inHome": true,
   "stato": "In corso",
   "ambito": "iot",
   "titoloScheda": "Accesso remoto agli impianti con VPN gestita",
-  "testoScheda": "Per un'azienda di servizi: router configurati e rete privata."
+  "testoScheda": "Per un'azienda di servizi: router configurati e rete privata.",
+  "testoElenco": "Per un'azienda di servizi: router configurati e rete privata, per raggiungere gli impianti da remoto senza esporli su internet.",
+  "introduzione": "Un'azienda di servizi deve raggiungere da remoto gli apparati dei suoi impianti, collegati in rete mobile, senza esporli su internet. Progetto in corso: il cliente sarà indicato a lavori conclusi.",
+  "situazione": "Sulle reti mobili normali gli apparati non sono raggiungibili da fuori. I tecnici devono intervenire senza andare sul posto, e ogni impianto va configurato e seguito allo stesso modo.",
+  "soluzione": "Router Teltonika configurati e collaudati da noi prima della consegna. La VPN gestita rende gli impianti raggiungibili solo dalla rete dell'azienda, mai da internet, e ogni impianto ha un indirizzo dedicato che non cambia. Consumi, stato e allarmi di ogni impianto sono nel portale.",
+  "prodottiUsati": [
+    {
+      "nome": "Router Teltonika"
+    },
+    {
+      "servizio": "vpn-gestita"
+    }
+  ],
+  "titoloPagina": "Accesso remoto agli impianti con VPN gestita · AlpStore",
+  "descrizionePagina": "Router configurati e VPN gestita per raggiungere gli impianti dalla rete aziendale, senza esporli su internet. Progetto in corso."
 }

@@ -1,6 +1,6 @@
 # Da verificare
 
-Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 2.
+Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 3.
 
 ## Decide Ruggi
 
@@ -15,6 +15,9 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 2.
 | Il registro scrive «Zte MC889», mentre il filtro mostra la marca «ZTE» | catalogo, scheda |
 | Nomi dei pulsanti: l'aggiornamento del 26/11 nella mappatura dice «Invia richiesta» e «Stampa il riepilogo»; testi, disegni e regola dell'etichetta unica dicono «Invia la richiesta» e «Scarica il documento». Il sito usa i secondi. «Scarica il documento» però apre la finestra di stampa: non scarica subito un file | Selezione, Richiesta inviata, Contatti |
 | «Messaggio» è obbligatorio quando non c'è una selezione? Ora no: si può inviare il modulo di Contatti senza messaggio | Contatti |
+| **Copertine dei tre articoli già pubblicati.** Contengono testo disegnato nell'immagine: i titoli vecchi, la parola «SIM» (una anche «NB-IoT»), il verde menta, il carattere mono e il marchio del vecchio sito. Accanto si legge un titolo diverso. Proposta: rifarle senza testo prima di mostrare il sito al titolare. Ora non sono ritagliate. Le tre guide non hanno copertina: segnaposto, da produrre | Articoli |
+| Il fornitore del filtro DNS (FlashStart) è nominato nell'articolo sulla sede, ma non nel servizio «DNS protetto»: decidere se nominarlo anche lì | articolo, Servizi, schede |
+| La descrizione per i motori di ricerca dice «Quattro esempi reali», ma tre sono in corso | Esempi |
 
 ## Titolare
 
@@ -39,6 +42,15 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 2.
 | File ufficiale del logo AlpStore: ora è scritto in testo e l'icona della scheda del browser è vuota | testata, piè di pagina |
 | Testo dell'avviso per controllo accessi e localizzatori: ora c'è un segnaposto | tre schede |
 | Titolo breve («ruolo») per il titolo di pagina: presente solo per G6 Bullet e RUT276 | titoli delle schede |
+| **Informativa privacy: la pagina e il suo PDF non dicono la stessa cosa.** La pagina dice «alpstore.it non usa cookie». Il PDF collegato (stessa data, 25/10/2026, con alpstore.it in copertina) contiene una Cookie Policy per «i nostri siti», con il banner dei cookie e Google Analytics 4. Testi pubblicati come sono. Chiude: titolare e consulente | Informativa privacy |
+| La pagina dell'informativa cita un collegamento per prenotare una chiamata (Calendly) e un assistente vocale sul sito: il nuovo sito non ha nessuno dei due | Informativa privacy |
+| I quattro riassunti sono nuovi e vanno rivisti insieme | Documenti e condizioni |
+| I PDF «condizioni d'uso (AS-01)» e «modulo d'ordine (AS-02)» restano scaricabili? | Condizioni di connettività |
+| Guide celle frigo ed energia: la data si scrive il giorno della pubblicazione (campo `data`). Fino ad allora si legge «[Data di pubblicazione]» | Articoli |
+| Guide e articoli si pubblicano solo dopo la conferma dei contenuti (affermazioni operative, pool fino a 1 TB, avvisi, prezzo oltre soglia) | Articoli |
+| Guida IP statico: data (26/11/2026), percorsi e passaggi tecnici, avviso all'80%, configurazione prima della consegna inclusa nel servizio, nome e sede del server VPN, catalogo e compatibilità dei tre router citati | guida IP statico |
+| Guida celle frigo: sensori e gateway reggono il caso (alimentazione e invio degli allarmi)? | guida celle frigo |
+| Esempi: prodotti e servizi usati in ciascuno; modello dei router e dettagli dell'impianto; elenco dei punti vendita; se i clienti degli esempi in corso si possono citare per tipo; se sciogliere la sigla «APN» | Esempi |
 
 ## Consulente legale
 
@@ -48,11 +60,11 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 2.
 | Si può togliere l'avviso sui prodotti SuperLink? | schede SuperLink |
 | L'IVA dei canoni non è dichiarata, ma la nota «IVA esclusa» sotto i subtotali può sembrare riferita anche a loro | pannello della selezione |
 | Condizioni di connettività valide solo con partita IVA, mentre il modulo accetta anche enti con il solo codice fiscale | modulo di Selezione e di Contatti |
-| L'informativa privacy parla di cookie, statistiche Google e Sanity, ma non della memoria del browser né della posta | privacy (fase 3) |
-| Condizioni: tra gli usi di Connessione 5G c'è il backup, mentre il sito ha due servizi distinti. Da controllare anche CG-NAT, IP statico pubblico, APN privato con VPN, il traffico extra a 3 €/GB + IVA con blocco solo su richiesta scritta, che il riassunto dei documenti omette | documenti (fase 3) |
-| Manca la risposta sulla durata del contratto | servizi, documenti |
+| L'informativa privacy non parla della selezione salvata nella memoria del browser, né del servizio che invierà le richieste. Tra i fornitori cita Google («solo con consenso») e Sanity: controllare che valga per questo sito | Informativa privacy |
+| Informativa privacy, paragrafo 10: l'elenco dei diritti è un unico paragrafo con i trattini, come nell'originale. Non è stato riformattato | Informativa privacy |
+| Condizioni: tra gli usi di Connessione 5G c'è il backup, mentre il sito ha due servizi distinti. Da controllare anche CG-NAT, IP statico pubblico, APN privato con VPN, il traffico extra a 3 €/GB + IVA con blocco solo su richiesta scritta, che il riassunto dei documenti omette | documenti |
+| Manca la risposta sulla durata del contratto | Servizi, Documenti |
 | I tre vincoli di «Prima della consegna» nella pagina Servizi riassumono le condizioni: confrontarli con il testo integrale | Servizi |
-| Il consenso rimanda all'informativa privacy, che per ora è una pagina in preparazione: il link arriva a un segnaposto fino alla fase 3 | modulo |
 
 ## Controlli tecnici ancora da fare
 
@@ -67,5 +79,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 2.
 | Il link e il QR del documento puntano all'indirizzo da cui si stampa. Creati in locale (`localhost`) non funzionano da un telefono o da un altro computer | pubblicazione |
 | Vista Cybersecurity: titolo, testo e descrizione non esistono nei contenuti. Oggi non ci sono prodotti, quindi la vista non viene creata | quando arriva il primo prodotto |
 | Regola «più apparati, pool di traffico» (fino a 1 TB) | configuratore, fase 4 |
-| Tono e affermazioni assolute nei vecchi articoli | fase 3 |
+| Guida IP statico: le sigle PAP, CHAP e L2TP non sono sciolte. Il lotto 3 lo chiede, ma il suo testo non le scioglie e non ho scritto le definizioni | quando si rivede il testo |
+| Il configuratore deve leggere `?esempio=` e `?caso=` dai pulsanti di esempi e guide | configuratore, fase 4 |
+| Caso «Celle frigo»: decidere se mostrare la riga «da valutare con un tecnico» per l'alimentazione di riserva | configuratore, fase 4 |
 | Prova sul Mac, su Safari e Firefox, con un lettore di schermo, su telefoni veri e con la finestra di stampa di una stampante vera: **non eseguite** | prima della consegna |

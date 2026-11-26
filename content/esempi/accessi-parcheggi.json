@@ -1,8 +1,22 @@
 {
-  "ordine": 3,
+  "ordine": 4,
   "inHome": true,
   "stato": "In corso",
   "ambito": "iot",
   "titoloScheda": "Accessi e parcheggi di enti pubblici",
-  "testoScheda": "Per un installatore di impianti: router dentro timbratori e casse."
+  "testoScheda": "Per un installatore di impianti: router dentro timbratori e casse.",
+  "testoElenco": "Per un installatore di impianti: router e modem dentro timbratori, colonnine e casse, collegati a una rete privata.",
+  "introduzione": "Un installatore di controllo accessi, timbratori e impianti per parcheggi, attivo presso molti enti pubblici, collega gli impianti con noi. Progetto in corso: il cliente sarà indicato a lavori conclusi.",
+  "situazione": "Collegare gli impianti alla rete di un ente richiede autorizzazioni e tempi lunghi. Parcheggi, sbarre e casse automatiche sono all'aperto, lontani dalla rete fissa, e gli impianti da seguire sono decine, ognuno in un posto diverso.",
+  "soluzione": "Router e modem compatti, configurati da noi e montati dentro timbratori, colonnine e casse. Gli impianti parlano solo con i server dell'azienda, senza modifiche alla rete dell'ente. Stato, consumi e allarmi di ogni impianto sono nel portale.",
+  "prodottiUsati": [
+    {
+      "nome": "Router e modem compatti"
+    },
+    {
+      "servizio": "connettivita-iot"
+    }
+  ],
+  "titoloPagina": "Connettività per accessi e parcheggi di enti · AlpStore",
+  "descrizionePagina": "Router e modem compatti dentro timbratori, colonnine e casse, collegati a una rete privata. Progetto in corso per enti pubblici."
 }

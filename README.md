@@ -2,9 +2,9 @@
 
 Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non invia richieste e tutte le pagine sono escluse dai motori di ricerca.
 
-**Stato:** fase 2, flussi. Sono complete Home, catalogo e viste per ambito, schede prodotto, Servizi, Selezione e richiesta, Richiesta inviata e Contatti. Documenti, esempi, articoli e guide arrivano nella fase 3, il configuratore nella fase 4: fino ad allora mostrano il testo «Pagina in preparazione».
+**Stato:** fase 3, contenuti. Sono complete tutte le pagine tranne il configuratore, che arriva nella fase 4 e fino ad allora mostra il testo «Pagina in preparazione».
 
-`GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva quando ci sono anche gli articoli.
+`GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva prima della verifica finale.
 
 ## Comandi sul Mac
 
@@ -30,6 +30,8 @@ Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
 3. `npm run build`. **`npm run dev` da solo non basta.** In anteprima un contenuto sbagliato compare come errore nel terminale e nel browser, ma solo la build conferma che l'intero sito si compila.
 4. `git add`, `git commit`, `git push`.
 
+**Maiuscole e minuscole nei nomi dei file contano.** Il Mac di solito le ignora, un server Linux no: `Foto.jpg` e `foto.jpg` sono due file diversi. La build controlla che i nomi scritti nei contenuti siano identici a quelli dei file.
+
 ### Se anche il titolare modifica i file su GitHub
 
 - Fai sempre `git pull` prima di iniziare, e di nuovo prima del `push`.
@@ -44,8 +46,11 @@ Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
 | `content/prodotti/` | un file JSON per prodotto |
 | `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni, voci speciali della selezione (satellitare) |
 | `content/esempi/` | un file per esempio di soluzione |
-| `immagini/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
-| `lib/contenuti/leggi.mjs` | regole di controllo dei contenuti |
+| `content/articoli/` | un file Markdown per articolo o guida: i dati tra le righe `---`, sotto il testo. Il nome del file diventa l'indirizzo |
+| `content/documenti.json`, `content/testi-legali/` | elenco dei documenti con i riassunti; testi legali completi in HTML. I testi legali non si riscrivono |
+| `public/documenti/file/` | i PDF scaricabili |
+| `immagini/prodotti/`, `immagini/articoli/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
+| `lib/contenuti/` | regole di controllo dei contenuti (`leggi.mjs`, `leggi-articoli.mjs`, `controlla-html.mjs`) |
 | `scripts/importazione/` | importazione iniziale dei dati e relativo rapporto |
 | `SPECIFICHE-DA-RIVEDERE.csv` | specifiche nascoste, da controllare (si apre con Excel o Numbers). La build non lo legge e non si aggiorna da solo |
 

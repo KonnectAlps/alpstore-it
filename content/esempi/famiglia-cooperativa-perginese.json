@@ -4,5 +4,22 @@
   "stato": "Concluso",
   "ambito": "connettivita-rete",
   "titoloScheda": "Famiglia Cooperativa Perginese: backup 5G",
-  "testoScheda": "Linea 5G di riserva con IP statico e lo stesso router in ogni negozio."
+  "testoScheda": "Linea 5G di riserva con IP statico e lo stesso router in ogni negozio.",
+  "testoElenco": "Linea 5G di riserva con IP statico in ogni punto vendita, collegato al centro servizi della cooperativa. Stesso router ovunque.",
+  "introduzione": "La Famiglia Cooperativa Perginese ha punti vendita nella zona di Pergine Valsugana: Canale, Ischia, Tenna, Costasavina e Gavazzi. In ognuno c'è una linea di backup 5G con IP statico, monitorata da noi.",
+  "situazione": "In molti paesi arriva una sola fibra: se si guasta, si fermano casse, POS, ordini e telefoni. La VPN verso il centro servizi e gli accessi da remoto riconoscono il negozio dal suo indirizzo IP. Ogni punto vendita configurato a modo suo è difficile da seguire e da riparare.",
+  "soluzione": "Lo stesso router MikroTik e la stessa configurazione in ogni negozio, documentati in una scheda tecnica. La linea di backup 5G ha il suo IP statico: il router ci passa da solo se la fibra cade e torna sulla fibra quando è di nuovo disponibile, e i servizi del centro servizi continuano a trovare la sede. Ogni cambio di linea arriva al nostro monitoraggio.",
+  "prodottiUsati": [
+    {
+      "nome": "Router MikroTik"
+    },
+    {
+      "servizio": "backup-5g"
+    },
+    {
+      "servizio": "ip-statico"
+    }
+  ],
+  "titoloPagina": "Backup 5G con IP statico nei negozi · AlpStore",
+  "descrizionePagina": "Come la Famiglia Cooperativa Perginese tiene collegati i punti vendita: linea 5G di riserva con IP statico e stesso router in ogni negozio."
 }
