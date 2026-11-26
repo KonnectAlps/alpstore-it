@@ -1,0 +1,49 @@
+/* PROVA: nero prevalente con pause bianche. Si accende da lib/aspetto.ts.
+   tokens.css resta invariato: qui si scambiano i valori dei token, con colori già presenti nel design system.
+   Vale solo a schermo: la stampa resta bianca. */
+@media screen {
+  html[data-fondo="nero"] {
+    color-scheme: dark;
+    --color-paper: #111311;
+    --color-ink: #fffffa;
+    --color-surface-light: #2e3530;
+    --color-surface-light-active: color-mix(in oklab, #2e3530 80%, #fffffa);
+    --color-text-muted: #a1b2a8;
+    --color-error-text: #ff6568;
+    --color-success-text: #90fd94;
+    --hairline-light: rgb(255 255 250 / 16%);
+    --color-primary-active: color-mix(in oklab, var(--color-primary) 85%, #111311);
+    --focus-ring: 2px solid #fffffa;
+  }
+
+  /* Pausa bianca: fascia a tutta larghezza con i valori chiari di tokens.css */
+  html[data-fondo="nero"] .pausa {
+    color-scheme: light;
+    --color-paper: #ffffff;
+    --color-ink: #111311;
+    --color-surface-light: #f0f0f0;
+    --color-surface-light-active: color-mix(in oklab, #f0f0f0 85%, #111311);
+    --color-text-muted: #4a4a4a;
+    --color-error-text: #b91c1c;
+    --color-success-text: #1f6b35;
+    --hairline-light: rgb(17 19 17 / 14%);
+    --color-primary-active: color-mix(in oklab, var(--color-primary) 85%, #111311);
+    --focus-ring: 2px solid #111311;
+    color: var(--color-ink);
+    /* Un solo strato che sborda ai lati: nessun filo sul bordo e nessuno scorrimento orizzontale */
+    border-image: linear-gradient(#ffffff, #ffffff) fill 0 / / 0 100vmax;
+    margin-top: var(--section-y);
+    padding-block: var(--section-y-tight);
+  }
+  /* Le variabili cambiate sulla fascia devono arrivare anche al contorno del focus */
+  html[data-fondo="nero"] .pausa :focus-visible { outline: var(--focus-ring); }
+
+  /* Sulle etichette colorate il testo resta nero */
+  html[data-fondo="nero"] .chip:not(.chip-neutro) { color: #111311; }
+
+  /* Il piè di pagina resta nero, separato da un filetto */
+  html[data-fondo="nero"] footer.su-scuro { background: #111311; border-top: 1px solid var(--hairline-dark); }
+
+  /* Sul nero l'ombra non si vede: gli elementi flottanti passano al grigio scuro */
+  html[data-fondo="nero"] .flottante { background: #2e3530; --color-surface-light: #111311; }
+}

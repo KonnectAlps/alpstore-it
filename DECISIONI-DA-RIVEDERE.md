@@ -13,6 +13,18 @@ Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto
   - L'avviso del servizio non aggiungibile compare una volta sola, con un testo scritto da me: «Per aggiungere un servizio, aggiungi prima questo prodotto.»
   - I due titoli di sezione sono un livello più piccoli.
 
+## Prova in corso: nero prevalente con pause bianche
+
+Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni precedenti: «prevalente bianco con pause nere» e «niente tema scuro» nel perimetro del sito di prova.
+
+- Si accende e si spegne con una riga in `lib/aspetto.ts`. `tokens.css` è invariato: lo scambio dei colori sta in `styles/fondo-nero.css` e usa colori già presenti nel design system. La stampa resta bianca.
+- Il piè di pagina era già nero. Ora lo separa un filetto.
+- Nei disegni non c'erano sezioni nere da invertire, quindi **le pause bianche le ho scelte io**: «Come funziona» nella Home e «Servizi compatibili» nella scheda. Catalogo e schede senza servizi sono interamente neri.
+- Pannello e pillola della selezione sono grigio scuro, perché sul nero l'ombra non si vede.
+- Il nero è `#111311`, quello del design system, non il nero assoluto.
+- **Rischio non verificabile ora:** non ci sono ancora foto. Le foto con fondo bianco sembreranno rettangoli bianchi; gli apparati neri su sfondo trasparente si vedranno poco. Prima di approvare va provata con 3 o 4 foto vere, con diritti d'uso confermati.
+- Se approvata: aggiornare `DESIGN-SYSTEM.md` (non l'ho modificato) e ricontrollare ogni pagina nuova in nero.
+
 ## Differenze rispetto ai disegni
 
 - Nelle schede su mobile, l'etichetta dell'ambito dei servizi sta sopra il titolo e non di fianco: i nomi per esteso non ci stanno.
@@ -51,5 +63,4 @@ Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto
 ## Da decidere nelle fasi successive
 
 - Pulsanti di Selezione: «Invia la richiesta» e «Scarica il documento».
-- Pagina 404: «Vai ai prodotti» e «Scrivi al team».
 - Configuratore: «Modello scelto dal tecnico»; planimetria solo per le celle frigo; spazio in basso per la pillola; sovrapposizione fra pillola e riepilogo su desktop.

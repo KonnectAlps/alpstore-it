@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { roboto, bigShoulders } from './font';
 import './globals.css';
+import { FONDO } from '@/lib/aspetto';
 import { contenuti } from '@/lib/contenuti';
 import { catalogoPerIlBrowser } from '@/lib/contenuti/per-il-browser';
 import { ContestoCatalogo } from '@/components/ContestoCatalogo';
@@ -16,12 +17,14 @@ export const metadata: Metadata = {
   icons: { icon: 'data:,' },
 };
 
+export const viewport: Viewport = { themeColor: FONDO === 'nero' ? '#111311' : '#ffffff' };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { recapiti } = contenuti();
   return (
-    <html lang="it" className={`${roboto.variable} ${bigShoulders.variable}`}>
+    <html lang="it" data-fondo={FONDO} className={`${roboto.variable} ${bigShoulders.variable}`}>
       <body>
-        <a href="#contenuto" data-dietro-menu className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-field focus:bg-paper focus:px-4 focus:py-3 focus:shadow-float">
+        <a href="#contenuto" data-dietro-menu className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-field flottante focus:bg-paper focus:px-4 focus:py-3 focus:shadow-float">
           Vai al contenuto
         </a>
         <ContestoCatalogo dati={catalogoPerIlBrowser()}>

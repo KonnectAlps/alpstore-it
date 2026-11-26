@@ -54,13 +54,13 @@ export function Pillola() {
           <button ref={pulsante} type="button" onClick={() => setAperto((a) => !a)}
             aria-expanded={aperto} aria-controls="pannello-selezione"
             aria-label={`Selezione: ${vociTesto(r.quanteVoci)}. Apri per rivederla.`}
-            className="fixed bottom-4 right-4 z-30 flex h-12 min-w-[180px] items-center gap-3 rounded-pill bg-paper pl-4 pr-3 font-semibold shadow-float">
+            className="flottante fixed bottom-4 right-4 z-30 flex h-12 min-w-[180px] items-center gap-3 rounded-pill bg-paper pl-4 pr-3 font-semibold shadow-float">
             <ListChecks size={20} strokeWidth={1.5} aria-hidden="true" />
             <span>Selezione</span>
             <span className="tabular ml-auto flex h-7 min-w-7 items-center justify-center rounded-pill bg-ink px-2 text-small text-paper">{r.quanteVoci}</span>
           </button>
           <div ref={pannello} id="pannello-selezione" hidden={!aperto} tabIndex={-1} role="region" aria-labelledby="titolo-pannello"
-            className="fixed bottom-[76px] right-4 z-30 max-h-[calc(100dvh-160px)] w-[546px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain rounded-card bg-paper p-6 shadow-float">
+            className="flottante fixed bottom-[76px] right-4 z-30 max-h-[calc(100dvh-160px)] w-[546px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain rounded-card bg-paper p-6 shadow-float">
             <div className="flex items-baseline gap-3">
               <h2 id="titolo-pannello" className="text-h5">La selezione</h2>
               <span className="text-small text-muted">{vociTesto(r.quanteVoci)}</span>

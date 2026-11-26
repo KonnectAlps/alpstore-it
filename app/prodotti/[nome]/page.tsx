@@ -96,7 +96,7 @@ export default async function SchedaProdotto({ params }: Parametri) {
         </div>
 
         {servizi.length > 0 && (
-          <section aria-labelledby="servizi" className="pt-section">
+          <section aria-labelledby="servizi" className="pausa pt-section">
             <h2 id="servizi" className="text-h3">Servizi compatibili</h2>
             <ServiziCompatibili prodotto={p.id} servizi={servizi} />
           </section>

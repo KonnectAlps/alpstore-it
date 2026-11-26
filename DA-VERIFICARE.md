@@ -6,6 +6,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 1.
 
 | Punto | Dove |
 |---|---|
+| Nero prevalente con pause bianche: approvare o tornare al bianco. Prima va provato con foto vere (fondo bianco e fondo trasparente) | tutto il sito |
 | Il testo approvato «La selezione non è un carrello…» contiene «carrello», parola vietata dalla guida di voce. Lasciato com'è | Home, passo 2; più avanti anche Selezione |
 | Canoni: la mappatura dei wireframe vuole la somma «a partire da», i testi più recenti scrivono solo l'importo. Il sito mostra «da 9 €», perché è una somma di prezzi minimi | pannello della selezione |
 | Avviso documenti per le telecamere: usata la versione lunga. Esiste una versione più breve, senza «dell'Ispettorato del lavoro», non dichiarata come sostitutiva | schede delle telecamere |

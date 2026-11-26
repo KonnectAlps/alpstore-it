@@ -3,6 +3,7 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 @import "../styles/tokens.css";
+@import "../styles/fondo-nero.css";
 
 @layer base {
   html { scroll-padding-top: 88px; }

@@ -42,7 +42,7 @@ export default function Home() {
         <Bento />
       </section>
 
-      <section aria-labelledby="come-funziona" className="pt-section">
+      <section aria-labelledby="come-funziona" className="pausa pt-section">
         <h2 id="come-funziona" className="text-h2">Come funziona</h2>
         <ol className="mt-12 grid gap-x-gutter tablet:grid-cols-2 tablet:gap-y-12 desktop:grid-cols-4">
           {PASSI.map(([titolo, testo], i) => (

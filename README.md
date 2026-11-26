@@ -63,6 +63,10 @@ La build **non** esegue lo script. Serve solo a creare i dati di partenza e, sen
 - `"type": "module"` in `package.json` evita un avviso di Node quando legge `tailwind.config.ts`.
 - `agentRules: false` in `next.config.ts` evita che `npm run dev` crei da solo `AGENTS.md`.
 
+## Aspetto: prova in nero
+
+Il sito è ora in **nero prevalente con pause bianche**, come prova da approvare. Per tornare al bianco, in `lib/aspetto.ts` cambia `'nero'` in `'bianco'` (l'ultimo valore della riga `FONDO`) e ricompila. I colori della prova stanno in `styles/fondo-nero.css`; `styles/tokens.css` è invariato. Per rendere bianca una sezione nella versione nera si usa la classe `pausa`.
+
 ## Motori di ricerca
 
 - **Prova:** tutte le pagine hanno `noindex` e `robots.txt` blocca la scansione.
