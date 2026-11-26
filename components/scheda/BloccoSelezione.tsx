@@ -21,7 +21,7 @@ export function BloccoSelezione({ id }: { id: string }) {
   const prezzo = conVarianti ? scelta?.prezzo ?? p.prezzo : p.prezzo;
   const chiave = chiaveProdotto(id, variante);
   const voce = selezione.voci.find((v) => v.tipo === 'prodotto' && chiaveProdotto(v.id, v.variante) === chiave);
-  const quantiNella = voce?.tipo === 'prodotto' ? voce.pezzi : 0;
+  const quantiNella = !selezione.inviata && voce?.tipo === 'prodotto' ? voce.pezzi : 0;
   const rimossaQui = rimozione?.origine === 'pagina' && rimozione.chiave === chiave;
   const daScegliere = conVarianti && !scelta;
   // Se una lunghezza ha i centesimi, li mostrano tutte: «8,00 €» accanto a «3,50 €».

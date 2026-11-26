@@ -1,8 +1,9 @@
 import { ambito, contenuti, immagineProdotto, prodottiInOrdine, serviziCompatibili } from '@/lib/contenuti';
 import { type Scheda, PER_PAGINA } from './tipi';
 
-export function schedeCatalogo(): Scheda[] {
-  return prodottiInOrdine().map((p) => {
+/** Le card del catalogo: tutte, oppure quelle di un ambito principale. */
+export function schedeCatalogo(soloAmbito?: string): Scheda[] {
+  return prodottiInOrdine().filter((p) => !soloAmbito || p.ambito === soloAmbito).map((p) => {
     const a = ambito(p.ambito);
     return {
       id: p.id, slug: p.slug, nome: p.nome, marca: p.marca, tipo: p.tipo,
@@ -12,4 +13,5 @@ export function schedeCatalogo(): Scheda[] {
     };
   });
 }
-export const numeroPagine = () => Math.max(1, Math.ceil(contenuti().prodotti.length / PER_PAGINA));
+export const numeroPagine = (soloAmbito?: string) =>
+  Math.max(1, Math.ceil(contenuti().prodotti.filter((p) => !soloAmbito || p.ambito === soloAmbito).length / PER_PAGINA));

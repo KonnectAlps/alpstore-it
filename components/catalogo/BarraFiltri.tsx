@@ -58,7 +58,7 @@ export function BarraFiltri({ filtri, opzioni, schede, quanti, cambia }:
         <label className="relative flex h-11 items-center justify-center gap-2 rounded-field border border-field font-medium has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
           <ArrowUpDown size={18} strokeWidth={1.5} aria-hidden="true" />
           Disponi per
-          <select value={filtri.disponi} onChange={(e) => disponi(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
+          <select value={filtri.disponi} onChange={(e) => disponi(e.target.value)} className="absolute -inset-px cursor-pointer opacity-0">
             {DISPOSIZIONI.map(([v, t]) => <option key={v} value={v}>{v ? t : 'Come nel catalogo'}</option>)}
           </select>
         </label>

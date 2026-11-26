@@ -6,7 +6,8 @@ import { Paginazione } from './Paginazione';
 import { type Filtri, NESSUNO, filtriAttivi, leggiIndirizzo, scriviIndirizzo, applica } from './filtri';
 import { type Scheda, PER_PAGINA } from './tipi';
 
-export function Catalogo({ schede, opzioni, paginaIniziale }: { schede: Scheda[]; opzioni: Opzioni; paginaIniziale: number }) {
+/** `base` è l'indirizzo della prima pagina: tutto il catalogo, oppure la vista di un ambito. */
+export function Catalogo({ schede, opzioni, paginaIniziale, base }: { schede: Scheda[]; opzioni: Opzioni; paginaIniziale: number; base: string }) {
   const [filtri, setFiltri] = useState<Filtri>(NESSUNO);
   const [pagina, setPagina] = useState(paginaIniziale);
   const inizio = useRef<HTMLDivElement>(null);
@@ -32,11 +33,11 @@ export function Catalogo({ schede, opzioni, paginaIniziale }: { schede: Scheda[]
 
   const cambiaFiltri = (nuovi: Filtri) => {
     setFiltri(nuovi); setPagina(1);
-    window.history.pushState(null, '', `/prodotti/${scriviIndirizzo(nuovi, 1)}`);
+    window.history.pushState(null, '', `${base}${scriviIndirizzo(nuovi, 1)}`);
   };
   const vaiPaginaFiltrata = (n: number) => {
     setPagina(n);
-    window.history.pushState(null, '', `/prodotti/${scriviIndirizzo(filtri, n)}`);
+    window.history.pushState(null, '', `${base}${scriviIndirizzo(filtri, n)}`);
     inizio.current?.scrollIntoView();
     inizio.current?.focus({ preventScroll: true });
   };
@@ -59,7 +60,7 @@ export function Catalogo({ schede, opzioni, paginaIniziale }: { schede: Scheda[]
       )}
       {pagine > 1 && (
         <Paginazione corrente={corrente} pagine={pagine} totale={risultati.length}
-          indirizzo={(n) => (attivi ? `/prodotti/${scriviIndirizzo(filtri, n)}` : n === 1 ? '/prodotti/' : `/prodotti/pagina/${n}/`)}
+          indirizzo={(n) => (attivi ? `${base}${scriviIndirizzo(filtri, n)}` : n === 1 ? base : `${base}pagina/${n}/`)}
           vai={attivi ? vaiPaginaFiltrata : undefined} />
       )}
     </>

@@ -1,6 +1,6 @@
 # Decisioni da rivedere
 
-Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 1.
+Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 2.
 
 ## Già approvate da Ruggi
 
@@ -29,6 +29,8 @@ Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni preced
 
 Richiesta di Ruggi del 26/11: pulsanti verdi e secondari uguali a quelli di KonnectAlps, con i secondari con il bordo e non «ghost». Valori copiati dal codice di KonnectAlps (`components/ui/button.tsx`, `app/globals.css`) e confrontati in Chrome headless con il loro CSS compilato: angoli 16 px, bordo 1 px, larghezza pari al contenuto (anche su mobile), freccia in un tondo pieno, al passaggio del mouse ingrandimento e rotazione della freccia. Lo stile sta in `app/globals.css` (`.btn`, `.btn-primario`, `.btn-bordo`, `.btn-sm`); la freccia in `components/ui/Freccia.tsx`.
 
+**Approvati da Ruggi il 26/11**, spessore 700 compreso.
+
 **Spessore del testo 700, non 600.** Il loro CSS dichiara 600, ma il sito carica Roboto solo in 400, 500 e 700: il browser disegna i pulsanti a 700. AlpStore usa 700 per avere lo stesso aspetto e carica un file di font in più. Per tornare a 600 basta `font-weight` in `.btn`. Se KonnectAlps caricherà il 600, andrà ricontrollato.
 
 **Cosa contraddice:** il design system dice «nessun bordo sui componenti» e prevede il secondario «ghost». `DESIGN-SYSTEM.md` non è stato modificato: **va aggiornato.**
@@ -56,7 +58,10 @@ Scelte mie, da confermare:
 - Le tendine dei filtri sono più larghe che nel disegno.
 - Pannello filtri su mobile: scelta singola con pulsanti rotondi (il disegno mostra caselle multiple).
 - Righe del piè di pagina alte 44 px per il tocco: su desktop sono più distanziate.
-- Nella Home i riquadri seguono nel codice l'ordine del mobile: su desktop l'ordine con il tasto Tab non coincide con quello visivo. **Da correggere se pesa per l'accessibilità.**
+- Home: mobile e desktop hanno nei disegni due ordini diversi dei riquadri. Da 1024 px il sito riordina anche la pagina, così il tasto Tab segue quello che si vede (corretto in fase 2).
+- Selezione fra 1024 e 1439 px: in ogni riga i comandi vanno sotto il nome, perché la colonna è troppo stretta.
+- «Servizi che si possono aggiungere»: invece della descrizione di esempio («Un indirizzo IP fisso per …») ogni riga ha etichetta dell'ambito, nome, «Per {prodotto} · canone». Le descrizioni per servizio con il nome del prodotto esistono solo per l'esempio.
+- Selezione con richiesta già inviata: non mostra «Prima della consegna», come da stato in sola lettura. Nel documento stampato resta.
 - La colonna sinistra della scheda non resta fissa durante lo scorrimento: non avrebbe avuto effetto.
 - Il titolo delle card degli esempi usa Roboto 600, 18 px.
 
@@ -83,7 +88,31 @@ Scelte mie, da confermare:
 - Marche nei filtri: ZTE, Teltonika, MikroTik, UniFi. Nella Home l'ordine è UniFi, Teltonika, MikroTik, ZTE.
 - Tornando al catalogo da una scheda con il tasto indietro, i filtri restano.
 
+## Fase 2: proposte mie, da approvare
+
+**Documento da stampare** (non è mai stato disegnato). Un foglio con: «AlpStore», titolo, data dei prezzi, avviso di prova, tabella «Voce» e «Prezzo», subtotali separati, «Prima della consegna», link e QR, recapiti dell'azienda. Senza numero di richiesta. Si apre con «Scarica il documento» e si salva con «Salva come PDF» dalla finestra di stampa. Stampando in altro modo si stampa la pagina com'è. Frasi scritte da me: «Prezzi aggiornati al …», «Riapri la selezione», «Inquadra il codice o apri il collegamento: i prezzi saranno quelli del giorno in cui lo apri.», «Voce», «Prezzo».
+
+**Link per riaprire la selezione**
+
+- Punta alla Home e porta i dati dopo il «#», che non arriva al server. Se il browser non ha voci si apre la selezione; se ne ha di diverse, il pannello chiede quale tenere.
+- Un link vuoto, rovinato o senza nessuna voce ancora a catalogo viene ignorato senza messaggio. **Chi lo apre non capisce perché non succede niente:** valutare un avviso, con un testo da scrivere.
+- Aggiungendo un file di prodotto non cambia nulla. Eliminando o rinominando l'`id` di un prodotto, i vecchi link perdono quella voce.
+- La libreria del QR è quella del vecchio sito (licenza MIT), con una sola riga aggiunta in fondo perché la build potesse caricarla.
+
+**Comportamento**
+
+- Il periodo si sceglie con una tendina, «Canone mensile» o «Canone annuale».
+- «Cambia», sui cavi, porta alla scheda: scegliendo un'altra lunghezza si aggiunge una seconda riga e quella vecchia va rimossa a mano. **È un attrito da correggere** se la sostituzione deve essere diretta.
+- Nel pannello «Rivedi e invia» resta sempre visibile in basso, anche con molte voci.
+- La pillola non copre l'elemento raggiunto con il tasto Tab: la pagina scorre un po' di più.
+- Dopo «Aggiungi» su un servizio, il cursore della tastiera passa al comando più vicino invece di tornare all'inizio della pagina.
+- Su mobile i subtotali vengono dopo le voci e dopo «Servizi che si possono aggiungere», come nell'ordine previsto: con molti servizi proposti finiscono lontani.
+- Le viste per ambito hanno un'etichetta con il numero dei prodotti sopra il titolo.
+
+**Testi scritti da me in fase 2:** «Canone mensile», «Canone annuale», «Pezzi», «Per {prodotto}» e gli annunci per i lettori di schermo («Selezione sostituita.», «… rimosso dalla selezione.», «Codice QR che riapre la selezione», «Periodo del canone di … per …», «Voci della richiesta inviata»), oltre alle frasi del documento. I testi dei moduli, degli errori, di Selezione, Richiesta inviata, Contatti, Servizi e viste per ambito vengono dai lotti. Per gli errori valgono le versioni corte del lotto 2, che sostituiscono quelle del lotto 1.
+
+**Nero:** nella pagina Servizi, in «Prima della consegna», il livello decorativo con il colore tenue della connettività (giallo) risulta molto acceso.
+
 ## Da decidere nelle fasi successive
 
-- Pulsanti di Selezione: «Invia la richiesta» e «Scarica il documento».
 - Configuratore: «Modello scelto dal tecnico»; planimetria solo per le celle frigo; spazio in basso per la pillola; sovrapposizione fra pillola e riepilogo su desktop.

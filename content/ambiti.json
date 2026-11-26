@@ -3,30 +3,45 @@
     "id": "iot",
     "nome": "IoT",
     "colore": "iot",
-    "testoHome": "Sensori, gateway, localizzatori"
+    "testoHome": "Sensori, gateway, localizzatori",
+    "testoVista": "Sensori, gateway e localizzatori che portano in rete i dati di impianti, celle e mezzi. Le linee dati si aggiungono come servizio.",
+    "titoloPagina": "Sensori e gateway IoT per impianti e mezzi · AlpStore",
+    "descrizionePagina": "{n} prodotti IoT: sensori, gateway e localizzatori per impianti, celle frigo e mezzi. Le linee dati si aggiungono come servizio a canone."
   },
   {
     "id": "connettivita-rete",
     "nome": "Connettività e rete",
     "colore": "conn",
-    "testoHome": "Router 5G, rete e accessori"
+    "testoHome": "Router 5G, rete e accessori",
+    "testoVista": "Router 5G, gateway, switch e accessori per collegare sedi, impianti e telecamere, con una linea di riserva dove serve.",
+    "titoloPagina": "Router 5G, gateway e switch per sedi e impianti · AlpStore",
+    "descrizionePagina": "{n} prodotti per collegare sedi, impianti e telecamere: router 5G, gateway, switch e accessori, con linea di riserva dove serve."
   },
   {
     "id": "wireless",
     "nome": "Wireless",
     "colore": "wireless",
-    "testoHome": "Wi-Fi e collegamenti radio"
+    "testoHome": "Wi-Fi e collegamenti radio",
+    "testoVista": "Access point Wi-Fi 7 da soffitto, da parete e da esterno, gestiti insieme a telecamere e sensori UniFi.",
+    "titoloPagina": "Access point Wi-Fi 7 da interno ed esterno · AlpStore",
+    "descrizionePagina": "{n} access point Wi-Fi 7 UniFi da soffitto, da parete e da esterno per uffici, negozi, hotel e piazzali. Prezzi di listino IVA esclusa."
   },
   {
     "id": "videosorveglianza-accessi",
     "nome": "Videosorveglianza e accessi",
     "colore": "neutro",
-    "testoHome": "Telecamere e controllo accessi"
+    "testoHome": "Telecamere e controllo accessi",
+    "testoVista": "Telecamere con riconoscimento a bordo, registratore, controllo accessi e accessori. Documenti da fornire prima della consegna.",
+    "titoloPagina": "Telecamere e controllo accessi per aziende · AlpStore",
+    "descrizionePagina": "{n} prodotti: telecamere con riconoscimento a bordo, registratore, controllo accessi e accessori. Documenti da fornire prima della consegna."
   },
   {
     "id": "cybersecurity",
     "nome": "Cybersecurity",
     "colore": "cyber",
-    "testoHome": null
+    "testoHome": null,
+    "testoVista": null,
+    "titoloPagina": null,
+    "descrizionePagina": null
   }
 ]

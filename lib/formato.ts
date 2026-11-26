@@ -12,3 +12,9 @@ export function prezzoCard(p: { prezzo: number | null; varianti: { prezzo: numbe
   if (p.prezzo === null) return 'Su richiesta';
   return `${p.varianti.length ? 'da ' : ''}${euro(p.prezzo)} + IVA`;
 }
+
+const due = (n: number) => String(n).padStart(2, '0');
+/** «26/11» */
+export const giornoMese = (iso: string) => { const d = new Date(iso); return `${due(d.getDate())}/${due(d.getMonth() + 1)}`; };
+/** «26/11/2026» */
+export const dataCompleta = (d: Date) => `${due(d.getDate())}/${due(d.getMonth() + 1)}/${d.getFullYear()}`;

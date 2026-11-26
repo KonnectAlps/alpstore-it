@@ -154,3 +154,32 @@
   .tendina select:hover { border-color: var(--color-ink); }
   .tendina svg { position: absolute; right: 12px; top: 14px; pointer-events: none; }
 }
+
+/* Documento della selezione: non si vede a schermo. Si stampa solo da «Scarica il documento»;
+   stampando una pagina in altro modo esce la pagina com'è. */
+.documento { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  html[data-stampa="documento"], html[data-stampa="documento"] body { background: #ffffff; }
+  html[data-stampa="documento"] body > * { display: none !important; }
+  html[data-stampa="documento"] body > .documento { display: block !important; color: #111311; font-size: 10.5pt; line-height: 1.45; }
+  .documento p { margin: 0 0 6pt; }
+  .documento .documento-marchio { font-size: 22pt; font-weight: 700; line-height: 1.1; margin: 0; }
+  .documento .documento-titolo { font-size: 15pt; font-weight: 700; }
+  .documento table { width: 100%; border-collapse: collapse; margin: 14pt 0 8pt; }
+  .documento th { text-align: left; font-weight: 600; border-bottom: 1pt solid #111311; padding: 0 0 4pt; }
+  .documento td { vertical-align: top; padding: 5pt 0; border-bottom: 0.5pt solid #c8c9c8; }
+  .documento tr { break-inside: avoid; }
+  .documento th:last-child, .documento td:last-child { text-align: right; white-space: nowrap; padding-left: 12pt; }
+  .documento .documento-rientro { padding-left: 12pt; }
+  .documento .documento-totali td { font-weight: 600; }
+  .documento .documento-blocco { margin-top: 18pt; break-inside: avoid; }
+  .documento .documento-sezione { font-weight: 700; font-size: 12pt; }
+  .documento .documento-piccolo { font-size: 9pt; }
+  .documento .documento-riapri { display: flex; gap: 14pt; align-items: flex-start; }
+  .documento .documento-qr { width: 42mm; height: 42mm; flex: none; }
+  .documento .documento-link { font-size: 7.5pt; word-break: break-all; color: #111311; }
+}
+
+/* Con la pillola in pagina, l'elemento raggiunto con la tastiera non deve finirci sotto. */
+html:has(button[aria-controls="pannello-selezione"]) { scroll-padding-bottom: 88px; }

@@ -14,7 +14,8 @@ import type { Scheda } from './tipi';
 export function CardProdotto({ scheda }: { scheda: Scheda }) {
   const { selezione, rimozione } = useSelezione();
   const conVarianti = scheda.varianti.length > 0;
-  const pezzi = selezione.voci.reduce((t, v) => (v.tipo === 'prodotto' && v.id === scheda.id ? t + v.pezzi : t), 0);
+  // Con la selezione già inviata non si mostra lo stato: aggiungere ne apre una nuova, su conferma.
+  const pezzi = selezione.inviata ? 0 : selezione.voci.reduce((t, v) => (v.tipo === 'prodotto' && v.id === scheda.id ? t + v.pezzi : t), 0);
   const chiave = chiaveProdotto(scheda.id);
   const rimossaQui = rimozione?.origine === 'pagina' && rimozione.chiave === chiave;
   const zona = useRef<HTMLDivElement>(null);

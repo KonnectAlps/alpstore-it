@@ -40,6 +40,32 @@ export function aggiungiServizio(s: Selezione, servizio: string, prodotto: strin
   return { ...s, voci: [...s.voci.slice(0, fine), nuova, ...s.voci.slice(fine)] };
 }
 
+export function aggiungiDaValutare(s: Selezione, id: string, pezzi?: number): Selezione {
+  if (s.voci.some((v) => v.tipo === 'da-valutare' && v.id === id)) return s;
+  return { ...s, voci: [...s.voci, { tipo: 'da-valutare', id, ...(pezzi ? { pezzi } : {}) }] };
+}
+
+export function cambiaPezzi(s: Selezione, chiave: string, pezzi: number): Selezione {
+  const n = Math.min(PEZZI_MASSIMI, Math.max(1, Math.trunc(pezzi) || 1));
+  return { ...s, voci: s.voci.map((v) => (v.tipo === 'prodotto' && chiaveVoce(v) === chiave ? { ...v, pezzi: n } : v)) };
+}
+
+export function cambiaPeriodo(s: Selezione, chiave: string, periodo: Periodo): Selezione {
+  return { ...s, voci: s.voci.map((v) => (v.tipo === 'servizio' && chiaveVoce(v) === chiave ? { ...v, periodo } : v)) };
+}
+
+/** Toglie più voci insieme (un servizio agganciato a più prodotti). */
+export function rimuoviMolte(s: Selezione, chiavi: string[]): { selezione: Selezione; tolte: { posizione: number; voce: Voce }[] } {
+  const tolte = s.voci.map((voce, posizione) => ({ voce, posizione })).filter((x) => chiavi.includes(chiaveVoce(x.voce)));
+  return { selezione: { ...s, voci: s.voci.filter((v) => !chiavi.includes(chiaveVoce(v))) }, tolte };
+}
+
+/** Due selezioni hanno lo stesso contenuto, qualunque sia l'ordine. */
+export function stessoContenuto(a: Selezione, b: Selezione): boolean {
+  const impronta = (s: Selezione) => s.voci.map((v) => JSON.stringify([chiaveVoce(v), 'pezzi' in v ? v.pezzi ?? null : null, v.tipo === 'servizio' ? v.periodo : null])).sort().join('|');
+  return impronta(a) === impronta(b);
+}
+
 /** Toglie una voce; se è un prodotto toglie anche i suoi servizi. */
 export function rimuovi(s: Selezione, chiave: string): { selezione: Selezione; tolte: { posizione: number; voce: Voce }[] } {
   const bersaglio = s.voci.find((v) => chiaveVoce(v) === chiave);

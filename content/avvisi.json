@@ -4,11 +4,13 @@
     "link": {
       "testo": "Come funziona la linea",
       "indirizzo": "/servizi/#prima-della-consegna"
-    }
+    },
+    "riepilogo": "Router: la linea resta di KonnectAlps e funziona solo su apparati forniti o approvati da noi, anche per sicurezza."
   },
   "documenti-telecamere": {
     "testo": "Servono cartelli e informativa privacy; se si riprendono lavoratori, anche accordo sindacale o autorizzazione dell'Ispettorato del lavoro. Senza documenti non consegniamo.",
-    "link": null
+    "link": null,
+    "riepilogo": "Telecamere: cartelli e informativa privacy; se si riprendono lavoratori, anche accordo sindacale o autorizzazione dell'Ispettorato del lavoro."
   },
   "documenti-accessi": {
     "testo": "[Testo da definire: documenti richiesti per il controllo degli accessi]",

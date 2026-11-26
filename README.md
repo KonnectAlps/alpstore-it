@@ -2,7 +2,7 @@
 
 Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non invia richieste e tutte le pagine sono escluse dai motori di ricerca.
 
-**Stato:** fase 1, pagine pilota. Sono complete Home, catalogo e schede prodotto con la selezione. Le altre pagine mostrano il testo «Pagina in preparazione».
+**Stato:** fase 2, flussi. Sono complete Home, catalogo e viste per ambito, schede prodotto, Servizi, Selezione e richiesta, Richiesta inviata e Contatti. Documenti, esempi, articoli e guide arrivano nella fase 3, il configuratore nella fase 4: fino ad allora mostrano il testo «Pagina in preparazione».
 
 `GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva quando ci sono anche gli articoli.
 
@@ -42,13 +42,14 @@ Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
 | Cartella o file | Contenuto |
 |---|---|
 | `content/prodotti/` | un file JSON per prodotto |
-| `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni |
+| `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni, voci speciali della selezione (satellitare) |
 | `content/esempi/` | un file per esempio di soluzione |
 | `immagini/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
 | `lib/contenuti/leggi.mjs` | regole di controllo dei contenuti |
 | `scripts/importazione/` | importazione iniziale dei dati e relativo rapporto |
+| `SPECIFICHE-DA-RIVEDERE.csv` | specifiche nascoste, da controllare (si apre con Excel o Numbers). La build non lo legge e non si aggiorna da solo |
 
-Aggiungendo un file in `content/prodotti/`, catalogo, filtri, pagine e conteggi si aggiornano da soli. Un file non valido ferma la build con un messaggio che indica file, campo e correzione.
+L'`id` di prodotti e servizi finisce nei link che riaprono una selezione: non va cambiato dopo la pubblicazione. Aggiungendo un file in `content/prodotti/`, catalogo, filtri, pagine e conteggi si aggiornano da soli. Un file non valido ferma la build con un messaggio che indica file, campo e correzione.
 
 In `content/impostazioni.json`, `compatibilitaDedotteAttive` accende o spegne in un colpo le compatibilità **dedotte**. Non sono confermate dall'azienda: vanno validate prima dell'uso pubblico.
 
@@ -75,7 +76,7 @@ Il sito è ora in **nero prevalente con pause bianche**, come prova da approvare
 
 ## Invio della richiesta
 
-Non è implementato. Con un servizio di posta (per esempio Resend) servirà codice sul server: la scelta `output: "export"` andrà rivista.
+Non è implementato: il modulo controlla i campi e non trasmette né salva i contatti. Con un servizio di posta (per esempio Resend) servirà codice sul server: la scelta `output: "export"` andrà rivista.
 
 ## Prima di pubblicare con Vercel: da controllare
 

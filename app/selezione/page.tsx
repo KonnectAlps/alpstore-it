@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { PaginaInPreparazione } from '@/components/PaginaInPreparazione';
+import { PaginaSelezione } from '@/components/selezione/PaginaSelezione';
 
 export const metadata: Metadata = { title: 'Selezione e richiesta · AlpStore' };
 export default function Pagina() {
-  return <PaginaInPreparazione titolo="Selezione e richiesta" ancore={['prima-della-consegna']} />;
+  return <PaginaSelezione />;
 }

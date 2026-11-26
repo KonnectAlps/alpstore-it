@@ -5,7 +5,7 @@ import { Freccia } from '../ui/Freccia';
 import { Chip } from '../ui/ChipAmbito';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
 import { useSelezione, modifica, togli } from '@/lib/selezione/store';
-import { aggiungiServizio, chiaveVoce } from '@/lib/selezione/logica';
+import { aggiungiProdotto, aggiungiServizio, chiaveProdotto, chiaveVoce } from '@/lib/selezione/logica';
 import { euro, vociTesto } from '@/lib/formato';
 import type { Colore } from '@/lib/contenuti/tipi';
 
@@ -38,7 +38,9 @@ function Riga({ servizio: s, prodotto, variante, presente, stessoAmbito }:
   { servizio: RigaServizio; prodotto: string; variante?: string; presente: boolean; stessoAmbito: boolean }) {
   const { selezione, rimozione } = useSelezione();
   const chiave = chiaveVoce({ tipo: 'servizio', id: s.id, prodotto, variante, periodo: 'mese' });
-  const aggiunto = selezione.voci.some((v) => chiaveVoce(v) === chiave);
+  const aggiunto = !selezione.inviata && selezione.voci.some((v) => chiaveVoce(v) === chiave);
+  const madre = selezione.voci.find((v) => v.tipo === 'prodotto' && chiaveProdotto(v.id, v.variante) === chiaveProdotto(prodotto, variante));
+  const pezziMadre = madre?.tipo === 'prodotto' ? madre.pezzi : 1;
   const rimossaQui = rimozione?.origine === 'pagina' && rimozione.chiave === chiave;
   const avviso = useRef<HTMLDivElement>(null);
   const eraRimossa = useRef(rimossaQui);
@@ -82,7 +84,10 @@ function Riga({ servizio: s, prodotto, variante, presente, stessoAmbito }:
         ) : (
           <button type="button" className="btn btn-bordo btn-sm" aria-disabled={!presente}
             aria-describedby={presente ? undefined : MOTIVO}
-            onClick={() => presente && modifica((x) => aggiungiServizio(x, s.id, prodotto, variante),
+            // Se la selezione è già inviata, la nuova parte con il prodotto e il suo servizio.
+            onClick={() => presente && modifica((x) => aggiungiServizio(
+              x.voci.some((v) => v.tipo === 'prodotto' && chiaveVoce(v) === chiaveProdotto(prodotto, variante)) ? x : aggiungiProdotto(x, prodotto, pezziMadre, variante),
+              s.id, prodotto, variante),
               (x) => `Aggiunto alla selezione: ${s.nome}. ${vociTesto(x.voci.length)}.`)}>
             Aggiungi<span className="sr-only"> {s.nome}</span>
             <Freccia />

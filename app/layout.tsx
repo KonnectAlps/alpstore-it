@@ -8,6 +8,8 @@ import { ContestoCatalogo } from '@/components/ContestoCatalogo';
 import { Testata } from '@/components/Testata';
 import { PiePagina } from '@/components/PiePagina';
 import { Pillola } from '@/components/selezione/Pillola';
+import { Documento } from '@/components/selezione/Documento';
+import { ImportaLink } from '@/components/selezione/ImportaLink';
 
 export const metadata: Metadata = {
   // Versione di prova: nessuna pagina va nei motori di ricerca.
@@ -32,6 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="contenuto" tabIndex={-1} data-dietro-menu className="outline-none">{children}</main>
           <PiePagina />
           <Pillola />
+          <ImportaLink />
+          <Documento />
         </ContestoCatalogo>
       </body>
     </html>
