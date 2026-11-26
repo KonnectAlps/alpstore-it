@@ -1,0 +1,217 @@
+{
+  "id": "P48",
+  "nome": "MikroTik CME Gateway",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [
+    "connettivita-rete"
+  ],
+  "descrizione": "Collega un apparato con presa di rete alla rete mobile per l'IoT. Da esterno.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM nelle specifiche ufficiali (4G Cat 1/LTE-M/NB-IoT)"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "CME22-2n-BG77"
+        },
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 4"
+        },
+        {
+          "voce": "Temperatura testata",
+          "valore": "-40 to 70 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "CPU",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "QCA9531, MIPSBE, 1 core, 650 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "64 MB / 16 MB flash"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "PoE-IN e terminale 2 pin"
+        },
+        {
+          "voce": "Terminale 2 pin",
+          "valore": "12-57 V"
+        },
+        {
+          "voce": "PoE-in",
+          "valore": "802.3af/at, 18-57 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "31 W (6 W senza accessori)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "PoE 802.3af/at 18-57 V oppure morsetto 12-57 V DC (manuale ufficiale https://manual.mikrotik.com/hardware/cme22-2n-bg77/)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "max 6 W senza accessori; 31 W con accessori (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE-out",
+      "righe": [
+        {
+          "voce": "Porta",
+          "valore": "Ether2, PoE passivo fino a 57 V, max 0.6 A totali"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wireless",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "802.11b/g/n (Wi-Fi 4), max 150 Mbit/s, 1 chain, 2 dBi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "2 x 10/100"
+        },
+        {
+          "voce": "Porte",
+          "valore": "2 x 10/100 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "1 modem Nano SIM"
+        },
+        {
+          "voce": "Slot",
+          "valore": "1 Nano SIM (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP66"
+        }
+      ]
+    },
+    {
+      "gruppo": "Incluso",
+      "righe": [
+        {
+          "voce": "Accessori",
+          "valore": "Alimentatore 48 V 0.95 A; iniettore PoE Gigabit; 2 anelli metallici"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Tecnologia",
+          "valore": "modem BG77, CAT-M; GNSS e CAT-M non utilizzabili contemporaneamente (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "GNSS",
+      "righe": [
+        {
+          "voce": "Costellazioni",
+          "valore": "GPS, GLONASS, BeiDou, Galileo (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "2,4 GHz 802.11b/g/n, antenna 2 dBi (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

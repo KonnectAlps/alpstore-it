@@ -1,0 +1,225 @@
+{
+  "id": "P47",
+  "nome": "MikroTik KNOT Embedded LTE4 Global",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [
+    "connettivita-rete"
+  ],
+  "descrizione": "Modulo da montare dentro macchinari e distributori: 4G, Bluetooth e posizione.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM nelle specifiche ufficiali (4G Cat 1/LTE-M/NB-IoT)"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "EG25-G&KNe"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "CPU",
+          "valore": "Cortex A7 ARM 32 bit, 1 core, 800 MHz"
+        },
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 3"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "256 MB / 256 MB NAND"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura testata",
+          "valore": "-40 to 70 °C"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 70 °C (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "PoE-IN 12-57 V 802.3af/at; USB-C 5 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "6 W"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "PoE-in 802.3af/at 12-57 V oppure USB-C 5 V 0,8 A; consumo max 6 W (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "LTE",
+          "valore": "Cat 4 (DL 150 Mbit/s; UL 50 Mbit/s), MIMO DL 2x2"
+        },
+        {
+          "voce": "2G",
+          "valore": "Class 12, bande 2, 3, 5, 8"
+        },
+        {
+          "voce": "3G",
+          "valore": "R8, bande 1, 2, 4, 5, 6, 8, 19"
+        },
+        {
+          "voce": "LTE FDD",
+          "valore": "1, 2, 3, 4, 5, 7, 8, 12, 13, 18, 19, 20, 25, 26, 28"
+        },
+        {
+          "voce": "LTE TDD",
+          "valore": "38, 39, 40, 41"
+        },
+        {
+          "voce": "Bande LTE",
+          "valore": "FDD 1,2,3,4,5,7,8,12,13,18,19,20,25,26,28; TDD 38,39,40,41 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "1 Nano SIM + eSIM"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "1 x 10/100/1000 con PoE-in"
+        }
+      ]
+    },
+    {
+      "gruppo": "Altro",
+      "righe": [
+        {
+          "voce": "Bluetooth",
+          "valore": "5.4"
+        },
+        {
+          "voce": "GPS",
+          "valore": "connettore SMA"
+        },
+        {
+          "voce": "GPIO",
+          "valore": "ingressi digitali/analogici, uscita open drain, tolleranti 24 V"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP20"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Incluso",
+      "righe": [
+        {
+          "voce": "Parti",
+          "valore": "alimentatore 5 V 0.8 A; kit di fissaggio K-91"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Presenza",
+          "valore": "assente"
+        },
+        {
+          "voce": "Presenza",
+          "valore": "assente; Bluetooth 5.4 BLE (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Manuale",
+          "valore": "90 x 70 x 22 mm (manuale ufficiale https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne/)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

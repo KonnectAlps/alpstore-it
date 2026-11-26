@@ -1,0 +1,187 @@
+{
+  "id": "K01",
+  "nome": "MikroTik RB5009UG+S+IN",
+  "marca": "MikroTik",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "wireless"
+  ],
+  "descrizione": "Router MikroTik da interno con sette porte Gigabit, una porta 2,5G, una SFP+ da 10G e una USB 3.0.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "vpn-gestita",
+      "esito": "da-verificare",
+      "motivo": "Nessun dato sulle VPN raccolto"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "RB5009UG+S+IN"
+        }
+      ]
+    },
+    {
+      "gruppo": "CPU",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "88F7040 ARM 64 bit, 4 core, 350-1400 MHz (auto)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Switch",
+      "righe": [
+        {
+          "voce": "Chip",
+          "valore": "88E6393"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "1 GB / 1 GB NAND"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 5"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "220 x 125 x 22 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura testata",
+          "valore": "-40 to 60 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "jack DC 24-57 V; morsetto 2 pin 24-57 V; PoE-IN 802.3af/at 24-57 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "25 W (14 W senza accessori)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "24-57 V DC (jack 5,5x2 mm, morsetto 2 pin o PoE-in su porta 1); alimentatore incluso 24 V 1,5 A; consumo max 20 W (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Raffreddamento",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Passivo"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "7 x 10/100/1000 + 1 x 2.5G"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fibra",
+      "righe": [
+        {
+          "voce": "SFP+",
+          "valore": "1"
+        }
+      ]
+    },
+    {
+      "gruppo": "USB",
+      "righe": [
+        {
+          "voce": "Porta",
+          "valore": "1 x USB 3.0 tipo A (max 1.5 A)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Incluso",
+      "righe": [
+        {
+          "voce": "Parti",
+          "valore": "alimentatore 24 V 1.5 A; kit viti K-55"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Elenco",
+          "valore": "7 x GbE, 1 x 2.5G, 1 x SFP+ 10G, 1 x USB 3.0 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "non dichiarato: solo interni, ambiente asciutto (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

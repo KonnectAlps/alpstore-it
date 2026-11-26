@@ -1,0 +1,55 @@
+{
+  "id": "P30",
+  "nome": "UniFi Scatola di giunzione",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Per montare le telecamere a parete o su palo, con i cavi protetti.",
+  "prezzo": 45,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "UACC-Camera-JB (Camera Junction Box)"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "Ø140.4 x 59.7 mm"
+        },
+        {
+          "voce": "Diametro palo supportato",
+          "valore": "38–50 mm (1.5–2\")"
+        },
+        {
+          "voce": "Peso",
+          "valore": "Scatola 470 g; supporto 66 g; anello decorativo 17 g; supporto a palo 62 g"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Lega di alluminio, policarbonato"
+        },
+        {
+          "voce": "Materiale montaggio",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Ingressi filettati",
+          "valore": "G3/4\""
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Superficie piana, palo, pendente (rivenditore); ingressi conduit laterale e posteriore 3/4\"",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "P33",
+  "nome": "Teltonika RUTX50",
+  "marca": "Teltonika",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Router 5G a doppia linea per sedi e backup.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Scheda tecnica Teltonika letta il 26/11 (copia ospitata da un distributore): modulo cellulare e due slot SIM"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); doppia linea secondo il vecchio sito"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); doppia linea secondo il vecchio sito"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "documentato",
+      "motivo": "Guida IP statico del vecchio sito: modelli citati RUTX50, RUTM50, TRB500"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Scheda tecnica Teltonika letta il 26/11 (copia ospitata da un distributore): client VPN tra cui OpenVPN, IPsec e WireGuard"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [],
+  "immagine": null,
+  "tipo": "Router e modem 5G"
+}

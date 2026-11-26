@@ -1,0 +1,140 @@
+{
+  "id": "P41",
+  "nome": "MikroTik TG-BT5-OUT",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Sensore Bluetooth da esterno per temperatura, movimento e posizione di oggetti e mezzi.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "TG-BT5-OUT"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "38x32x16 (unità non indicata nella pagina)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "Storage",
+          "valore": "512 KB flash"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "5.2"
+        },
+        {
+          "voce": "Formati",
+          "valore": "iBeacon, Eddystone, telemetria MikroTik"
+        },
+        {
+          "voce": "Sicurezza",
+          "valore": "MAC codificato via NFC; crittografia opzionale"
+        }
+      ]
+    },
+    {
+      "gruppo": "Batteria",
+      "righe": [
+        {
+          "voce": "Capacità",
+          "valore": "550 mAh"
+        },
+        {
+          "voce": "Autonomia",
+          "valore": "circa 5 anni (invio ogni 1 s)"
+        },
+        {
+          "voce": "Tipo",
+          "valore": "integrata 550 mAh LiMnO2 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sensori",
+      "righe": [
+        {
+          "voce": "Temperatura",
+          "valore": "precisione ±0.5 °C"
+        },
+        {
+          "voce": "Accelerometro",
+          "valore": "presente (specifiche non indicate)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura",
+          "valore": "-20 to 85 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP69K (manuale ufficiale https://manual.mikrotik.com/hardware/tg-bt5-out/: dispositivo sigillato e colato); l'intestazione della pagina prodotto riporta \"IP 69\": prevale il manuale",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Manuale",
+          "valore": "38 x 32 x 15 mm (manuale) contro 38x32x16 (pagina prodotto): discrepanza di 1 mm, usare il manuale",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Radio",
+      "righe": [
+        {
+          "voce": "Potenza TX",
+          "valore": "4 dBm predefinita; dichiarazione CE: 3,5 dBm max (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

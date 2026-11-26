@@ -1,0 +1,194 @@
+{
+  "id": "P52",
+  "nome": "Teltonika GH5200",
+  "marca": "Teltonika",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Localizzatore personale con SOS e uomo a terra.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-personale"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Tracker personale autonomo per protezione lavoratori isolati"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fisico",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "80 g (con batteria e custodia)"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "95 x 64 x 11 mm (sito e wiki ufficiali; il datasheet 2019 riporta 93x64x10: superato)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP30"
+        }
+      ]
+    },
+    {
+      "gruppo": "Batteria",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Li-Ion ricaricabile 1050 mAh, 3.7 V, 3.885 Wh"
+        },
+        {
+          "voce": "Ricarica",
+          "valore": "0 to 45 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "4.0 + LE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Interfacce",
+      "righe": [
+        {
+          "voce": "Pulsanti",
+          "valore": "5 configurabili"
+        },
+        {
+          "voce": "LED",
+          "valore": "3"
+        },
+        {
+          "voce": "USB",
+          "valore": "2.0 Micro-USB"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Micro-SIM"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "Flash",
+          "valore": "128 MB"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Umidità operativa",
+          "valore": "sotto 85% senza condensa"
+        },
+        {
+          "voce": "Stoccaggio",
+          "valore": "-20 to 60 °C per 1 mese"
+        },
+        {
+          "voce": "Temperatura batteria",
+          "valore": "carica 0..+45 °C; scarica -20..+58 °C (wiki ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "sotto 85% senza condensa (sito ufficiale; datasheet 2021: sotto 80%)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "GNSS/cellulare",
+          "valore": "interne ad alto guadagno"
+        }
+      ]
+    },
+    {
+      "gruppo": "Cellulare",
+      "righe": [
+        {
+          "voce": "Tecnologia",
+          "valore": "solo GSM/GPRS 2G, quad-band 850/900/1800/1900 MHz (datasheet): la rete 2G è in dismissione in molti paesi",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Compatibilità",
+          "valore": "solo 2G GSM/GPRS: non compatibile con le linee dati 4G/NB-IoT del servizio Connettività IoT"
+        }
+      ]
+    },
+    {
+      "gruppo": "GNSS",
+      "righe": [
+        {
+          "voce": "Costellazioni",
+          "valore": "GPS, GLONASS, Galileo, BeiDou, SBAS, QZSS, DGPS (datasheet)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Tempi di avvio",
+          "valore": "hot < 1 s; warm < 25 s; cold < 35 s"
+        }
+      ]
+    },
+    {
+      "gruppo": "Radio",
+      "righe": [
+        {
+          "voce": "Bluetooth",
+          "valore": "max 5,22 dBm (wiki)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Elenco",
+          "valore": "CE/RED, EAC, Anatel, UKCA, RoHS, REACH (pagina ufficiale Teltonika Telematics)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Localizzatori"
+}

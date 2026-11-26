@@ -1,0 +1,21 @@
+{
+  "linea": {
+    "testo": "La linea resta di KonnectAlps, concessa in uso, e funziona solo su apparati forniti o approvati da noi, anche per sicurezza.",
+    "link": {
+      "testo": "Come funziona la linea",
+      "indirizzo": "/servizi/#prima-della-consegna"
+    }
+  },
+  "documenti-telecamere": {
+    "testo": "Servono cartelli e informativa privacy; se si riprendono lavoratori, anche accordo sindacale o autorizzazione dell'Ispettorato del lavoro. Senza documenti non consegniamo.",
+    "link": null
+  },
+  "documenti-accessi": {
+    "testo": "[Testo da definire: documenti richiesti per il controllo degli accessi]",
+    "link": null
+  },
+  "documenti-personale": {
+    "testo": "[Testo da definire: documenti richiesti per i localizzatori]",
+    "link": null
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "P21",
+  "nome": "UniFi Access point U7 Pro",
+  "marca": "UniFi",
+  "ambito": "wireless",
+  "ambitiSecondari": [],
+  "descrizione": "Access point Wi-Fi 7 da soffitto per uffici, negozi e sale, gestito insieme a telecamere e sensori.",
+  "prezzo": 160,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "Wi-Fi 7 (802.11be), con supporto 802.11ax, ac e n"
+        },
+        {
+          "voce": "Flussi spaziali",
+          "valore": "6"
+        },
+        {
+          "voce": "MIMO",
+          "valore": "2x2 DL/UL MU-MIMO su 2.4, 5 e 6 GHz"
+        },
+        {
+          "voce": "BSSID massimi",
+          "valore": "8 per radio"
+        },
+        {
+          "voce": "Larghezze di canale",
+          "valore": "Fino a 320 MHz (EHT)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bande",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "2400–2483.5 MHz (mondiale)"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "5150–5850 MHz"
+        },
+        {
+          "voce": "6 GHz",
+          "valore": "5925–7125 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Velocità",
+      "righe": [
+        {
+          "voce": "6 GHz",
+          "valore": "5,8 Gbps (BW320)"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "4,3 Gbps (BW240)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "688 Mbps (BW40)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Guadagno",
+          "valore": "6 GHz: 5,8 dBi; 5 GHz: 6 dBi; 2.4 GHz: 4 dBi"
+        },
+        {
+          "voce": "Potenza TX max",
+          "valore": "6 GHz: 23 dBm; 5 GHz: 26 dBm; 2.4 GHz: 23 dBm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Copertura",
+      "righe": [
+        {
+          "voce": "Area",
+          "valore": "140 m²"
+        }
+      ]
+    },
+    {
+      "gruppo": "Client",
+      "righe": [
+        {
+          "voce": "Numero massimo",
+          "valore": "300+"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Alimentazione",
+          "valore": "PoE+, 44–57 V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "Massimo",
+          "valore": "21 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Rete",
+          "valore": "1 x RJ45 1/2.5 GbE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Diametro x altezza",
+          "valore": "⌀206 x 46 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "680 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Opzioni",
+          "valore": "Soffitto o parete (staffa inclusa)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 40 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, Anatel; NDAA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Requisito",
+          "valore": "UniFi Network 8.0.28 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Access point Wi-Fi"
+}

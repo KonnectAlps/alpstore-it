@@ -1,0 +1,182 @@
+{
+  "id": "P42",
+  "nome": "MikroTik wAP LR8G",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Gateway LoRa da esterno (868 MHz) per reti di sensori su piazzali, campi e cantieri.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "RBwAPR-2nD&R11e-LR8G"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "CPU",
+          "valore": "QCA9531, MIPSBE, 1 core, 650 MHz"
+        },
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 4"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "64 MB / 16 MB flash"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "3 (jack DC 9-30 V; PoE-IN passivo 9-30 V; automotive 12-30 V)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "9-28 V DC con PoE passivo o jack 5,5/2 mm; 12-30 V DC connettore automotive; consumo max 7 W (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Alimentatore incluso",
+          "valore": "24 V, 0,8 A su jack DC (guida di sicurezza ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wireless",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "802.11b/g/n (Wi-Fi 4), max 300 Mbit/s, 2 chain, 2 dBi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "1 x 10/100"
+        },
+        {
+          "voce": "Porta",
+          "valore": "1 x 10/100 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Periferiche",
+      "righe": [
+        {
+          "voce": "SIM / slot",
+          "valore": "1 slot Mini SIM + 1 slot MiniPCI-e"
+        },
+        {
+          "voce": "GPS",
+          "valore": "connettore uFL (specifiche assenti)"
+        }
+      ]
+    },
+    {
+      "gruppo": "LoRa",
+      "righe": [
+        {
+          "voce": "Modulo",
+          "valore": "868 MHz (solo da titolo/descrizione, senza altri dati)"
+        },
+        {
+          "voce": "Banda",
+          "valore": "868 MHz, modulo con sensibilità RX migliorata (pagina ufficiale: gateway LoRa per esterno)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 a +60 °C (guida di sicurezza e pagina ufficiali)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP54 (guida di sicurezza ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "802.11b/g/n 2,4 GHz (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Connettori",
+          "valore": "SMA LoRa esterna + SMA GPS; antenna interna 2 dBi non collegata di default (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "LTE",
+          "valore": "NON presente: il kit contiene solo la scheda LoRa LR8G"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

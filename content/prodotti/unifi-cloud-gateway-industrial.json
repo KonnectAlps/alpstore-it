@@ -1,0 +1,261 @@
+{
+  "id": "P16",
+  "nome": "UniFi Cloud Gateway Industrial",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "iot"
+  ],
+  "descrizione": "Gateway industriale senza ventola, per quadri elettrici e ambienti difficili.",
+  "prezzo": 520,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Specifiche ufficiali: client OpenVPN e WireGuard"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UCG-Industrial"
+        }
+      ]
+    },
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "307.9 x 203.5 x 43.7 mm (12.1 x 8 x 1.7\"); con table stand 203.5 x 100.2 x 21.9 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "2.4 kg (5.3 lb); table stand 321 g"
+        },
+        {
+          "voce": "Materiali",
+          "valore": "Policarbonato, lega di alluminio; table stand: policarbonato, acciaio zincato, gomma siliconica"
+        },
+        {
+          "voce": "Formato",
+          "valore": "A parete; desktop compatto (table stand incluso); rack (accessorio venduto a parte)"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core ARM Cortex-A73 a 2.2 GHz"
+        },
+        {
+          "voce": "Memoria di sistema",
+          "valore": "3 GB"
+        },
+        {
+          "voce": "Slot di espansione",
+          "valore": "microSD; microSD da 128 GB preinstallata per NVR"
+        },
+        {
+          "voce": "LED",
+          "valore": "Ethernet, SFP+, sistema, microSD, SIM"
+        },
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet, Bluetooth"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Porte WAN (massimo)",
+          "valore": "5"
+        },
+        {
+          "voce": "Porte WAN predefinite",
+          "valore": "(1) 10G SFP+, (1) 10 GbE RJ45, (1) 2.5 GbE RJ45"
+        },
+        {
+          "voce": "2.5 GbE RJ45",
+          "valore": "4 (2 PoE+++, 2 PoE+) (2.5G/1G/100M)"
+        },
+        {
+          "voce": "10 GbE RJ45",
+          "valore": "1 (PoE+++) (10G/5G/2.5G/1G/100M)"
+        },
+        {
+          "voce": "10G SFP+",
+          "valore": "1 (10G/1G)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Capacità",
+      "righe": [
+        {
+          "voce": "Dispositivi UniFi gestiti",
+          "valore": "50+"
+        },
+        {
+          "voce": "Telecamere gestite",
+          "valore": "(15) HD, (8) 2K, (5) 4K"
+        },
+        {
+          "voce": "Access Hub gestiti",
+          "valore": "50"
+        },
+        {
+          "voce": "Utenti simultanei",
+          "valore": "500+"
+        },
+        {
+          "voce": "Throughput IDS/IPS",
+          "valore": "5 Gbps"
+        },
+        {
+          "voce": "Firme IDS/IPS",
+          "valore": "55,000+ con CyberSecure"
+        },
+        {
+          "voce": "Area di copertura Wi-Fi",
+          "valore": "115 m² (1,250 ft²)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "802.11a/b/g/n/ac/ax/be (Wi-Fi 6, Wi-Fi 7)"
+        },
+        {
+          "voce": "Throughput",
+          "valore": "5 GHz 4.3 Gbps; 2.4 GHz 688 Mbps"
+        },
+        {
+          "voce": "MIMO",
+          "valore": "5 GHz 2 x 2; 2.4 GHz 2 x 2 (DL/UL MU-MIMO)"
+        },
+        {
+          "voce": "Guadagno antenna",
+          "valore": "5 GHz: stub 5 dBi, omni 6 dBi; 2.4 GHz: stub 3 dBi, omni 6 dBi"
+        },
+        {
+          "voce": "Potenza TX massima",
+          "valore": "5 GHz 26 dBm; 2.4 GHz 23 dBm"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Budget PoE",
+          "valore": "Ingresso DC: 270W; alimentazione ATX: 75W"
+        },
+        {
+          "voce": "Potenza massima per porta",
+          "valore": "PoE+ 30W; PoE+++ 90W"
+        },
+        {
+          "voce": "Tensione PoE",
+          "valore": "50-57V"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "28W (escluso PoE in uscita)"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "54V DC, 350W (adattatore incluso); alimentazione ATX 48V"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "100–240V AC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "95 BTU/hr (escluso PoE in uscita)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzioni",
+      "righe": [
+        {
+          "voce": "Applicazioni UniFi",
+          "valore": "Network, Protect, Access, Talk, Connect"
+        },
+        {
+          "voce": "Firewall e sicurezza",
+          "valore": "Firewall stateful, livello 7, a zone; filtri avanzati; filtro contenuti; IPS/IDS; blocco pubblicità; DPI"
+        },
+        {
+          "voce": "VPN",
+          "valore": "Site Magic, IPsec, OpenVPN (site-to-site); server: Identity Endpoint, Teleport, WireGuard, OpenVPN, L2TP; client: OpenVPN, WireGuard"
+        },
+        {
+          "voce": "Routing e WAN",
+          "valore": "SD-WAN senza licenza, bilanciamento multi-WAN, OSPF, NAT avanzato, QoS avanzata, failover con UniFi LTE Backup"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Protezione ESD/EMP",
+          "valore": "Aria ±8kV, contatto ±4kV"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 50° C (-22 to 122° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC; NDAA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "App mobile",
+          "valore": "UniFi iOS 10.32.0 o successiva; UniFi Android 10.35.0 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

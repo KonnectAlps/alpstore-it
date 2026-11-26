@@ -1,0 +1,199 @@
+{
+  "id": "P01",
+  "nome": "UniFi G6 Bullet",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Telecamera per esterni con riconoscimento di persone e veicoli integrato, per perimetri, parcheggi e cantieri.",
+  "prezzo": 179,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-G6-Bullet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Panoramica",
+      "righe": [
+        {
+          "voce": "Dimensioni (senza supporto)",
+          "valore": "Ø82 x 88.8 mm (Ø3.2 x 3.5\")"
+        },
+        {
+          "voce": "Dimensioni (con supporto)",
+          "valore": "Ø82 x 153 mm (Ø3.2 x 6\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "30 m (98 ft)"
+        },
+        {
+          "voce": "Riconoscimento volti",
+          "valore": "✓"
+        },
+        {
+          "voce": "Riconoscimento targhe",
+          "valore": "✓"
+        },
+        {
+          "voce": "Rilevamenti intelligenti (persone, veicoli, animali)",
+          "valore": "✓"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "4K"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "H: 109.9°, V: 56.7°, D: 134.1°"
+        },
+        {
+          "voce": "Audio",
+          "valore": "Microfono"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IP66"
+        },
+        {
+          "voce": "Resistenza a manomissione",
+          "valore": "IK04"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Parete, soffitto, palo (inclusi); scatola di giunzione, base inclinata (opzionali)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "10/100 MbE RJ45"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Impostazioni immagine",
+          "valore": "Colore, luminosità, nitidezza, contrasto, bilanciamento del bianco, controllo esposizione, 2DNR, 3DNR, NR by motion, masking, text overlay, HDR"
+        },
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "8MP 3840 x 2160 (16:9)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "1/1.8” 8MP"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "Focale fissa"
+        },
+        {
+          "voce": "Modalità notte",
+          "valore": "LED IR integrati e filtro IR cut"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "9.9W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "37–57V DC"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "PoE"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        },
+        {
+          "voce": "Diametro palo",
+          "valore": "1.5–2\" (38–50 mm)"
+        },
+        {
+          "voce": "Peso (senza supporto)",
+          "valore": "587 g (1.3 lb)"
+        },
+        {
+          "voce": "Peso (con supporto)",
+          "valore": "737 g (1.6 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Policarbonato, lega di alluminio"
+        },
+        {
+          "voce": "Materiale supporto a parete",
+          "valore": "Lega di alluminio, policarbonato"
+        },
+        {
+          "voce": "Materiale supporto a palo",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "da -20 a 50 °C (da -4 a 122 °F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "da 0 a 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "✓"
+        },
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "ruolo": "telecamera per esterni",
+  "tipo": "Telecamere e videocitofoni"
+}

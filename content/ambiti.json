@@ -1,0 +1,32 @@
+[
+  {
+    "id": "iot",
+    "nome": "IoT",
+    "colore": "iot",
+    "testoHome": "Sensori, gateway, localizzatori"
+  },
+  {
+    "id": "connettivita-rete",
+    "nome": "Connettività e rete",
+    "colore": "conn",
+    "testoHome": "Router 5G, rete e accessori"
+  },
+  {
+    "id": "wireless",
+    "nome": "Wireless",
+    "colore": "wireless",
+    "testoHome": "Wi-Fi e collegamenti radio"
+  },
+  {
+    "id": "videosorveglianza-accessi",
+    "nome": "Videosorveglianza e accessi",
+    "colore": "neutro",
+    "testoHome": "Telecamere e controllo accessi"
+  },
+  {
+    "id": "cybersecurity",
+    "nome": "Cybersecurity",
+    "colore": "cyber",
+    "testoHome": null
+  }
+]

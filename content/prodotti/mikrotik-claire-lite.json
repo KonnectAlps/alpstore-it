@@ -1,0 +1,118 @@
+{
+  "id": "P45",
+  "nome": "MikroTik CLAIRÉ Lite",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Versione base per la qualità dell'aria: CO₂, VOC, temperatura e umidità.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "IAQM-THC2V-W"
+        },
+        {
+          "voce": "MTBF",
+          "valore": "circa 100.000 ore a 25 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi DC",
+          "valore": "2"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "inferiore a 1 W (testo descrittivo)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "USB Type-C oppure morsetto 5 V DC per alimentatore LPS; consumo max 1 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fonte",
+      "righe": [
+        {
+          "voce": "Dettaglio",
+          "valore": "brochure ufficiale https://cdn.mikrotik.com/web-assets/product_files/Claire_Lite_260955.pdf",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sensori",
+      "righe": [
+        {
+          "voce": "CO2",
+          "valore": "400-2000 ppm, ±50 ppm ±5 %; Sensirion SCD40 (fotoacustico)"
+        },
+        {
+          "voce": "Temperatura",
+          "valore": "0 … +50 °C"
+        },
+        {
+          "voce": "Umidità relativa",
+          "valore": "0-100 %RH"
+        },
+        {
+          "voce": "VOC",
+          "valore": "1-500 punti VOC Index"
+        },
+        {
+          "voce": "Assenti",
+          "valore": "niente sensori di polveri PM2.5/PM10 (presenti solo nel CLAIRÉ)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Protocollo",
+          "valore": "Matter over Thread; Bluetooth solo per la configurazione iniziale"
+        }
+      ]
+    },
+    {
+      "gruppo": "Display",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "a colori 2\", retroilluminato a luminosità automatica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "76 x 76 x 24 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "da scrivania o a parete con staffa; vite di sicurezza opzionale"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

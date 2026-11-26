@@ -1,0 +1,166 @@
+{
+  "id": "P15",
+  "nome": "UniFi Dream Machine Pro Max",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Come il modello Pro, con più capacità e due dischi: per sedi grandi e molte telecamere.",
+  "prezzo": 539,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "vpn-gestita",
+      "esito": "da-verificare",
+      "motivo": "Nessun dato sulle VPN raccolto"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Ethernet 1 GbE RJ45",
+          "valore": "8 (1G/100M/10M)"
+        },
+        {
+          "voce": "Ethernet 2.5 GbE RJ45",
+          "valore": "1"
+        },
+        {
+          "voce": "SFP+ 10G",
+          "valore": "2 (10G/1G)"
+        }
+      ]
+    },
+    {
+      "gruppo": "WAN",
+      "righe": [
+        {
+          "voce": "Numero massimo di porte WAN",
+          "valore": "8"
+        },
+        {
+          "voce": "Porte WAN predefinite",
+          "valore": "1 x 10G SFP+, 1 x 2.5 GbE RJ45"
+        },
+        {
+          "voce": "Ridondanza",
+          "valore": "Shadow Mode (VRRP), failover del gateway, backup alimentazione DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Throughput",
+      "righe": [
+        {
+          "voce": "IDS/IPS",
+          "valore": "5 Gbps"
+        }
+      ]
+    },
+    {
+      "gruppo": "Storage",
+      "righe": [
+        {
+          "voce": "Baie NVR",
+          "valore": "2 baie HDD da 3,5\""
+        },
+        {
+          "voce": "Memoria integrata",
+          "valore": "32 GB eMMC e SSD 128 GB"
+        },
+        {
+          "voce": "Memoria di sistema",
+          "valore": "8 GB"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "Potenza massima",
+          "valore": "60 W"
+        },
+        {
+          "voce": "Alimentatore interno",
+          "valore": "AC/DC 100 W; 100–240 V AC"
+        },
+        {
+          "voce": "Ingresso DC (USP-RPS)",
+          "valore": "11,5 V DC, 8,7 A"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x P x A",
+          "valore": "442,4 x 43,7 x 285,6 mm"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Rack 1U"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "4,7 kg"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-10 to 40 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Capacità",
+      "righe": [
+        {
+          "voce": "Dispositivi UniFi gestiti",
+          "valore": "200+"
+        },
+        {
+          "voce": "Telecamere gestite",
+          "valore": "50 HD, 25 2K, 15 4K"
+        },
+        {
+          "voce": "Access hub gestiti",
+          "valore": "150"
+        },
+        {
+          "voce": "Utenti simultanei",
+          "valore": "2.000+"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core ARM Cortex-A57 2,0 GHz"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

@@ -1,0 +1,245 @@
+{
+  "id": "P13",
+  "nome": "UniFi Cloud Gateway Ultra",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Gateway compatto con firewall e controller UniFi, per sedi e negozi piccoli.",
+  "prezzo": 90,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Specifiche ufficiali: client OpenVPN e WireGuard"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UCG-Ultra"
+        }
+      ]
+    },
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "141.8 x 127.6 x 30 mm (5.6 x 5 x 1.2\")"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Desktop compatto"
+        },
+        {
+          "voce": "Applicazioni UniFi",
+          "valore": "Network"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Dispositivi UniFi gestiti",
+          "valore": "30+"
+        },
+        {
+          "voce": "Utenti simultanei",
+          "valore": "300+"
+        },
+        {
+          "voce": "Porte WAN (massimo)",
+          "valore": "4"
+        },
+        {
+          "voce": "Porta WAN predefinita",
+          "valore": "(1) 2.5 GbE RJ45"
+        },
+        {
+          "voce": "Segmentazione",
+          "valore": "VLAN / sottoreti"
+        },
+        {
+          "voce": "Altre funzioni",
+          "valore": "Routing dinamico OSPF; QoS avanzata; mDNS; NAT avanzato (SNAT, DNAT, masquerade, NAT pooling, 1-to-1); server RADIUS integrato e RadSec; server DHCP personalizzabile; IPv6 ISP; IGMP proxy; report qualità e interruzioni Internet"
+        },
+        {
+          "voce": "Tabella indirizzi MAC",
+          "valore": "2,000"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "GbE RJ45",
+          "valore": "4 (1G/100M/10M)"
+        },
+        {
+          "voce": "2.5 GbE RJ45",
+          "valore": "1 (2.5G/1G/100M/10M)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Throughput IDS/IPS",
+          "valore": "1 Gbps"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sicurezza",
+      "righe": [
+        {
+          "voce": "Firewall e filtri",
+          "valore": "Firewall stateful; firewall di livello 7 con riconoscimento applicazioni; DPI e identificazione del traffico; firewall a zone con filtri avanzati (regioni, domini, app); filtro dei contenuti; IPS/IDS; blocco pubblicità"
+        },
+        {
+          "voce": "Firme IDS/IPS",
+          "valore": "55,000+ con CyberSecure"
+        }
+      ]
+    },
+    {
+      "gruppo": "VPN",
+      "righe": [
+        {
+          "voce": "Site-to-site",
+          "valore": "Site Magic, IPsec, OpenVPN"
+        },
+        {
+          "voce": "Server",
+          "valore": "Identity Endpoint One-Click VPN, Teleport, WireGuard, OpenVPN, L2TP"
+        },
+        {
+          "voce": "Client",
+          "valore": "OpenVPN, WireGuard"
+        }
+      ]
+    },
+    {
+      "gruppo": "WAN",
+      "righe": [
+        {
+          "voce": "Funzioni",
+          "valore": "SD-WAN senza licenza; bilanciamento multi-WAN; failover aggiuntivo con UniFi LTE Backup; politiche di instradamento WAN e VPN"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "6.2W"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "USB type C (5V DC/3A), adattatore incluso"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "100–240V AC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "21 BTU/hr"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Processore",
+          "valore": "Quad-core ARM Cortex-A53 a 1.5 GHz"
+        },
+        {
+          "voce": "Memoria di sistema",
+          "valore": "3 GB"
+        },
+        {
+          "voce": "Archiviazione interna",
+          "valore": "16 GB"
+        },
+        {
+          "voce": "Peso",
+          "valore": "520 g (1.1 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Policarbonato"
+        },
+        {
+          "voce": "Display",
+          "valore": "Display di stato da 0.96\""
+        },
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet, Bluetooth"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-10 to 40° C (14 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 04653-24-08356, SRRC"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "App mobile",
+          "valore": "UniFi iOS 10.12.0 o successiva; UniFi Android 10.11.2 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

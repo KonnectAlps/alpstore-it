@@ -1,0 +1,203 @@
+{
+  "id": "P02",
+  "nome": "UniFi G6 Turret",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Telecamera compatta con riconoscimento integrato, da soffitto o da parete, per interni ed esterni.",
+  "prezzo": 179,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-G6-Turret"
+        }
+      ]
+    },
+    {
+      "gruppo": "Panoramica",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "Ø100 x 95 mm (Ø3.9 x 3.7\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "30 m (98 ft)"
+        },
+        {
+          "voce": "Riconoscimento volti",
+          "valore": "✓"
+        },
+        {
+          "voce": "Riconoscimento targhe",
+          "valore": "✓"
+        },
+        {
+          "voce": "Rilevamenti intelligenti (persone, veicoli, animali)",
+          "valore": "✓"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "4K"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "H: 109.9°, V: 56.7°, D: 134.1°"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IP66"
+        },
+        {
+          "voce": "Resistenza a manomissione",
+          "valore": "IK04"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Soffitto, parete (inclusi); braccio, pendente, scatola di giunzione (opzionali)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "10/100 MbE RJ45"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Impostazioni immagine",
+          "valore": "Colore, luminosità, nitidezza, contrasto, bilanciamento del bianco, controllo esposizione, 2DNR, 3DNR, NR by motion, masking, text overlay, HDR"
+        },
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "8MP 3864 x 2160 (16:9)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "1/1.8\" 8MP"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "Focale fissa"
+        },
+        {
+          "voce": "Modalità notte",
+          "valore": "LED IR integrati e filtro IR cut"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "12.5W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "37–57V DC"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "PoE"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        },
+        {
+          "voce": "Peso",
+          "valore": "550 g (1.2 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Lega di alluminio, policarbonato"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Cavo",
+      "righe": [
+        {
+          "voce": "Connettore",
+          "valore": "RJ45"
+        },
+        {
+          "voce": "Diametro",
+          "valore": "4.5 mm (0.2\")"
+        },
+        {
+          "voce": "Lunghezza",
+          "valore": "30 cm (1 ft)"
+        },
+        {
+          "voce": "Materiale guaina",
+          "valore": "Elastomero termoplastico"
+        },
+        {
+          "voce": "Dimensioni custodia guaina",
+          "valore": "Ø20 x 70.6 mm (0.8 x 2.8\")"
+        },
+        {
+          "voce": "Materiale custodia guaina",
+          "valore": "Elastomero termoplastico, policarbonato, gomma siliconica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 50º C (-22 to 122º F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "0 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "✓"
+        },
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Telecamere e videocitofoni"
+}

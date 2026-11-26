@@ -1,0 +1,201 @@
+{
+  "id": "P04",
+  "nome": "UniFi G6 Instant",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Telecamera piccola con riconoscimento integrato, per uffici e negozi.",
+  "prezzo": 160,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-G6-Instant (pagina tecnica «uvc-g6-ins»; il codice non è scritto nel testo letto)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Panoramica",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "81.7 x 50.1 x 57.2 mm (3.2 x 2 x 2.3\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "6 m (20 ft)"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "4K"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "H: 109.9°, V: 56.7°, D: 134.1°"
+        },
+        {
+          "voce": "Audio",
+          "valore": "Bidirezionale"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IPX5"
+        },
+        {
+          "voce": "Resistenza a manomissione",
+          "valore": "IK04"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Accessorio per parete (incluso)"
+        },
+        {
+          "voce": "Funzioni software",
+          "valore": "Riconoscimento volti ✓; riconoscimento targhe ✓; rilevamenti intelligenti (persone, veicoli, animali) ✓"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "Wi-Fi 802.11 a/b/g/n/ac, Bluetooth"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Impostazioni immagine",
+          "valore": "Colore, luminosità, nitidezza, contrasto, bilanciamento del bianco, controllo esposizione, 2DNR, 3DNR, NR by motion, masking, text overlay, HDR"
+        },
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "8MP 3840 x 2160 (16:9)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "1/1.8” 8MP"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "Focale fissa"
+        },
+        {
+          "voce": "Modalità notte",
+          "valore": "LED IR integrati e filtro IR cut"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "7W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "5V DC, 2A"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "Alimentatore USB 5V 2A (incluso); adattatore da PoE a USB-C (non incluso)"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        },
+        {
+          "voce": "Peso",
+          "valore": "180 g (6.3 oz)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Policarbonato"
+        },
+        {
+          "voce": "Materiale supporto",
+          "valore": "Policarbonato"
+        },
+        {
+          "voce": "Slot di espansione",
+          "valore": "Scheda microSD"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Cavo",
+      "righe": [
+        {
+          "voce": "Connettore",
+          "valore": "USB Type-C to USB Type-C"
+        },
+        {
+          "voce": "Diametro",
+          "valore": "3 mm (0.12\")"
+        },
+        {
+          "voce": "Lunghezza",
+          "valore": "2 m (6.6 ft)"
+        },
+        {
+          "voce": "Materiale guaina",
+          "valore": "Elastomero termoplastico"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-20 to 40° C (-4 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "0 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "✓"
+        },
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, SRRC"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Telecamere e videocitofoni"
+}

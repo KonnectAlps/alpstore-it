@@ -1,0 +1,239 @@
+{
+  "id": "P34",
+  "nome": "Teltonika RUT276",
+  "marca": "Teltonika",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "iot"
+  ],
+  "descrizione": "Router industriale 5G RedCap per l'IoT, con porte seriali e doppia linea.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM negli specifiche ufficiali"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "dedotto",
+      "motivo": "Stessa famiglia Teltonika dei modelli citati dalla guida (RUTM50, TRB500); RUT276 non è citato"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Il vecchio sito offre la «VPN gestita» ma non la lega a un modello; client VPN dichiarati nel datasheet ufficiale (verificato il 26/11)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Router compatto 5G RedCap (Release 17) con fallback LTE Cat 4, alloggiamento in alluminio anodizzato"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "5G",
+          "valore": "Sub-6 GHz SA, fino a 223 Mbit/s DL e 123 Mbit/s UL"
+        },
+        {
+          "voce": "4G",
+          "valore": "LTE Cat 4, fino a 195 Mbit/s DL e 105 Mbit/s UL"
+        },
+        {
+          "voce": "Bande 5G NR SA",
+          "valore": "n1, n2, n3, n5, n7, n8, n12, n13, n14, n18, n20, n25, n26, n28, n30, n38, n40, n41, n48, n66, n70, n71, n77, n78, n79"
+        },
+        {
+          "voce": "Bande LTE FDD",
+          "valore": "B1, B2, B3, B4, B5, B7, B8, B12, B13, B14, B17, B18, B19, B20, B25, B26, B28, B30, B66, B70, B71"
+        },
+        {
+          "voce": "Bande LTE TDD",
+          "valore": "B34, B38, B39, B40, B41, B42, B43, B48"
+        },
+        {
+          "voce": "Antenne",
+          "valore": "2 x SMA"
+        },
+        {
+          "voce": "Potenza RF massima",
+          "valore": "25 dBm (4G e 5G), 28 dBm sulle bande HPUE"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "2 x Mini SIM (2FF), 1,8 V / 3 V, portaschede a due livelli"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "802.11b/g/n (Wi-Fi 4), AP, client (STA), mesh 802.11s, multi-AP; fino a 50 connessioni; 1 antenna RP-SMA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "2 x RJ45 10/100 (1 WAN + 1 LAN), auto MDI/MDIX"
+        }
+      ]
+    },
+    {
+      "gruppo": "Seriale",
+      "righe": [
+        {
+          "voce": "Interfacce",
+          "valore": "RS232 (senza segnali di flusso) e RS485 half-duplex a 2 fili su morsettiera a 6 poli"
+        }
+      ]
+    },
+    {
+      "gruppo": "Archiviazione",
+      "righe": [
+        {
+          "voce": "microSD",
+          "valore": "1 slot, fino a 2 TB (FAT32, NTFS, ext2/3/4)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingresso DC",
+          "valore": "9-57 V DC, presa a 2 poli, protezione da inversione di polarità e sovratensioni"
+        },
+        {
+          "voce": "PoE",
+          "valore": "attivo 802.3af classe 0 (12,94 W) su porta LAN; passivo sulle coppie 4,5(+) / 7,8(-) a 16-57 V DC"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "a riposo < 2 W; massimo < 3,5 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Processore",
+      "righe": [
+        {
+          "voce": "CPU",
+          "valore": "MediaTek 580 MHz MIPS 24KEc; RAM 128 MB DDR2; flash 32 MB SPI"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 a 75 °C"
+        },
+        {
+          "voce": "Umidità",
+          "valore": "10-90 % senza condensa"
+        },
+        {
+          "voce": "Protezione",
+          "valore": "IP30"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fisico",
+      "righe": [
+        {
+          "voce": "Dimensioni L x A x P",
+          "valore": "83 x 25 x 83 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "132 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "guida DIN, parete o piano (ognuno richiede un kit)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Elenco",
+          "valore": "EMEA: CE, UKCA, RoHS, REACH, WEEE; APAC: RCM; Americhe: FCC, IC; CB Scheme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "VPN",
+          "valore": "OpenVPN, IPsec (IKEv1/IKEv2), GRE, PPTP, L2TP (anche L2TPv3), Stunnel, DMVPN, SSTP, ZeroTier, WireGuard, Tinc, EoIP, OpenConnect"
+        },
+        {
+          "voce": "Failover",
+          "valore": "backup WAN su Wi-Fi, mobile, VRRP o cavo, con failover automatico; bilanciamento su più WAN"
+        },
+        {
+          "voce": "DNS",
+          "valore": "proxy DNS over HTTPS; DDNS con 77 provider"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ordine",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "RUT276000000 (senza alimentatore); variante globale 0*****, esclusi Russia, Bielorussia, Iran"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "ruolo": "router 5G",
+  "tipo": "Router e modem 5G"
+}

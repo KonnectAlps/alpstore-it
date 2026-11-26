@@ -1,0 +1,119 @@
+/* AlpStore — design tokens (CSS variables)
+ * Estratto del design system. Separato da alpstore-web: non importare nulla dal vecchio sito.
+ * Stato: v1 — 23/11/2026. Etichette nel documento DESIGN-SYSTEM.md (osservato / dedotto / proposto).
+ * Font: Roboto + Big Shoulders Display (come KonnectAlps). Caricarli con next/font e
+ * esporre --font-roboto e --font-big-shoulders. Nessun font mono.
+ */
+
+:root {
+  /* ── Colore: neutri ───────────────────────────────────────────── */
+  --color-paper: #ffffff;          /* sfondo pagina (prevalente) */
+  --color-paper-warm: #fffffa;     /* testo su scuro; token KonnectAlps --bg-light */
+  --color-ink: #111311;            /* nero sezioni scure e testo su chiaro; KonnectAlps --bg-dark */
+  --color-surface-light: #f0f0f0;  /* card/tile su bianco, campi, hover ghost */
+  --color-surface-dark: #2e3530;   /* tile/etichette su nero; KonnectAlps --bg-surface */
+  --color-text-muted: #4a4a4a;     /* testo secondario su chiaro (8,9:1 su bianco) */
+  --color-text-muted-dark: #a1b2a8;/* testo secondario su scuro (8,4:1 su ink) */
+  --color-field-border: #7d827f;   /* bordo campi input (3,9:1 su bianco, 4,8:1 su ink) */
+  --hairline-light: rgb(17 19 17 / 14%); /* filetti su chiaro  (KonnectAlps --cb-border) */
+  --hairline-dark: rgb(255 255 250 / 16%); /* filetti su scuro */
+
+  /* ── Colore: primary (solo CTA e dettagli di brand) ───────────── */
+  --color-primary: #90fd94;
+  --color-primary-hover: #7fe885;
+  --color-primary-active: color-mix(in oklab, var(--color-primary) 85%, var(--color-ink));
+  --color-on-primary: #111311;
+  --color-surface-light-active: color-mix(in oklab, var(--color-surface-light) 85%, var(--color-ink)); /* attivo ghost su chiaro (≈ #cacaca) */
+
+  /* ── Colore: servizi (mai su testo; forte = piccolo, soft = grande) */
+  --svc-iot: #ff8336;
+  --svc-iot-soft: #ffcdaf;
+  --svc-cyber: #c9d7ff;            /* un solo valore, come in KonnectAlps */
+  --svc-cyber-soft: #c9d7ff;
+  --svc-conn: #f3ff14;
+  --svc-conn-soft: #faffa1;
+  --svc-wireless: #f838ff;
+  --svc-wireless-soft: #fcafff;
+  /* Videosorveglianza = neutro, senza bordo: --color-surface-light su chiaro, --color-surface-dark su scuro */
+
+  /* ── Colore: stati (proposto) ─────────────────────────────────── */
+  --color-error: #ef4444;          /* bordo/icona (3,8:1 su bianco); token KonnectAlps --destructive */
+  --color-error-text: #b91c1c;     /* testo su chiaro (6,5:1 su bianco) */
+  --color-error-on-dark: #ff6568;  /* su ink (6,5:1) */
+  --color-success-text: #1f6b35;   /* testo su chiaro (6,5:1) */
+  --color-success-on-dark: #90fd94;
+
+  /* ── Tipografia ───────────────────────────────────────────────── */
+  --font-sans: "Roboto", system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", var(--font-big-shoulders), system-ui, sans-serif;
+
+  /* Scala display: 1,333 (desktop ≥1440) / 1,2 (mobile 390); interpolata 390→1440 px */
+  --text-h1: clamp(3.125rem, 2.2429rem + 3.619vw, 5.5rem);   /* 50 → 88 px */
+  --text-h2: clamp(2.5625rem, 1.9821rem + 2.381vw, 4.125rem);/* 41 → 66 px */
+  --text-h3: clamp(2.1875rem, 1.8393rem + 1.4286vw, 3.125rem);/* 35 → 50 px */
+  --text-h4: clamp(1.8125rem, 1.6268rem + 0.7619vw, 2.3125rem);/* 29 → 37 px */
+  --text-h5: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);    /* 24 → 28 px */
+  --text-lead: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);/* 18 → 20 px */
+  --text-body: 1rem;      /* 16 px */
+  --text-small: 0.875rem; /* 14 px — minimo ammesso */
+
+  /* ── Spaziatura: base 4 px ────────────────────────────────────── */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12  = gap fra tile */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24  = gutter colonne, padding tile */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+  --space-32: 8rem;    /* 128 */
+  --section-y: clamp(4rem, 2.5143rem + 6.0952vw, 8rem);      /* 64 → 128 px tra sezioni */
+  --section-y-tight: clamp(3rem, 1.8857rem + 4.5714vw, 6rem);/* 48 → 96 px */
+
+  /* ── Griglia ──────────────────────────────────────────────────── */
+  --grid-cols: 12;
+  --grid-gutter: 24px;
+  --tile-gap: 12px;
+  --grid-max: 1440px;
+  --grid-margin: clamp(1.5rem, 0.9429rem + 2.2857vw, 3rem); /* 24 → 48 px */
+
+  /* ── Forme ────────────────────────────────────────────────────── */
+  --radius-tile: 24px;
+  --radius-card: 16px;
+  --radius-button: 16px;  /* come CTA KonnectAlps */
+  --radius-field: 12px;
+  --radius-pill: 999px;
+
+  /* ── Dimensioni di controllo (target touch ≥ 44 px) ───────────── */
+  --control-h: 50px;      /* bottoni desktop */
+  --control-h-mobile: 48px;
+  --target-min: 44px;
+
+  /* ── Ombre e motion ───────────────────────────────────────────── */
+  --shadow-float: 0 8px 24px rgb(17 19 17 / 12%); /* solo elementi flottanti (nav pill, pannelli in overlap) */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+
+  /* ── Focus ────────────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--color-ink);
+  --focus-ring-dark: 2px solid var(--color-paper-warm);
+  --focus-offset: 2px;
+}
+
+/* Titoli: specifica fissa (non modificare) */
+.font-display,
+h1, h2, h3, h4, h5 {
+  font-family: "Big Shoulders Display", var(--font-big-shoulders), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Dati tecnici: Roboto con numeri tabulari (nessun mono) */
+.data, .tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}

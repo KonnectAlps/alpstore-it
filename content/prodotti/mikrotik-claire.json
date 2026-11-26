@@ -1,0 +1,164 @@
+{
+  "id": "P44",
+  "nome": "MikroTik CLAIRÉ",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Misura la qualità dell'aria negli ambienti chiusi: CO₂, polveri, VOC, temperatura e umidità.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "IAQM-THC2PV-W"
+        },
+        {
+          "voce": "MTBF",
+          "valore": "circa 100.000 ore a 25 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi DC",
+          "valore": "2"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "1 W"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "USB Type-C oppure morsetto 5 V DC per alimentatore LPS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "20"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fonte",
+      "righe": [
+        {
+          "voce": "Dettaglio",
+          "valore": "manuale ufficiale https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g e brochure PDF concordano",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sensori",
+      "righe": [
+        {
+          "voce": "Temperatura",
+          "valore": "0 … +50 °C, precisione tipica ±0,5 °C (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Umidità relativa",
+          "valore": "0-100 %RH, precisione tipica ±4 % (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "CO2",
+          "valore": "400-2000 ppm, ±50 ppm ±5 %; Sensirion SCD40 (fotoacustico), calibrazione automatica settimanale"
+        },
+        {
+          "voce": "PM2.5",
+          "valore": "0-1000 µg/m³, ±10 % (la brochure riporta per errore \"µm/m³\")",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "PM10",
+          "valore": "0-1000 µg/m³, ±25 %"
+        },
+        {
+          "voce": "VOC",
+          "valore": "1-500 punti VOC Index"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Protocollo",
+          "valore": "Matter over Thread; Bluetooth solo per la configurazione iniziale"
+        }
+      ]
+    },
+    {
+      "gruppo": "Display",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "a colori 2\", retroilluminato a luminosità automatica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "76 x 76 x 24 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "da scrivania o a parete con staffa; vite di sicurezza opzionale"
+        }
+      ]
+    },
+    {
+      "gruppo": "Varianti",
+      "righe": [
+        {
+          "voce": "Colore",
+          "valore": "IAQM-THC2PV-W bianco, IAQM-THC2PV-G grigio (stesse specifiche)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Uso",
+      "righe": [
+        {
+          "voce": "Ambiente",
+          "valore": "solo interni"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "P28",
+  "nome": "UniFi Adattatore PoE 48V",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Alimenta una telecamera dove non c'è uno switch PoE.",
+  "prezzo": 15,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "POE-48-24W-G"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "92 x 60 x 33 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "159 g"
+        },
+        {
+          "voce": "Cavo di alimentazione",
+          "valore": "Incluso"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Tensione di uscita",
+          "valore": "48 V DC @ 0.5 A (24 W)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Indicatore attività LAN",
+          "valore": "No"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

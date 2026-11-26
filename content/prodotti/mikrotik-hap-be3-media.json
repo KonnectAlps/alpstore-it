@@ -1,0 +1,187 @@
+{
+  "id": "K02",
+  "nome": "MikroTik hAP be3 Media",
+  "marca": "MikroTik",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Router Wi-Fi 7 da interno con cinque porte 2,5G, lettore microSD e porte USB.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "MA53UG+HbeH"
+        }
+      ]
+    },
+    {
+      "gruppo": "CPU",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "IPQ-5322 ARM 64 bit, 4 core, fino a 1.5 GHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "2 GB / 512 MB NAND"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 6"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Generazione",
+          "valore": "Wi-Fi 7 su 2.4, 5, 6 GHz (BE9300)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "max 688 Mbit/s, 2 chain, 4 dBi"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "max 2882 Mbit/s, 2 chain, 7.5 dBi"
+        },
+        {
+          "voce": "6 GHz",
+          "valore": "max 5764 Mbit/s, 2 chain, 8 dBi"
+        },
+        {
+          "voce": "Standard",
+          "valore": "Wi-Fi 7 tri-banda BE9300: 688 / 2882 / 5764 Mbit/s (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "5 x 2.5G"
+        }
+      ]
+    },
+    {
+      "gruppo": "USB",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "3 x USB 3.0 tipo A (max 1.5 A)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "jack DC 24-57 V; PoE-IN 802.3af/at 24-57 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "29 W (20 W senza accessori)"
+        },
+        {
+          "voce": "Ingressi",
+          "valore": "jack DC e PoE-in 802.3af/at, 24-57 V; consumo max 29 W (20 W senza accessori) (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Raffreddamento",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Passivo"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura testata",
+          "valore": "-30 to 50 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP20"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "5.4"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Incluso",
+      "righe": [
+        {
+          "voce": "Parti",
+          "valore": "alimentatore 24 V 1.5 A"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Elenco",
+          "valore": "5 x 2.5G, 3 x USB 3.0, microSD (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

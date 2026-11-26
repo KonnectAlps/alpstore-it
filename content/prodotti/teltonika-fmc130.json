@@ -1,0 +1,206 @@
+{
+  "id": "P53",
+  "nome": "Teltonika FMC130",
+  "marca": "Teltonika",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Localizzatore per furgoni e mezzi d'opera.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea",
+    "documenti-personale"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM nelle specifiche ufficiali (4G Cat 1/LTE-M/NB-IoT)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Terminale LTE avanzato con ingressi configurabili"
+        }
+      ]
+    },
+    {
+      "gruppo": "Tecnologia",
+      "righe": [
+        {
+          "voce": "Reti",
+          "valore": "LTE Cat 1 / 2G GSM-GPRS / GNSS / Bluetooth LE"
+        }
+      ]
+    },
+    {
+      "gruppo": "GNSS",
+      "righe": [
+        {
+          "voce": "Costellazioni",
+          "valore": "GPS, GLONASS, Galileo, BeiDou, QZSS, AGPS"
+        },
+        {
+          "voce": "Precisione posizione",
+          "valore": "< 2.5 m CEP"
+        }
+      ]
+    },
+    {
+      "gruppo": "Cellulare",
+      "righe": [
+        {
+          "voce": "Bande 2G",
+          "valore": "GSM B2/B3/B5/B8"
+        },
+        {
+          "voce": "Bande 4G (variante ME1)",
+          "valore": "FDD B1/B3/B5/B7/B8/B20; TDD B38/B40/B41"
+        },
+        {
+          "voce": "Bande 4G (variante ME3)",
+          "valore": "FDD B1/B3/B7/B8/B20/B28; TDD B38/B40/B41"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dati",
+      "righe": [
+        {
+          "voce": "LTE FDD",
+          "valore": "max 10 Mbit/s DL / 5 Mbit/s UL"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "4.0 + LE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Tensione ingresso",
+          "valore": "10–30 V DC con protezione da sovratensione"
+        }
+      ]
+    },
+    {
+      "gruppo": "Batteria",
+      "righe": [
+        {
+          "voce": "Backup interna",
+          "valore": "Li-Ion 170 mAh, 3.7 V"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "12 V max",
+          "valore": "< 250 mA; nominale < 33 mA; Deep Sleep < 5 mA"
+        }
+      ]
+    },
+    {
+      "gruppo": "I/O",
+      "righe": [
+        {
+          "voce": "Ingressi digitali",
+          "valore": "3"
+        },
+        {
+          "voce": "Uscite digitali",
+          "valore": "3"
+        },
+        {
+          "voce": "Ingressi analogici",
+          "valore": "2"
+        },
+        {
+          "voce": "Altro",
+          "valore": "1 ingresso CAN adapter; 1 x 1-Wire; USB 2.0 Micro-USB; 2 LED"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Micro-SIM o eSIM"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "Flash",
+          "valore": "128 MB"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-20 to 40 °C con batteria; -20 to 85 °C senza batteria"
+        },
+        {
+          "voce": "Umidità",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP41"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x P x A",
+          "valore": "65 x 56.6 x 20.6 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "61 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE/RED, E-Mark, EAC, RoHS, REACH (e altre)"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Localizzatori"
+}

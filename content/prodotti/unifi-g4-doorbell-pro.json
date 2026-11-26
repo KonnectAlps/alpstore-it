@@ -1,0 +1,243 @@
+{
+  "id": "P12",
+  "nome": "UniFi G4 Doorbell Pro",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Videocitofono: si risponde al campanello dal telefono.",
+  "prezzo": 270,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-G4 Doorbell Pro"
+        }
+      ]
+    },
+    {
+      "gruppo": "Caratteristiche",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "160.6 x 51.7 x 28.7 mm (6.3 x 2 x 1.1\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "6 m (20 ft)"
+        },
+        {
+          "voce": "Rilevamenti intelligenti",
+          "valore": "Persone, veicoli, animali"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "FHD"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "Telecamera principale: H: 138°, V: 114°, D: 155°; telecamera pacchi: H: 97.5°, V: 79.4°, D: 118.2°"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IPX4"
+        }
+      ]
+    },
+    {
+      "gruppo": "Audio",
+      "righe": [
+        {
+          "voce": "Audio",
+          "valore": "Bidirezionale"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Montaggio",
+          "valore": "Parete piana, cuneo da 20° (inclusi)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzionalità",
+      "righe": [
+        {
+          "voce": "Accesso",
+          "valore": "Tessera e portachiavi NFC"
+        },
+        {
+          "voce": "Citofono",
+          "valore": "Citofono bidirezionale e campanello"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Interfaccia",
+          "valore": "Wi-Fi 802.11a/b/g/n/ac, Bluetooth 5.0; GbE con UACC-Adapter-DBPOE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "Principale: 2MP 1600 x 1200 (4:3); telecamera pacchi: 2MP 1600 x 1200 (4:3)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "Principale: 5MP CMOS; telecamera pacchi: 8MP CMOS"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "Focale fissa"
+        },
+        {
+          "voce": "Modalità notte",
+          "valore": "LED IR integrati e filtro IR cut"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "10W"
+        },
+        {
+          "voce": "Metodo",
+          "valore": "16—24V AC, 1.25A max, 50/60 Hz; cavo USB-C 5V DC, 2A"
+        }
+      ]
+    },
+    {
+      "gruppo": "Processore",
+      "righe": [
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Dispositivo",
+          "valore": "253 g (8.9 oz)"
+        },
+        {
+          "voce": "Con supporto piano",
+          "valore": "286 g (10.1 oz)"
+        },
+        {
+          "voce": "Con supporto a cuneo 20°",
+          "valore": "325 g (11.5 oz)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Materiali",
+      "righe": [
+        {
+          "voce": "Involucro",
+          "valore": "Policarbonato, lega di alluminio"
+        },
+        {
+          "voce": "Supporto piano",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Supporto a cuneo 20°",
+          "valore": "Policarbonato"
+        }
+      ]
+    },
+    {
+      "gruppo": "Pulsanti",
+      "righe": [
+        {
+          "voce": "Pulsanti",
+          "valore": "(1) Pulsante campanello, (1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Compatibilità",
+      "righe": [
+        {
+          "voce": "Campanelli compatibili",
+          "valore": "Meccanici: Broan-NuTone LA126WH, LA11WH, LA39WH; Heath Zenith SL-2735; Craftmade CTPW-RG; Newhouse Hardware CHM3D. Digitali: Broan-NuTone LA600WH; IQ AMERICA DW-2850, DW-2840"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-10 to 40° C (14 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Trasformatore",
+      "righe": [
+        {
+          "voce": "Nella confezione per la versione EU",
+          "valore": "Sì"
+        },
+        {
+          "voce": "Ingresso (230V)",
+          "valore": "230V, 50/60Hz"
+        },
+        {
+          "voce": "Ingresso (16V AC)",
+          "valore": "16V AC, 15VA"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-5 to 35° C (23 to 95° F)"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Telecamere e videocitofoni"
+}

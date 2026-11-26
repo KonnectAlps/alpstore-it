@@ -1,0 +1,273 @@
+{
+  "id": "P14",
+  "nome": "UniFi Dream Machine Pro",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Gateway da armadio con registratore per le telecamere e controller di tutta la sede.",
+  "prezzo": 340,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Specifiche ufficiali: client OpenVPN e WireGuard"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UDM-Pro"
+        }
+      ]
+    },
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "442.4 x 43.7 x 285.6 mm (17.4 x 1.7 x 11.2\")"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Montaggio a rack (1U)"
+        },
+        {
+          "voce": "Applicazioni UniFi",
+          "valore": "Network, Protect, Access, Talk, Connect"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Dispositivi UniFi gestiti",
+          "valore": "100+"
+        },
+        {
+          "voce": "Telecamere gestite",
+          "valore": "(24) HD, (14) 2K, (8) 4K"
+        },
+        {
+          "voce": "Access Hub gestiti",
+          "valore": "150"
+        },
+        {
+          "voce": "Utenti simultanei",
+          "valore": "1,000+"
+        },
+        {
+          "voce": "Porte WAN (massimo)",
+          "valore": "8"
+        },
+        {
+          "voce": "Porte WAN predefinite",
+          "valore": "(1) 10G SFP+, (1) GbE RJ45"
+        },
+        {
+          "voce": "Segmentazione",
+          "valore": "VLAN / sottoreti"
+        },
+        {
+          "voce": "Altre funzioni",
+          "valore": "Shadow Mode (VRRP), LACP, routing dinamico OSPF e BGP, QoS avanzata, mDNS, NAT avanzato, server RADIUS integrato e RadSec, DHCP personalizzabile, IPv6 ISP, IGMP proxy, report qualità e interruzioni Internet"
+        },
+        {
+          "voce": "Tabella indirizzi MAC",
+          "valore": "4,000"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "GbE RJ45",
+          "valore": "9 (1G/100M/10M)"
+        },
+        {
+          "voce": "10G SFP+",
+          "valore": "2 (10G/1G)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Throughput IDS/IPS",
+          "valore": "3.5 Gbps"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ridondanza",
+      "righe": [
+        {
+          "voce": "Funzioni",
+          "valore": "Shadow Mode (VRRP), failover del gateway, backup alimentazione DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sicurezza",
+      "righe": [
+        {
+          "voce": "Firewall e filtri",
+          "valore": "Firewall stateful; firewall di livello 7 con riconoscimento applicazioni; DPI; firewall a zone con filtri avanzati; filtro dei contenuti; IPS/IDS; blocco pubblicità"
+        },
+        {
+          "voce": "Firme IDS/IPS",
+          "valore": "55,000+ con CyberSecure"
+        }
+      ]
+    },
+    {
+      "gruppo": "VPN",
+      "righe": [
+        {
+          "voce": "Site-to-site",
+          "valore": "Site Magic, IPsec, OpenVPN"
+        },
+        {
+          "voce": "Server",
+          "valore": "Identity Endpoint One-Click VPN, Teleport, WireGuard, OpenVPN, L2TP"
+        },
+        {
+          "voce": "Client",
+          "valore": "OpenVPN, WireGuard"
+        }
+      ]
+    },
+    {
+      "gruppo": "WAN",
+      "righe": [
+        {
+          "voce": "Funzioni",
+          "valore": "SD-WAN senza licenza; bilanciamento multi-WAN; failover aggiuntivo con UniFi LTE Backup; politiche di instradamento WAN e VPN"
+        }
+      ]
+    },
+    {
+      "gruppo": "Archiviazione",
+      "righe": [
+        {
+          "voce": "Alloggiamenti NVR",
+          "valore": "(1) bay HDD da 3.5\""
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "33W"
+        },
+        {
+          "voce": "Ingressi",
+          "valore": "(1) AC universale 100–240V, 50/60 Hz; (1) USP-RPS DC"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "AC/DC interno, 50W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "112 BTU/hr"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Processore",
+          "valore": "Quad-core ARM Cortex-A57 a 1.7 GHz"
+        },
+        {
+          "voce": "Memoria di sistema",
+          "valore": "4 GB"
+        },
+        {
+          "voce": "Archiviazione interna",
+          "valore": "16 GB"
+        },
+        {
+          "voce": "Peso",
+          "valore": "3.9 kg (8.6 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Alluminio CNC, acciaio SGCC"
+        },
+        {
+          "voce": "Display",
+          "valore": "Touchscreen da 1.3\""
+        },
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet, Bluetooth"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "ESD/EMP",
+          "valore": "Aria ±15kV, contatto ±8kV"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-10 to 40° C (14 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 01136-20-08356, SRRC"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e gateway di rete"
+}

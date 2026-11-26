@@ -1,0 +1,181 @@
+{
+  "id": "P22",
+  "nome": "UniFi Access point U7 Pro Wall",
+  "marca": "UniFi",
+  "ambito": "wireless",
+  "ambitiSecondari": [],
+  "descrizione": "Access point Wi-Fi 7 da parete per camere d'albergo, corridoi e stanze.",
+  "prezzo": 185,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "U7-Pro-Wall"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "150 x 103 x 36 mm (5.9 x 4.1 x 1.4\")"
+        },
+        {
+          "voce": "Peso",
+          "valore": "580 g (1.3 lb)"
+        },
+        {
+          "voce": "Materiali",
+          "valore": "Policarbonato, alluminio; staffa in alluminio"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "A parete (supporto incluso)"
+        },
+        {
+          "voce": "LED",
+          "valore": "Sistema: bianco/blu"
+        },
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "Wi-Fi 7"
+        },
+        {
+          "voce": "Flussi spaziali",
+          "valore": "6"
+        },
+        {
+          "voce": "Copertura",
+          "valore": "140 m² (1,500 ft²)"
+        },
+        {
+          "voce": "Client massimi",
+          "valore": "300+"
+        },
+        {
+          "voce": "BSSID massimi",
+          "valore": "8 per radio"
+        }
+      ]
+    },
+    {
+      "gruppo": "Radio",
+      "righe": [
+        {
+          "voce": "MIMO",
+          "valore": "6 GHz, 5 GHz e 2.4 GHz: 2 x 2 (DL/UL MU-MIMO)"
+        },
+        {
+          "voce": "Velocità massima",
+          "valore": "6 GHz 5.8 Gbps (BW320); 5 GHz 4.3 Gbps (BW240); 2.4 GHz 688 Mbps (BW40)"
+        },
+        {
+          "voce": "Guadagno antenna",
+          "valore": "6 GHz 6 dBi; 5 GHz 5 dBi; 2.4 GHz 4 dBi"
+        },
+        {
+          "voce": "Potenza TX massima",
+          "valore": "6 GHz 23 dBm; 5 GHz 26 dBm; 2.4 GHz 22 dBm"
+        },
+        {
+          "voce": "Larghezza canali",
+          "valore": "HT 20/40, VHT 20/40/80/160, HE 20/40/80/160, EHT 20/40/80/160/240/320 (MHz)"
+        },
+        {
+          "voce": "Frequenze operative (mondo)",
+          "valore": "2400 - 2483.5 MHz; 5150 - 5850 MHz; 5925 - 7125 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Interfaccia",
+      "righe": [
+        {
+          "voce": "Uplink",
+          "valore": "2.5 GbE"
+        },
+        {
+          "voce": "Porta di rete",
+          "valore": "(1) RJ45 1/2.5 GbE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Metodo",
+          "valore": "PoE+"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "22W"
+        },
+        {
+          "voce": "Intervallo tensione",
+          "valore": "44–57V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzioni",
+      "righe": [
+        {
+          "voce": "Rete Wi-Fi",
+          "valore": "Mesh, band steering, 802.11v/r/k, gestione radio avanzata, Passpoint"
+        },
+        {
+          "voce": "Accesso ospiti",
+          "valore": "Captive portal, pagina personalizzata, voucher, pagamento, portale esterno, password, isolamento ospiti, PPSK, isolamento client, RadSec, VLAN assegnata da RADIUS, limiti di velocità e pianificazione Wi-Fi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 60° C (-22 to 140° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 10022-24-08356"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Requisito",
+          "valore": "UniFi Network 8.1.113 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Access point Wi-Fi"
+}

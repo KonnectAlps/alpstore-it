@@ -1,0 +1,83 @@
+# AlpStore, sito di prova
+
+Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non invia richieste e tutte le pagine sono escluse dai motori di ricerca.
+
+**Stato:** fase 1, pagine pilota. Sono complete Home, catalogo e schede prodotto con la selezione. Le altre pagine mostrano il testo «Pagina in preparazione».
+
+`GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva quando ci sono anche gli articoli.
+
+## Comandi sul Mac
+
+Serve Node 22 (`node -v`; la versione è indicata in `package.json` e `.nvmrc`). Dalla cartella `11-sito/sito/`:
+
+```bash
+npm install        # la prima volta, e quando cambia package-lock.json
+npm run dev        # anteprima mentre lavori: http://localhost:3000
+npm run build      # controlla i contenuti e crea il sito in out/
+npm run anteprima  # mostra il sito compilato: http://localhost:4173
+npm run controlla  # solo controllo dei contenuti
+npm run tipi       # controllo TypeScript
+```
+
+Il sito è stato compilato e provato in un ambiente Linux separato. **Non è stato provato sul Mac.**
+
+## Come si lavora
+
+Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
+
+1. Prima di toccare qualcosa: `git pull` (quando ci sarà il collegamento a GitHub).
+2. `npm run dev`, poi modifica i file.
+3. `npm run build`. **`npm run dev` da solo non basta.** In anteprima un contenuto sbagliato compare come errore nel terminale e nel browser, ma solo la build conferma che l'intero sito si compila.
+4. `git add`, `git commit`, `git push`.
+
+### Se anche il titolare modifica i file su GitHub
+
+- Fai sempre `git pull` prima di iniziare, e di nuovo prima del `push`.
+- `Updates were rejected` al `push`: su GitHub ci sono modifiche che non hai. Fai `git pull`.
+- `CONFLICT` al `pull`: la stessa riga è stata cambiata in due posti. Nel file trovi `<<<<<<<`, `=======`, `>>>>>>>`. Tieni il testo giusto, cancella i tre segni, esegui `npm run build`, poi `git add` e `git commit`.
+- Per annullare il tentativo: `git merge --abort` (oppure `git rebase --abort`).
+
+## Dove stanno le cose
+
+| Cartella o file | Contenuto |
+|---|---|
+| `content/prodotti/` | un file JSON per prodotto |
+| `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni |
+| `content/esempi/` | un file per esempio di soluzione |
+| `immagini/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
+| `lib/contenuti/leggi.mjs` | regole di controllo dei contenuti |
+| `scripts/importazione/` | importazione iniziale dei dati e relativo rapporto |
+
+Aggiungendo un file in `content/prodotti/`, catalogo, filtri, pagine e conteggi si aggiornano da soli. Un file non valido ferma la build con un messaggio che indica file, campo e correzione.
+
+In `content/impostazioni.json`, `compatibilitaDedotteAttive` accende o spegne in un colpo le compatibilità **dedotte**. Non sono confermate dall'azienda: vanno validate prima dell'uso pubblico.
+
+### Importazione iniziale
+
+La build **non** esegue lo script. Serve solo a creare i dati di partenza e, senza `--sovrascrivi`, non riscrive i file già presenti. Con `--sovrascrivi` cancella le modifiche fatte a mano. Legge le fonti in `alpstore/`, fuori dal repository.
+
+## Scelte tecniche
+
+- **Tailwind 4** carica con `@config` il file `tailwind.config.ts` (formato versione 3), copiato senza modifiche. `styles/tokens.css` è una copia identica del file del design system.
+- **Font** con `next/font/local` sui file dei pacchetti `@fontsource`: vengono serviti dal sito, senza richieste a servizi esterni, e la build non ha bisogno di scaricarli.
+- `"type": "module"` in `package.json` evita un avviso di Node quando legge `tailwind.config.ts`.
+- `agentRules: false` in `next.config.ts` evita che `npm run dev` crei da solo `AGENTS.md`.
+
+## Motori di ricerca
+
+- **Prova:** tutte le pagine hanno `noindex` e `robots.txt` blocca la scansione.
+- **Produzione:** restano escluse solo Selezione, Richiesta inviata e pagina 404. Vanno cambiati `app/layout.tsx` e `app/robots.ts`.
+- Nota: se `robots.txt` blocca la scansione, un motore di ricerca non legge il `noindex`, e un indirizzo linkato da fuori può comparire comunque. Per tenere privata la prova è più sicuro proteggere l'accesso.
+
+## Invio della richiesta
+
+Non è implementato. Con un servizio di posta (per esempio Resend) servirà codice sul server: la scelta `output: "export"` andrà rivista.
+
+## Prima di pubblicare con Vercel: da controllare
+
+Il progetto è solo preparato. Nessun collegamento a GitHub o Vercel è stato fatto né provato. I punti seguenti vengono dalla documentazione consultata il 26/11 e vanno ricontrollati al momento del collegamento.
+
+- Il piano Hobby non consente l'uso commerciale: serve Pro o Enterprise.
+- Con un repository privato, chi firma un commit deve essere membro del team Vercel e avere GitHub collegato. Vale anche per il titolare.
+- Il team esiste. Piano e membri non sono verificati.
+- Il proprietario del repository non è deciso. Proposta: l'azienda.

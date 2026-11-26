@@ -1,0 +1,133 @@
+{
+  "id": "P10",
+  "nome": "UniFi SuperLink Gateway",
+  "marca": "UniFi",
+  "ambito": "iot",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Gateway che collega alla rete i sensori senza fili.",
+  "prezzo": 115,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni con antenna",
+          "valore": "159.3 x 81.9 x 26 mm"
+        },
+        {
+          "voce": "Dimensioni con supporto DIN",
+          "valore": "159.3 x 81.9 x 38.5 mm"
+        },
+        {
+          "voce": "Dimensioni con supporto a parete",
+          "valore": "159.3 x 81.9 x 30.5 mm"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Parete e guida DIN"
+        },
+        {
+          "voce": "Peso",
+          "valore": "179 g"
+        },
+        {
+          "voce": "Materiale",
+          "valore": "Policarbonato, lega di alluminio"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Applicazione UniFi",
+          "valore": "Protect"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Interfaccia",
+          "valore": "1 x RJ45 10/100 MbE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Radio",
+          "valore": "Bluetooth 5.2 e SuperLink (proprietario)"
+        },
+        {
+          "voce": "Frequenza Bluetooth",
+          "valore": "2400–2480 MHz"
+        },
+        {
+          "voce": "Frequenza SuperLink",
+          "valore": "US 915.6–927.6 MHz; EU 865.1–869.5 MHz"
+        },
+        {
+          "voce": "Guadagno antenna",
+          "valore": "Bluetooth 3 dBi; SuperLink 2 dBi"
+        },
+        {
+          "voce": "Potenza TX max",
+          "valore": "Bluetooth 10 dBm; SuperLink 27 dBm"
+        },
+        {
+          "voce": "Portata max",
+          "valore": "Bluetooth fino a 100 m; SuperLink 2 km"
+        }
+      ]
+    },
+    {
+      "gruppo": "Capacità",
+      "righe": [
+        {
+          "voce": "Client massimi",
+          "valore": "Bluetooth 7; SuperLink 96"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "3.4 W"
+        },
+        {
+          "voce": "Metodo",
+          "valore": "PoE; USB Type-C 5 V 1 A (opzionale)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "0 to 40 °C (rivenditore CDW; da riconfermare)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10-90% (rivenditore CDW; da riconfermare)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

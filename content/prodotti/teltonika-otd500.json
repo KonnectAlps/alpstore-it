@@ -1,0 +1,179 @@
+{
+  "id": "P49",
+  "nome": "Teltonika OTD500",
+  "marca": "Teltonika",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Router 5G da esterno con PoE, che alimenta telecamere e access point.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM negli specifiche ufficiali"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "dedotto",
+      "motivo": "Stessa famiglia Teltonika (RutOS) dei router della guida"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Il vecchio sito offre la «VPN gestita» come servizio, ma non la lega a un modello; hardware con client VPN (RutOS/RouterOS)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Router 5G per esterni, RMS compatibile, RutOS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Velocità 5G",
+          "valore": "Sub-6 SA/NSA 2.4/3.4 Gbit/s DL (4x4 MIMO), 900/550 Mbit/s UL (2x2)"
+        },
+        {
+          "voce": "Velocità 4G",
+          "valore": "LTE Cat 19 1.6 Gbit/s DL / 200 Mbit/s UL; 3G 42 Mbit/s DL"
+        },
+        {
+          "voce": "3GPP",
+          "valore": "Release 16"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "2 x Mini SIM (2FF) + eSIM consumer (fino a 7 profili)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "4 interne omnidirezionali, 617-960 / 1695-2690 / 3300-4200 / 4200-5000 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "2 x RJ45 10/100/1000 (1 PoE-in, 1 PoE-out), entrambe configurabili come WAN"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "PoE in",
+          "valore": "802.3af/at, 42.5-57 V DC, protezione inversione polarità e sovratensione"
+        },
+        {
+          "voce": "PoE out",
+          "valore": "802.3af Alternative B, max 15 W per porta (dipende dal PSE)"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "idle 2.5 W; max 9 W; max 24 W con PoE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 55 °C"
+        },
+        {
+          "voce": "Umidità",
+          "valore": "10-90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP55"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "110 x 49.3 x 235 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "385 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "staffa per parete verticale o palo (inclusa)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, UKCA, RCM, CB, EAC, UCRF, WEEE"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e modem 5G"
+}

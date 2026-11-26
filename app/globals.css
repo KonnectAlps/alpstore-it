@@ -1,0 +1,124 @@
+/* Tailwind 4 con la configurazione v3 del design system, caricata com'è con @config.
+   I valori dei token non sono stati cambiati. */
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+@import "../styles/tokens.css";
+
+@layer base {
+  html { scroll-padding-top: 88px; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  .su-scuro :focus-visible { outline: var(--focus-ring-dark); }
+}
+
+@layer components {
+  /* Contenitore: margini 24 → 48 px, larghezza massima 1440 */
+  .contenitore { width: 100%; max-width: var(--grid-max); margin-inline: auto; padding-inline: var(--grid-margin); }
+  .griglia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+
+  .etichetta { font-weight: 500; font-size: var(--text-small); line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Bottoni */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: var(--control-h-mobile); min-width: var(--target-min);
+    border-radius: var(--radius-button); font-weight: 600; font-size: 1rem; line-height: 1.25;
+    text-align: center; cursor: pointer; white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  @media (min-width: 640px) { .btn { height: var(--control-h); } }
+  .btn-primario { padding-inline: 24px; background: var(--color-primary); color: var(--color-on-primary); }
+  .btn-primario:hover { background: var(--color-primary-hover); }
+  .btn-primario:active { background: var(--color-primary-active); }
+  .btn-primario:disabled { background: var(--color-surface-light); color: var(--color-text-muted); cursor: not-allowed; }
+  .btn-ghost { padding-inline: 16px; background: transparent; color: var(--color-ink); }
+  .btn-ghost:hover { background: var(--color-surface-light); }
+  .btn-ghost:active { background: var(--color-surface-light-active); }
+  /* Ghost sopra un riquadro grigio: al passaggio diventa bianco */
+  .su-grigio .btn-ghost:hover { background: var(--color-paper); }
+  .su-scuro .btn-ghost { color: var(--color-paper-warm); }
+  .su-scuro .btn-ghost:hover { background: var(--color-surface-dark); }
+  .btn-ghost:disabled, .btn-ghost[aria-disabled="true"] { color: var(--color-text-muted); cursor: not-allowed; background: transparent; }
+  /* Ghost allineato al testo: il fondo al passaggio sporge ai lati */
+  .btn-filo { margin-inline-start: -16px; }
+  .btn-filo-fine { margin-inline-end: -16px; }
+  .freccia { transition: transform var(--dur-fast) var(--ease-out); flex: none; }
+  .btn:hover .freccia, .area-link:hover .freccia { transform: translateX(4px); }
+  .btn:disabled .freccia, .btn[aria-disabled="true"] .freccia { transform: none; }
+
+  .link { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  /* Chip degli ambiti: colore forte, testo scuro, nome intero */
+  .chip {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px;
+    border-radius: var(--radius-pill); color: var(--color-ink);
+    font-weight: 500; font-size: var(--text-small); line-height: 1.25; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .chip-iot { background: var(--svc-iot); }
+  .chip-conn { background: var(--svc-conn); }
+  .chip-wireless { background: var(--svc-wireless); }
+  .chip-cyber { background: var(--svc-cyber); }
+  .chip-neutro { background: var(--color-surface-light); }
+  /* Il chip neutro sopra un riquadro grigio passa su bianco, altrimenti sparisce */
+  .su-grigio .chip-neutro { background: var(--color-paper); }
+
+  .campo {
+    height: var(--control-h-mobile); border: 1px solid var(--color-field-border); border-radius: var(--radius-field);
+    background: var(--color-paper); padding-inline: 16px; color: var(--color-ink);
+  }
+  .campo:focus { border-color: var(--color-ink); outline: 2px solid var(--color-ink); outline-offset: -1px; }
+
+  .filetto { border-color: var(--hairline-light); }
+}
+
+/* Il nome del prodotto è in Roboto anche dentro un titolo: la regola dei titoli nei token
+   non è in un layer, quindi serve una classe fuori dai layer. */
+.nome-prodotto {
+  font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  font-weight: 600; font-size: 1.125rem; line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  /* Segnaposto per le immagini senza diritti d'uso confermati */
+  .segnaposto { background: var(--color-surface-light); }
+  .su-grigio .segnaposto { background: var(--color-paper); }
+  /* Un riquadro intero cliccabile: il link del titolo copre il riquadro */
+  .copri::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .area-link:has(.copri:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  .area-link .copri:focus-visible { outline: none; }
+}
+
+@layer components {
+  /* Card strette (mobile, 2 colonne): in maiuscoletto «Videosorveglianza» non entra in 127 px */
+  @media (max-width: 639px) {
+    .card-prodotto .chip { text-transform: none; letter-spacing: 0; border-radius: var(--radius-field); padding-inline: 8px; }
+  }
+  /* Bottoni dentro le card: possono andare a capo */
+  .card-prodotto .btn { white-space: normal; height: auto; min-height: var(--target-min); padding-block: 6px; }
+
+  .scelta { /* chip di filtro */
+    display: inline-flex; flex: none; align-items: center; justify-content: center; height: 44px; min-width: 72px;
+    padding-inline: 20px; border-radius: var(--radius-pill); background: var(--color-surface-light); font-weight: 500; cursor: pointer;
+  }
+  .scelta:hover { background: var(--color-surface-light-active); }
+  .scelta[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+
+  .tendina { position: relative; display: inline-flex; }
+  .tendina select {
+    appearance: none; height: 44px; width: 100%; border: 1px solid var(--color-field-border); border-radius: var(--radius-field);
+    background: var(--color-paper); color: var(--color-ink); padding: 0 40px 0 14px; cursor: pointer; text-overflow: ellipsis;
+  }
+  .tendina select:hover { border-color: var(--color-ink); }
+  .tendina svg { position: absolute; right: 12px; top: 14px; pointer-events: none; }
+}

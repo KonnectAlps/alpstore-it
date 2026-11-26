@@ -1,0 +1,174 @@
+{
+  "id": "P09",
+  "nome": "UniFi SuperLink Entry",
+  "marca": "UniFi",
+  "ambito": "iot",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Sensore di apertura per porte, finestre, armadi e celle.",
+  "prezzo": 35,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "USL-Entry"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Dispositivo",
+          "valore": "75.5 x 23.5 x 22.5 mm (3 x 0.93 x 0.89\")"
+        },
+        {
+          "voce": "Magnete",
+          "valore": "39 x 15.1 x 12.9 mm (1.5 x 0.6 x 0.5\")"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Montaggio",
+          "valore": "Adesivo e viti"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Radio",
+          "valore": "SuperLink (proprietaria)"
+        },
+        {
+          "voce": "Frequenza operativa UE",
+          "valore": "865.1–869.5 MHz"
+        },
+        {
+          "voce": "Frequenza operativa US",
+          "valore": "915.6–927.6 MHz"
+        },
+        {
+          "voce": "Guadagno d'antenna SuperLink",
+          "valore": "0 dBi"
+        },
+        {
+          "voce": "Potenza TX massima SuperLink",
+          "valore": "14 dBm"
+        },
+        {
+          "voce": "Portata massima SuperLink",
+          "valore": "2 km (1.2 mi)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "27.7mW"
+        },
+        {
+          "voce": "Tensione",
+          "valore": "3V"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "Batteria al litio CR123A"
+        },
+        {
+          "voce": "Durata batteria",
+          "valore": "Fino a 6 anni"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Dispositivo",
+          "valore": "41 g (1.4 oz)"
+        },
+        {
+          "voce": "Magnete",
+          "valore": "22 g (0.8 oz)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Materiali",
+      "righe": [
+        {
+          "voce": "Involucro e supporto",
+          "valore": "Policarbonato"
+        }
+      ]
+    },
+    {
+      "gruppo": "Pulsanti",
+      "righe": [
+        {
+          "voce": "Pulsanti",
+          "valore": "(1) Reset di fabbrica, (1) Pulsante funzione, (1) Interruttore antimanomissione"
+        }
+      ]
+    },
+    {
+      "gruppo": "LED",
+      "righe": [
+        {
+          "voce": "LED",
+          "valore": "(1) Stato R/B/W, (1) Segnale B/R"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "0 to 40° C (32 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "FCC, IC, CE"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Applicazione richiesta",
+          "valore": "UniFi Protect (web e app iOS/Android)"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

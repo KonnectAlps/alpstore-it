@@ -1,0 +1,217 @@
+{
+  "id": "P46",
+  "nome": "MikroTik KNOT",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Gateway IoT base da interno: legge i sensori Bluetooth e trasmette sulla rete mobile per l'IoT (Cat-M/NB).",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM nelle specifiche ufficiali (4G Cat 1/LTE-M/NB-IoT)"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "RB924i-2nD-BT5&BG77"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "122 x 87 x 26 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "CPU",
+          "valore": "QCA9531, MIPSBE, 1 core, 650 MHz"
+        },
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 4"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "64 MB / 128 MB NAND"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura testata",
+          "valore": "-40 to 70 °C"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 70 °C (brochure)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "3 (jack DC 12-57 V; PoE-IN 802.3af/at 18-57 V; MicroUSB 5 V)"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "18 W (5 W senza accessori)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "12-57 V (PoE-in e jack DC) e 5 V microUSB; consumo max 5 W senza accessori, 18 W completo; PoE-out 802.3af/at su Ether2"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE-out",
+      "righe": [
+        {
+          "voce": "Porta",
+          "valore": "Ether2, PoE passivo fino a 57 V (potenza totale \"12\", unità non indicata)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wireless",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "802.11b/g/n (Wi-Fi 4), max 300 Mbit/s, 2 chain, 1.5 dBi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "5.2"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "2 x 10/100"
+        },
+        {
+          "voce": "Porte",
+          "valore": "2 x 100 Mbit/s (una con PoE-out)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Periferiche",
+      "righe": [
+        {
+          "voce": "SIM / USB",
+          "valore": "1 Nano SIM; 1 microUSB AB (max 1 A); console RS485"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Tecnologia",
+          "valore": "NB-IoT / CAT-M (bande non indicate)"
+        },
+        {
+          "voce": "LTE-M / NB-IoT",
+          "valore": "modulo BG77: Cat M1 FDD B1,2,3,4,5,8,12,13,18,19,20,25,26,27,28,66,85; Cat NB2 FDD B1,2,3,4,5,8,12,13,18,19,20,25,28,66,71,85"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP20"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, FCC, IC, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Brochure",
+          "valore": "122 x 87 x 26 mm (brochure ufficiale https://cdn.mikrotik.com/web-assets/product_files/KNOT_250310.pdf)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "GNSS",
+      "righe": [
+        {
+          "voce": "Costellazioni",
+          "valore": "GPS, GLONASS, BeiDou, Galileo, QZSS (la brochure lo dà in un punto come opzionale e in un altro come integrato)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "2,4 GHz 802.11b/g/n; Bluetooth 5.2"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

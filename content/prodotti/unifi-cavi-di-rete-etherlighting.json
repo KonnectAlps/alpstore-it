@@ -1,0 +1,82 @@
+{
+  "id": "P54",
+  "nome": "UniFi Cavi di rete Etherlighting",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Cavi di rete sottili, da 0,15 m a 5 m, con connettore che si illumina insieme alle porte dello switch.",
+  "prezzo": 3.5,
+  "varianti": [
+    {
+      "id": "0-15-m",
+      "etichetta": "0,15 m",
+      "prezzo": 3.5
+    },
+    {
+      "id": "0-3-m",
+      "etichetta": "0,3 m",
+      "prezzo": 4.5
+    },
+    {
+      "id": "1-m",
+      "etichetta": "1 m",
+      "prezzo": 5.5
+    },
+    {
+      "id": "2-m",
+      "etichetta": "2 m",
+      "prezzo": 6.5
+    },
+    {
+      "id": "3-m",
+      "etichetta": "3 m",
+      "prezzo": 8
+    },
+    {
+      "id": "5-m",
+      "etichetta": "5 m",
+      "prezzo": 10
+    }
+  ],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "UACC-Cable-Patch-EL (UniFi Etherlighting Patch Cable)"
+        },
+        {
+          "voce": "Ambiente",
+          "valore": "Interno"
+        },
+        {
+          "voce": "Connettori",
+          "valore": "2 x RJ45 con cappuccio traslucido"
+        },
+        {
+          "voce": "Diametro cavo",
+          "valore": "2.5 mm"
+        },
+        {
+          "voce": "Standard",
+          "valore": "TIA-568-B.2; ignifugo VW-1 (UL1581)"
+        },
+        {
+          "voce": "PoE supportato",
+          "valore": "fino a PoE+++ (rivenditori)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        },
+        {
+          "voce": "Velocità supportata",
+          "valore": "10 GbE"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

@@ -1,0 +1,187 @@
+{
+  "id": "P18",
+  "nome": "UniFi Switch Lite 16 PoE",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Switch a 16 porte, 8 con alimentazione PoE: telecamere, access point e sensori della sede su un solo switch.",
+  "prezzo": 179,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "USW-Lite-16-PoE"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "192 x 185 x 44 mm (7.6 x 7.3 x 1.7\")"
+        },
+        {
+          "voce": "Peso",
+          "valore": "1.2 kg (2.6 lb)"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Desktop compatto, parete"
+        },
+        {
+          "voce": "Materiali",
+          "valore": "Policarbonato (involucro e staffa)"
+        },
+        {
+          "voce": "Profondità rack supportata",
+          "valore": "400~1200 mm (15.7-47.2\")"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Porte totali",
+          "valore": "16 x GbE RJ45 (1G/100M/10M), di cui 8 PoE+"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Capacità di commutazione",
+          "valore": "32 Gbps"
+        },
+        {
+          "voce": "Throughput non bloccante",
+          "valore": "16 Gbps"
+        },
+        {
+          "voce": "Frequenza di inoltro",
+          "valore": "24 Mpps"
+        },
+        {
+          "voce": "VLAN supportate",
+          "valore": "1,000"
+        },
+        {
+          "voce": "Tabella MAC",
+          "valore": "8,000"
+        },
+        {
+          "voce": "Buffer pacchetti",
+          "valore": "0.5 MB"
+        },
+        {
+          "voce": "Access list",
+          "valore": "IPv4 128; MAC 128"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "PoE+"
+        },
+        {
+          "voce": "Porte PoE",
+          "valore": "8"
+        },
+        {
+          "voce": "Potenza massima per porta",
+          "valore": "PoE+ 32W"
+        },
+        {
+          "voce": "Budget PoE totale",
+          "valore": "45W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "15W (escluso PoE in uscita); 60W (incluso PoE in uscita)"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "AC/DC interno, 60W; ingresso 100—240V AC, 50/60 Hz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "51.2 (escluso PoE in uscita; unità non indicata nella pagina)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzioni",
+      "righe": [
+        {
+          "voce": "Livello 2 e sicurezza",
+          "valore": "LACP, STP/RSTP, loop protection, IGMP snooping, flow control, egress rate limit, storm control, jumbo frame, 802.1X, DHCP snooping, ACL MAC e IP, isolamento porte, voice VLAN, LLDP-MED, port mirroring"
+        }
+      ]
+    },
+    {
+      "gruppo": "Gestione",
+      "righe": [
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-15 to 40° C (5 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 04479-21-08356"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Requisito",
+          "valore": "UniFi Network 7.2.94 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Switch"
+}

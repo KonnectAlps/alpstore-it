@@ -1,0 +1,189 @@
+{
+  "id": "P27",
+  "nome": "UniFi Switch Lite 8 PoE",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Switch che alimenta fino a quattro telecamere, con un solo cavo ciascuna.",
+  "prezzo": 99,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "USW-Lite-8-PoE"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Desktop compatto, parete"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "99.6 x 163.7 x 31.7 mm (4 x 6.4 x 1.3\")"
+        },
+        {
+          "voce": "Peso",
+          "valore": "295 g (10.4 oz)"
+        },
+        {
+          "voce": "Materiali",
+          "valore": "Policarbonato (involucro e staffa)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "8 x GbE RJ45 (1G/100M/10M), di cui 4 PoE+"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Porte PoE",
+          "valore": "4"
+        },
+        {
+          "voce": "Standard",
+          "valore": "PoE+"
+        },
+        {
+          "voce": "Uscita PoE massima",
+          "valore": "Fino a PoE+"
+        },
+        {
+          "voce": "Potenza massima per porta",
+          "valore": "PoE+ 30W"
+        },
+        {
+          "voce": "Budget PoE totale",
+          "valore": "52W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "8W (escluso PoE in uscita); 60W (incluso PoE in uscita)"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "Adattatore AC/DC esterno 60W (incluso)"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "50—57V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Capacità di commutazione",
+          "valore": "16 Gbps"
+        },
+        {
+          "voce": "Throughput non bloccante",
+          "valore": "8 Gbps"
+        },
+        {
+          "voce": "Frequenza di inoltro",
+          "valore": "12 Mpps"
+        },
+        {
+          "voce": "Buffer pacchetti",
+          "valore": "0.5 MB"
+        },
+        {
+          "voce": "VLAN supportate",
+          "valore": "1,000"
+        },
+        {
+          "voce": "Tabella MAC",
+          "valore": "8,000"
+        },
+        {
+          "voce": "Access list",
+          "valore": "IPv4 128; MAC 128"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzioni",
+      "righe": [
+        {
+          "voce": "Livello 2 e sicurezza",
+          "valore": "LACP, STP/RSTP, loop protection, IGMP snooping, multicast e broadcast rate limit, 802.1X, ACL MAC e IP, DHCP snooping, blocco MAC, isolamento porte, egress rate limit, flow control, storm control, jumbo frame, voice VLAN, LLDP-MED, port mirroring"
+        }
+      ]
+    },
+    {
+      "gruppo": "Gestione",
+      "righe": [
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "27.3 BTU/hr (escluso PoE in uscita)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-15 to 40° C (5 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 04479-21-08356"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Requisito",
+          "valore": "UniFi Network 7.2.94 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Switch"
+}

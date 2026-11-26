@@ -1,0 +1,183 @@
+{
+  "id": "P23",
+  "nome": "UniFi Access point U7 Outdoor",
+  "marca": "UniFi",
+  "ambito": "wireless",
+  "ambitiSecondari": [],
+  "descrizione": "Access point Wi-Fi 7 da esterno per piazzali, terrazze e cantieri.",
+  "prezzo": 185,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "WiFi 7 (802.11be), compatibile WiFi 6/5/4"
+        },
+        {
+          "voce": "Flussi spaziali",
+          "valore": "4"
+        },
+        {
+          "voce": "MIMO",
+          "valore": "2x2 MU-MIMO DL/UL su entrambe le bande"
+        },
+        {
+          "voce": "BSSID massimi",
+          "valore": "8 per radio"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bande",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "2400–2483.5 MHz"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "5150–5850 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Velocità",
+      "righe": [
+        {
+          "voce": "5 GHz",
+          "valore": "4.3 Gbps (BW240)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "688 Mbps (BW40)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Copertura",
+      "righe": [
+        {
+          "voce": "Area",
+          "valore": "465 m²"
+        }
+      ]
+    },
+    {
+      "gruppo": "Client",
+      "righe": [
+        {
+          "voce": "Numero massimo",
+          "valore": "250+"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Metodo",
+          "valore": "PoE+; 42.5–57 V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "Massimo",
+          "valore": "19 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Rete",
+          "valore": "1 x RJ45 1/2.5 GbE"
+        },
+        {
+          "voce": "Antenne esterne",
+          "valore": "2 x RP-SMA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "Grado",
+          "valore": "IPX6"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x P x A",
+          "valore": "170 x 208 x 54.5 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "1.2 kg"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 60 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Parete o palo (staffe incluse); palo 25–60 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Direzionale interna",
+          "valore": "12.5 dBi a 5 GHz (45°x45°); 8 dBi a 2.4 GHz (90°x90°)"
+        },
+        {
+          "voce": "Omni esterne (2)",
+          "valore": "4 dBi 5 GHz; 3 dBi 2.4 GHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Potenza TX",
+      "righe": [
+        {
+          "voce": "Massima",
+          "valore": "26 dBm 5 GHz; 23 dBm 2.4 GHz"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Access point Wi-Fi"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "P25",
+  "nome": "UniFi Access point U7 Pro XG nero",
+  "marca": "UniFi",
+  "ambito": "wireless",
+  "ambitiSecondari": [],
+  "descrizione": "Access point Wi-Fi 7 da soffitto in versione nera, con porta 10G, per hotel, negozi e uffici con soffitti scuri. Disponibile anche in bianco.",
+  "prezzo": 179,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "Wi-Fi 7 (802.11be)"
+        },
+        {
+          "voce": "Flussi spaziali",
+          "valore": "6"
+        },
+        {
+          "voce": "MIMO",
+          "valore": "2x2 su 2.4, 5 e 6 GHz (DL/UL MU-MIMO)"
+        },
+        {
+          "voce": "BSSID massimi",
+          "valore": "8 per radio"
+        },
+        {
+          "voce": "Funzioni",
+          "valore": "Mesh, band steering, 802.11r/k/v, Passpoint, captive portal, PPSK, RADIUS over TLS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bande",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "2400–2483.5 MHz"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "5150–5850 MHz"
+        },
+        {
+          "voce": "6 GHz",
+          "valore": "5925–7125 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Velocità",
+      "righe": [
+        {
+          "voce": "6 GHz",
+          "valore": "5.8 Gbps (BW320)"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "4.3 Gbps (BW240)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "688 Mbps (BW40)"
+        },
+        {
+          "voce": "Potenza TX max",
+          "valore": "6 GHz 24 dBm; 5 GHz 26 dBm; 2.4 GHz 23 dBm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Copertura",
+      "righe": [
+        {
+          "voce": "Area",
+          "valore": "140 m²"
+        }
+      ]
+    },
+    {
+      "gruppo": "Client",
+      "righe": [
+        {
+          "voce": "Numero massimo",
+          "valore": "300+"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Alimentazione",
+          "valore": "PoE+; 42.5–57 V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "Massimo",
+          "valore": "22 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Uplink",
+          "valore": "1 x 10 GbE RJ45"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Diametro x altezza",
+          "valore": "⌀206 x 32.5 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "750 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 40 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Soffitto o parete (staffa Lite inclusa)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel; NDAA"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Access point Wi-Fi"
+}

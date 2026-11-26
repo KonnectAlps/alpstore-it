@@ -1,0 +1,8 @@
+{
+  "ordine": 1,
+  "inHome": true,
+  "stato": "Concluso",
+  "ambito": "connettivita-rete",
+  "titoloScheda": "Famiglia Cooperativa Perginese: backup 5G",
+  "testoScheda": "Linea 5G di riserva con IP statico e lo stesso router in ogni negozio."
+}

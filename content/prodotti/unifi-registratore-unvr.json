@@ -1,0 +1,173 @@
+{
+  "id": "P07",
+  "nome": "UniFi Registratore UNVR",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Registratore di rete: i video si conservano in sede, senza cloud di terzi.",
+  "prezzo": 269,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UNVR"
+        }
+      ]
+    },
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Network Video Recorder"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Montaggio a rack (1U)"
+        },
+        {
+          "voce": "Applicazioni di gestione",
+          "valore": "UniFi Protect, UniFi Access"
+        },
+        {
+          "voce": "Protezione dati",
+          "valore": "Vantage Point"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "442 x 325 x 44 mm (17.4 x 12.8 x 1.7\")"
+        },
+        {
+          "voce": "Peso (senza staffe)",
+          "valore": "5.1 kg (11.3 lb)"
+        },
+        {
+          "voce": "Peso (con staffe)",
+          "valore": "5.2 kg (11.5 lb)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Capacità",
+      "righe": [
+        {
+          "voce": "Telecamere gestite",
+          "valore": "(60) HD, (30) 2K, (18) 4K"
+        },
+        {
+          "voce": "Access Hub gestiti",
+          "valore": "150"
+        }
+      ]
+    },
+    {
+      "gruppo": "Archiviazione",
+      "righe": [
+        {
+          "voce": "Alloggiamenti",
+          "valore": "(4) bay da 3.5\""
+        },
+        {
+          "voce": "Dischi supportati",
+          "valore": "(4) HDD / SSD da 2.5/3.5\""
+        },
+        {
+          "voce": "Potenza massima per i dischi",
+          "valore": "75W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Interfaccia",
+          "valore": "(1) porta 10G SFP+, (1) porta GbE RJ45"
+        },
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "(1) AC universale 100–240V AC, 2A max, 50/60 Hz; (1) USP-RPS DC 11.5V DC, 10.43A"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "AC/DC interno, 120W"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "100W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Processore",
+      "righe": [
+        {
+          "voce": "Processore",
+          "valore": "Quad ARM Cortex-A57 a 1.7GHz"
+        },
+        {
+          "voce": "Memoria",
+          "valore": "4GB"
+        }
+      ]
+    },
+    {
+      "gruppo": "Materiali",
+      "righe": [
+        {
+          "voce": "Involucro",
+          "valore": "Acciaio SGCC"
+        },
+        {
+          "voce": "Staffe",
+          "valore": "Acciaio SGCC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-5 to 40° C (23 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, SRRC, Anatel: 01924-21-08356"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Registrazione e accessi"
+}

@@ -1,0 +1,139 @@
+{
+  "id": "P43",
+  "nome": "MikroTik TG-LR82",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Sensore LoRa da esterno (IP67) per temperatura, umidità, movimento ed eventi.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "TG-LR82"
+        }
+      ]
+    },
+    {
+      "gruppo": "Radio",
+      "righe": [
+        {
+          "voce": "Banda LoRa (questa versione)",
+          "valore": "863-870 MHz (versione 902-928 MHz = TG-LR92)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "supportata (dal testo); portata tipica circa 1,5 km (dal testo)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Potenza TX",
+          "valore": "14 dBm LoRa (863-870 MHz e 2400-2483,5 MHz) (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sensori",
+      "righe": [
+        {
+          "voce": "Tipi",
+          "valore": "temperatura, umidità, movimento/inclinazione, reed magnetico (dal testo)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Temperatura",
+          "valore": "TMP116N, ±0,3 °C max da -20 a 70 °C; umidità HDC2010; accelerometro LIS2DW12 (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Batteria",
+      "righe": [
+        {
+          "voce": "Autonomia",
+          "valore": "fino a 5 anni (dal testo)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Tipo",
+          "valore": "1100 mAh, LiMnO2 (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura testata",
+          "valore": "-10 to 70 °C"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-10 to 70 °C (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP67"
+        },
+        {
+          "voce": "IP",
+          "valore": "IP67 (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Incluso",
+      "righe": [
+        {
+          "voce": "Parti",
+          "valore": "staffa di montaggio, viti"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "74 x 45 x 19 mm (manuale ufficiale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

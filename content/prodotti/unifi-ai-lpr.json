@@ -1,0 +1,223 @@
+{
+  "id": "P06",
+  "nome": "UniFi AI LPR",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Telecamera per la lettura delle targhe, per sbarre e accessi dei parcheggi.",
+  "prezzo": 449,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-AI-LPR"
+        }
+      ]
+    },
+    {
+      "gruppo": "Panoramica",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "130 x 151.4 x 302.9 mm (5.1 x 6 x 11.9\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "15 m (50 ft)"
+        },
+        {
+          "voce": "Zoom",
+          "valore": "3x ottico"
+        },
+        {
+          "voce": "Riconoscimento targhe",
+          "valore": "✓"
+        },
+        {
+          "voce": "Rilevamenti intelligenti (persone, veicoli, animali)",
+          "valore": "✓"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "4K"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "Grandangolo: H 109.9°, V 60°, D 127.7°; tele: H 35°, V 19.8°, D 40°"
+        },
+        {
+          "voce": "Audio",
+          "valore": "Microfono"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IP66"
+        },
+        {
+          "voce": "Resistenza a manomissione",
+          "valore": "IK04"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Parete, soffitto, palo (inclusi); scatola di giunzione, base inclinata (opzionali)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "GbE RJ45"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Impostazioni immagine",
+          "valore": "Colore, luminosità, nitidezza, contrasto, bilanciamento del bianco, controllo esposizione, 2DNR, 3DNR, NR by motion, masking, text overlay"
+        },
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "8MP 3840 x 2160 (16:9)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "1/1.8\" 8MP"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "F 4.1–12.3 mm; ƒ/1.53–ƒ/3.3"
+        },
+        {
+          "voce": "Distanza di ripresa IR",
+          "valore": "15 m (50 ft)"
+        },
+        {
+          "voce": "Modalità notte LPR",
+          "valore": "Filtro di ottimizzazione LPR"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "25.5W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "42.5–57V DC"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "PoE+"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        },
+        {
+          "voce": "Diametro palo",
+          "valore": "1.5–2\" (38–50 mm)"
+        },
+        {
+          "voce": "Peso",
+          "valore": "1.5 kg (3.3 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Lega di alluminio, policarbonato"
+        },
+        {
+          "voce": "Materiale supporto",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Slot di espansione",
+          "valore": "Scheda microSD"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Cavo",
+      "righe": [
+        {
+          "voce": "Connettore",
+          "valore": "RJ45"
+        },
+        {
+          "voce": "Diametro",
+          "valore": "4.5 mm (0.2\")"
+        },
+        {
+          "voce": "Lunghezza",
+          "valore": "30 cm (1 ft)"
+        },
+        {
+          "voce": "Materiale guaina",
+          "valore": "Elastomero termoplastico"
+        },
+        {
+          "voce": "Dimensioni custodia guaina",
+          "valore": "Ø20 x 70.6 mm (0.8 x 2.8\")"
+        },
+        {
+          "voce": "Materiale custodia guaina",
+          "valore": "Elastomero termoplastico, policarbonato, gomma siliconica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-20 to 50° C (-4 to 122° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "✓"
+        },
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Telecamere e videocitofoni"
+}

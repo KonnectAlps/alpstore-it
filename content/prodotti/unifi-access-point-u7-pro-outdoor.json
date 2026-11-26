@@ -1,0 +1,180 @@
+{
+  "id": "P24",
+  "nome": "UniFi Access point U7 Pro Outdoor",
+  "marca": "UniFi",
+  "ambito": "wireless",
+  "ambitiSecondari": [],
+  "descrizione": "Access point Wi-Fi 7 da esterno ad alta capacità, per aree aperte grandi e ponti tra edifici vicini.",
+  "prezzo": 250,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "WiFi 7 (802.11be)"
+        },
+        {
+          "voce": "Flussi spaziali",
+          "valore": "6"
+        },
+        {
+          "voce": "BSSID massimi",
+          "valore": "8 per radio"
+        },
+        {
+          "voce": "Funzioni",
+          "valore": "Mesh, band steering, 802.11v/r/k, Passpoint, PPSK, RadSec"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bande",
+      "righe": [
+        {
+          "voce": "6 GHz",
+          "valore": "MIMO 2x2 MU-MIMO; antenna direzionale interna 10 dBi; TX 26 dBm"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "MIMO 2x2 MU-MIMO; antenna interna 11 dBi, esterna omni 8 dBi; TX 26 dBm"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "MIMO 2x2 MU-MIMO; antenna interna 8 dBi, esterna omni 6 dBi; TX 23 dBm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Velocità",
+      "righe": [
+        {
+          "voce": "6 GHz",
+          "valore": "5.8 Gbps (BW320)"
+        },
+        {
+          "voce": "5 GHz",
+          "valore": "4.3 Gbps (BW240)"
+        },
+        {
+          "voce": "2.4 GHz",
+          "valore": "688 Mbps (BW40)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Copertura",
+      "righe": [
+        {
+          "voce": "Area",
+          "valore": "465 m²"
+        }
+      ]
+    },
+    {
+      "gruppo": "Client",
+      "righe": [
+        {
+          "voce": "Numero massimo",
+          "valore": "300+"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Metodo",
+          "valore": "PoE+; 42.5–57 V DC"
+        }
+      ]
+    },
+    {
+      "gruppo": "Consumo",
+      "righe": [
+        {
+          "voce": "Massimo",
+          "valore": "21 W"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Rete",
+          "valore": "1 x RJ45 1/2.5 GbE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "Grado",
+          "valore": "IPX6 e IP67 (con kit cable-gland)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Senza supporto",
+          "valore": "170 x 208 x 66.5 mm"
+        },
+        {
+          "voce": "Con supporto",
+          "valore": "170 x 208 x 121.8 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Dispositivo",
+          "valore": "1.2 kg (1.33 kg con supporto)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 60 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5-95% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Parete o palo (diametro 25–63.5 mm)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "FCC, IC; NDAA (CE non indicato nella pagina)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Access point Wi-Fi"
+}

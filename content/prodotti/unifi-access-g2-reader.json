@@ -1,0 +1,176 @@
+{
+  "id": "P11",
+  "nome": "UniFi Access G2 Reader",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Lettore per aprire porte e varchi con badge, telefono o codice.",
+  "prezzo": 125,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-accessi"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UA-G2 (versione nera: UA-G2-Black)"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "93 x 40 x 36.5 mm (3.7 x 1.6 x 1.4\")"
+        },
+        {
+          "voce": "Peso",
+          "valore": "82 g (2.9 oz)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Policarbonato, vetro"
+        },
+        {
+          "voce": "Materiale supporto",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "A muro, scatola da incasso (inclusi); scatola di giunzione (opzionale)"
+        },
+        {
+          "voce": "Uso interno ed esterno",
+          "valore": "Sì"
+        },
+        {
+          "voce": "Protezione agli agenti atmosferici",
+          "valore": "IP55"
+        }
+      ]
+    },
+    {
+      "gruppo": "Accesso",
+      "righe": [
+        {
+          "voce": "Funzionalità",
+          "valore": "Tessera e portachiavi NFC, sblocco da telefono, richiesta di uscita con gesto della mano"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "(1) RJ45 10/100 MbE"
+        },
+        {
+          "voce": "Radio",
+          "valore": "BLE 4.1, NFC"
+        }
+      ]
+    },
+    {
+      "gruppo": "NFC",
+      "righe": [
+        {
+          "voce": "Frequenza",
+          "valore": "13.56 MHz"
+        },
+        {
+          "voce": "Distanza di lettura",
+          "valore": "< 30 mm (1.18\")"
+        },
+        {
+          "voce": "Tecnologie",
+          "valore": "ISO/IEC 14443A / 14443B / 15693 / 18092 (Ecma 340); MIFARE Classic / MIFARE DESFire; Sony FeliCa (solo ID); tag NFC Forum T1T, T2T, T3T, T4T, T5T"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Metodo",
+          "valore": "PoE; alimentatore UL 294 Class 2 a potenza limitata; alimentatore UL 60950-1/62368-1 LPS/PS2"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "5W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "48V DC"
+        },
+        {
+          "voce": "Cavi PoE",
+          "valore": "Cat 5e minimo; sezione minima 26 AWG (0.13 mm²) per patch cord, 24 AWG (0.21 mm²) per cavi orizzontali o montanti"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "ESD/EMP",
+          "valore": "Aria ±15kV, contatto ±8kV"
+        }
+      ]
+    },
+    {
+      "gruppo": "Componenti",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "Sensore di prossimità"
+        },
+        {
+          "voce": "LED",
+          "valore": "R/G/B/W"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 45° C (-22 to 113° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "5 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, UL 294, CAN/ULC-60839-11-1"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Applicazione di gestione",
+          "valore": "Access"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Registrazione e accessi"
+}

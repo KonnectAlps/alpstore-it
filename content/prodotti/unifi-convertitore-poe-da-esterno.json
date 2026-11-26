@@ -1,0 +1,92 @@
+{
+  "id": "P29",
+  "nome": "UniFi Convertitore PoE da esterno",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "iot"
+  ],
+  "descrizione": "Porta alimentazione e rete a sensori e piccoli apparati all'aperto.",
+  "prezzo": 19,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "INS-3AF-O-G (Instant Outdoor PoE Converter)"
+        },
+        {
+          "voce": "Dimensioni senza cavo RJ45",
+          "valore": "Ø30.2 x 166 mm"
+        },
+        {
+          "voce": "Dimensioni con cavo RJ45",
+          "valore": "Ø30.2 x 366.6 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "90 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Interfacce",
+          "valore": "1 x GbE RJ45 (PoE in); 1 x GbE RJ45 (PoE out)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Metodo uscita",
+          "valore": "PoE passivo 24 V (coppie 4,5+; 7,8 ritorno)"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "PoE, 48 V DC, 0.5 A"
+        },
+        {
+          "voce": "Uscita max",
+          "valore": "24 V DC, 0.5 A"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "ESD/surge Ethernet",
+          "valore": "±15 kV"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 to 70 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "Sì"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

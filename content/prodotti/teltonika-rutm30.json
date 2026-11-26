@@ -1,0 +1,203 @@
+{
+  "id": "P35",
+  "nome": "Teltonika RUTM30",
+  "marca": "Teltonika",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Router 5G compatto con linea integrata (eSIM), attivabile da remoto.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM negli specifiche ufficiali"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "confermato",
+      "motivo": "Backup 5G: basta l'hardware (titolare, 26/11); il router ha SIM e funzione di failover"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "dedotto",
+      "motivo": "Stessa famiglia Teltonika dei modelli citati dalla guida (RUTM50, TRB500); RUTM30 non è citato"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Il vecchio sito offre la «VPN gestita» come servizio, ma non la lega a un modello; hardware con client VPN (RutOS/RouterOS)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Router compatto 5G, dual SIM + eSIM"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Velocità 5G",
+          "valore": "Sub-6 SA/NSA 2.4/3.4 Gbit/s DL (4x4 MIMO), 900/550 Mbit/s UL (2x2)"
+        },
+        {
+          "voce": "Velocità 4G",
+          "valore": "LTE Cat 19 1.6 Gbit/s DL; Cat 18 200 Mbit/s UL; 3G 42 Mbit/s DL"
+        },
+        {
+          "voce": "Bande 5G",
+          "valore": "n1, n3, n5, n7, n8, n20, n28, n38, n40, n41, n75, n76, n77, n78"
+        },
+        {
+          "voce": "Bande 4G",
+          "valore": "LTE-FDD B1, B3, B5, B7, B8, B20, B28, B32, B71; LTE-TDD B38, B40, B41, B42, B43; 3G B1, B5, B8"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "2 x Mini SIM (2FF) + 1 eSIM (consumer, fino a 7 profili)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Connettori",
+          "valore": "4 x SMA mobile; 2 x RP-SMA Wi-Fi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "802.11b/g/n/ac Wave 2 (Wi-Fi 5) dual band, MU-MIMO, fino a 867 Mbit/s, fino a 150 connessioni"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "2 x RJ45 10/100/1000 (1 WAN, 1 LAN)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingresso DC",
+          "valore": "9-50 V DC, connettore a 4 pin, protezione inversione polarità e sovratensione"
+        },
+        {
+          "voce": "PoE",
+          "valore": "passivo Mode B 9-50 V DC su porta LAN; NON compatibile 802.3af/at/bt"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "idle 3.9 W; max 9 W"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "18 W incluso"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "100 x 30 x 93.7 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "319 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 75 °C"
+        },
+        {
+          "voce": "Umidità",
+          "valore": "10-90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP30"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "guida DIN, parete o piano (richiedono kit)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, UKCA, CB, EAC, UCRF, RCM, R-NZ, WEEE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "OS",
+          "valore": "RutOS"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e modem 5G"
+}

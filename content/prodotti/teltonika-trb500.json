@@ -1,0 +1,201 @@
+{
+  "id": "P37",
+  "nome": "Teltonika TRB500",
+  "marca": "Teltonika",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "iot"
+  ],
+  "descrizione": "Gateway 5G industriale per impianti e quadri.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM negli specifiche ufficiali"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "da-verificare",
+      "motivo": "5G con una sola SIM: il titolare dice che basta l'hardware; da confermare che una SIM basti per il backup"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "da-verificare",
+      "motivo": "5G con una sola SIM: il titolare dice che basta l'hardware; da confermare che una SIM basti per il backup"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "documentato",
+      "motivo": "Guida IP statico del vecchio sito: il modello è citato (APN o VPN L2TP)"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "dedotto",
+      "motivo": "Il vecchio sito offre la «VPN gestita» come servizio, ma non la lega a un modello; hardware con client VPN (RutOS/RouterOS)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Gateway industriale compatto 5G, RutOS, alloggiamento in alluminio"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Velocità 5G",
+          "valore": "Sub-6 SA/NSA 2.1/3.3 Gbit/s DL (4x4 MIMO), 900/600 Mbit/s UL (2x2)"
+        },
+        {
+          "voce": "Velocità 4G",
+          "valore": "LTE Cat 20 fino a 2.0 Gbit/s DL, 200 Mbit/s UL; 3G fino a 42 Mbit/s DL"
+        },
+        {
+          "voce": "Bande (versione Europa/Medio Oriente/Africa/Oceania/Brasile)",
+          "valore": "5G NR SA e NSA: n1, n3, n5, n7, n8, n20, n28, n38, n40, n41, n77, n78"
+        },
+        {
+          "voce": "Bande 4G",
+          "valore": "LTE-FDD B1, B3, B5, B7, B8, B20, B28, B32; LTE-TDD B38, B40, B41, B42, B43; 3G B1, B5, B8"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "1 x Mini SIM (2FF), 1,8 V / 3 V (una sola SIM)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenne",
+      "righe": [
+        {
+          "voce": "Connettori",
+          "valore": "4 x SMA mobile"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "1 x RJ45 10/100/1000 Mbit/s, auto MDI/MDIX"
+        }
+      ]
+    },
+    {
+      "gruppo": "USB",
+      "righe": [
+        {
+          "voce": "Interfaccia",
+          "valore": "1 x micro USB (interfaccia di rete virtuale)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingresso DC",
+          "valore": "9-30 V DC, connettore industriale a 4 pin, protezione inversione polarità e sovratensione"
+        },
+        {
+          "voce": "Consumo",
+          "valore": "idle < 3 W; max < 6 W"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "9 W incluso"
+        }
+      ]
+    },
+    {
+      "gruppo": "I/O",
+      "righe": [
+        {
+          "voce": "Ingressi/uscite digitali",
+          "valore": "fino a 2 configurabili sul connettore a 4 pin (condivisi tra ingresso e uscita); ingresso 8-30 V = alto; uscita open collector max 30 V, 300 mA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "100 x 30 x 93.4 mm (senza connettori antenna e viti)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "241 g"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 75 °C"
+        },
+        {
+          "voce": "Umidità",
+          "valore": "10-90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP30"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "guida DIN, parete o piano (richiedono kit)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, UKCA, RCM, CB, NBTC, RoHS, REACH"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e modem 5G"
+}

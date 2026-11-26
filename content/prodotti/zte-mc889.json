@@ -1,0 +1,210 @@
+{
+  "id": "P39",
+  "nome": "Zte MC889",
+  "marca": "ZTE",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Unità 5G da esterno, senza Wi-Fi: richiede un router con porta Ethernet.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "da-verificare",
+      "motivo": "Modem 5G con SIM (specifiche ufficiali ZTE); da confermare se la linea si vende con il solo modem"
+    },
+    {
+      "servizio": "connessione-5g",
+      "esito": "confermato",
+      "motivo": "Servizio venduto sia con il solo modem sia con il router collegato (titolare, 26/11)"
+    },
+    {
+      "servizio": "backup-5g",
+      "esito": "confermato",
+      "motivo": "Servizio venduto sia con il solo modem sia con il router collegato (titolare, 26/11)"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "confermato",
+      "motivo": "Servizio venduto sia con il solo modem sia con il router collegato (titolare, 26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Decisione azienda",
+      "righe": [
+        {
+          "voce": "Vendita",
+          "valore": "solo unità esterna (ODU), senza Wi-Fi, richiede un router con porta Ethernet; modello MC889 (voce unica, senza Pro)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "CPE 5G da esterno (ODU), piattaforma Qualcomm SDX62 (Snapdragon X62), 5G SA e NSA"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "Reti",
+          "valore": "3G/4G/5G; GSM (2G) non supportato"
+        },
+        {
+          "voce": "Bande 5G NR",
+          "valore": "n1, n3, n7, n8, n20, n28, n38, n40, n75, n77, n78 (scheda ZTE); 4x4 MIMO su n1, n3, n7, n38, n40, n75, n77, n78",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Bande LTE",
+          "valore": "B1, B3, B7, B8, B20, B28, B32, B38, B40, B42, B43 (scheda ZTE); 4x4 MIMO su B1, B3, B7, B32, B38, B40, B42, B43",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Bande UMTS",
+          "valore": "B1, B8"
+        },
+        {
+          "voce": "Velocità massime teoriche",
+          "valore": "NSA 5G + LTE FDD 2,716 Gbit/s DL, 280 Mbit/s UL; SA 5G Sub-6 TDD 1,716 Gbit/s DL, 160 Mbit/s UL; LTE FDD 1,6 Gbit/s DL, 200 Mbit/s UL"
+        },
+        {
+          "voce": "Potenza di trasmissione",
+          "valore": "26 dBm su n77/n78; 23 dBm sulle altre bande"
+        }
+      ]
+    },
+    {
+      "gruppo": "Interfaccia",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "1 x RJ45 2,5 Gigabit con PoE (pagina ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "adattatore PoE 48 V con cavo di alimentazione CA; tensioni e standard PoE non indicati nella guida ZTE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "circa 15 W (scheda ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "solo nano-SIM; micro-SIM e SIM non standard non supportate (guida ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "VPN",
+          "valore": "client PPTP e L2TP; passthrough PPTP, L2TP, IPsec (scheda ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        },
+        {
+          "voce": "Funzioni",
+          "valore": "app Install Helper per l'orientamento; WebUI con firewall; IPv4/IPv6"
+        }
+      ]
+    },
+    {
+      "gruppo": "Antenna",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "interna; guadagno 1-1,5 dBi (700-960 MHz), 1,5-2 dBi (1400-2700 MHz), 4 o 6,5 dBi (3300-4200 MHz)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fisico",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "189,6 x 108,8 x 31,2 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "500 g (pagina ZTE); circa 510 g (scheda ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Protezione",
+          "valore": "IP65"
+        },
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 a 55 °C (scheda e guida ZTE); stoccaggio -40 a 70 °C; umidità 5-95 %",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Montaggio",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "a parete o su palo; installare verticalmente con le interfacce verso il basso; palo verticale entro ±2°"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Elenco",
+          "valore": "CE, RoHS, WEEE, GCF, FCC, PTCRB, REACH (scheda ZTE)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Confezione",
+      "righe": [
+        {
+          "voce": "Contenuto",
+          "valore": "unità esterna, adattatore PoE e cavo di alimentazione, cavo di rete CAT5E, kit di montaggio (staffa metallica, piastra, fascetta, bulloni M6), 2 viti antifurto con chiave"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Router e modem 5G"
+}

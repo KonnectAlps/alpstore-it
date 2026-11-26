@@ -1,0 +1,116 @@
+{
+  "id": "P20",
+  "nome": "UniFi Switch Industrial DIN 8 PoE",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [
+    "iot"
+  ],
+  "descrizione": "Switch industriale su guida DIN nel quadro elettrico, con doppia alimentazione. Per impianti, cantieri e rifugi.",
+  "prezzo": 295,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Tipo",
+          "valore": "Switch industriale GbE PoE++ con 2 SFP, montaggio su guida DIN (anche a parete), alimentazione ridondante"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "RJ45",
+          "valore": "8 x GbE, tutte PoE++ (60 W max per porta)"
+        },
+        {
+          "voce": "SFP",
+          "valore": "2 x 1G SFP"
+        }
+      ]
+    },
+    {
+      "gruppo": "PoE",
+      "righe": [
+        {
+          "voce": "Budget totale",
+          "valore": "max 480 W (richiede alimentatore esterno 44-57 V, 500 W o più, non incluso)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo",
+          "valore": "12 W senza PoE; 492 W con PoE al massimo"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "L x A x P",
+          "valore": "139 x 100 x 52 mm"
+        }
+      ]
+    },
+    {
+      "gruppo": "Peso",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "910 g senza supporto; 930 g con supporto in plastica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-30 a 70 °C (store UniFi)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Meccanica",
+      "righe": [
+        {
+          "voce": "Involucro",
+          "valore": "alluminio senza ventole (rivenditori)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        }
+      ]
+    },
+    {
+      "gruppo": "Gestione",
+      "righe": [
+        {
+          "voce": "Console",
+          "valore": "1 porta console (Tech Specs UniFi)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Capacità di commutazione / throughput",
+          "valore": "20 Gbit/s / 10 Gbit/s; forwarding rate 14,88 Mpps; 1.000 VLAN; tabella MAC 8.000 (Tech Specs UniFi)"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Switch"
+}

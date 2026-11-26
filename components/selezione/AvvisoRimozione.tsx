@@ -1,0 +1,25 @@
+'use client';
+import { useCatalogo } from '../ContestoCatalogo';
+import { useSelezione, annullaRimozione } from '@/lib/selezione/store';
+import { chiaveVoce } from '@/lib/selezione/logica';
+
+/** «… rimosso dalla selezione.» con «Annulla» in linea, al posto di una finestra di conferma. */
+export function AvvisoRimozione({ className = '' }: { className?: string }) {
+  const catalogo = useCatalogo();
+  const { rimozione } = useSelezione();
+  if (!rimozione) return null;
+  const principale = rimozione.tolte.find((t) => chiaveVoce(t.voce) === rimozione.chiave)?.voce;
+  if (!principale) return null;
+  const nome = (id: string, tipo: string) => (tipo === 'servizio' ? catalogo.servizi[id]?.nome : catalogo.prodotti[id]?.nome) ?? 'Voce';
+  const collegati = rimozione.tolte.filter((t) => t.voce !== principale).map((t) => nome(t.voce.id, t.voce.tipo));
+  return (
+    <div className={`su-grigio flex items-start gap-3 rounded-field bg-surface-light py-1 pl-3 pr-1 text-small ${className}`}>
+      <p className="py-2.5">
+        {nome(principale.id, principale.tipo)} rimosso dalla selezione.
+        {collegati.length === 1 && ` Rimosso anche il servizio collegato: ${collegati[0]}.`}
+        {collegati.length > 1 && ` Rimossi anche i servizi collegati: ${collegati.join(', ')}.`}
+      </p>
+      <button type="button" onClick={annullaRimozione} className="btn btn-ghost ml-auto !h-11 text-small">Annulla</button>
+    </div>
+  );
+}

@@ -1,0 +1,190 @@
+{
+  "id": "P05",
+  "nome": "UniFi AI Pro",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Telecamera con riconoscimento avanzato e grande dettaglio anche a distanza, per piazzali e ingressi importanti.",
+  "prezzo": 449,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "documenti-telecamere"
+  ],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice prodotto",
+          "valore": "UVC-AI-Pro"
+        }
+      ]
+    },
+    {
+      "gruppo": "Panoramica",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "Senza supporto: Ø86 x 112.6 mm (Ø3.4 x 4.4\"); con supporto: Ø86 x 175.3 mm (Ø3.4 x 6.9\")"
+        },
+        {
+          "voce": "Visione notturna IR",
+          "valore": "25 m (82 ft); fino a 40 m (131 ft) con Vision Enhancer"
+        },
+        {
+          "voce": "Zoom",
+          "valore": "3x ottico"
+        },
+        {
+          "voce": "Riconoscimento volti",
+          "valore": "✓"
+        },
+        {
+          "voce": "Riconoscimento targhe",
+          "valore": "✓"
+        },
+        {
+          "voce": "Rilevamenti intelligenti (persone, veicoli, animali)",
+          "valore": "✓"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "4K"
+        },
+        {
+          "voce": "Campo visivo",
+          "valore": "Grandangolo: H: 109.9°, V: 59.9°, D: 127.7°; zoom: H: 34.9°, V: 19.7°, D: 40°"
+        },
+        {
+          "voce": "Audio",
+          "valore": "Bidirezionale"
+        },
+        {
+          "voce": "Resistenza agli agenti atmosferici",
+          "valore": "IP65"
+        },
+        {
+          "voce": "Resistenza a manomissione",
+          "valore": "IK04"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "Parete, soffitto, palo (inclusi); scatola di giunzione, base inclinata (opzionali)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Interfaccia di rete",
+          "valore": "GbE RJ45"
+        }
+      ]
+    },
+    {
+      "gruppo": "Video",
+      "righe": [
+        {
+          "voce": "Impostazioni immagine",
+          "valore": "Colore, luminosità, nitidezza, contrasto, bilanciamento del bianco, controllo esposizione, 2DNR, 3DNR, NR by motion, masking, text overlay, HDR"
+        },
+        {
+          "voce": "Frame rate massimo",
+          "valore": "30 FPS"
+        },
+        {
+          "voce": "Risoluzione",
+          "valore": "8MP 3840 x 2160 (16:9)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ottica",
+      "righe": [
+        {
+          "voce": "Sensore",
+          "valore": "1/1.8\" 8MP"
+        },
+        {
+          "voce": "Obiettivo",
+          "valore": "F 4.1–12.3 mm; ƒ/1.53–ƒ/3.3"
+        },
+        {
+          "voce": "Modalità notte",
+          "valore": "LED IR integrati e filtro IR cut"
+        }
+      ]
+    },
+    {
+      "gruppo": "Hardware",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "Dispositivo: 11W; con Enhancer: 22W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "37—57V DC"
+        },
+        {
+          "voce": "Alimentazione",
+          "valore": "Dispositivo: PoE; con Enhancer: PoE+"
+        },
+        {
+          "voce": "Processore",
+          "valore": "Quad-core Arm Cortex-A53"
+        },
+        {
+          "voce": "Diametro palo",
+          "valore": "1.5–2\" (38–50 mm)"
+        },
+        {
+          "voce": "Peso",
+          "valore": "Senza supporto: 675 g (1.5 lb); con supporto: 820 g (1.8 lb)"
+        },
+        {
+          "voce": "Materiale involucro",
+          "valore": "Lega di alluminio, policarbonato"
+        },
+        {
+          "voce": "Materiale supporto",
+          "valore": "Lega di alluminio"
+        },
+        {
+          "voce": "Pulsante",
+          "valore": "(1) Reset di fabbrica"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-20 to 40° C (-4 to 104° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "NDAA",
+          "valore": "✓"
+        },
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Telecamere e videocitofoni"
+}

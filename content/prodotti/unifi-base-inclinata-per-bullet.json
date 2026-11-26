@@ -1,0 +1,66 @@
+{
+  "id": "P31",
+  "nome": "UniFi Base inclinata per Bullet",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Base per orientare la telecamera Bullet nel punto giusto.",
+  "prezzo": 17,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "UACC-Bullet-AB (Bullet Camera Angled Base)"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "Ø62 x 55 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "65 g"
+        },
+        {
+          "voce": "Colori",
+          "valore": "Nero, bianco"
+        },
+        {
+          "voce": "Protezione",
+          "valore": "IPX5"
+        },
+        {
+          "voce": "Materiale",
+          "valore": "Lega di alluminio (rivenditore PB Tech)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        },
+        {
+          "voce": "Inclinazione aggiuntiva",
+          "valore": "22° (descrizione store)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Compatibilità",
+      "righe": [
+        {
+          "voce": "Versione bianca (-W)",
+          "valore": "UVC-G4-Pro, UVC-G5-Pro, UVC-AI-Pro-W, UVC-G6-Bullet"
+        },
+        {
+          "voce": "Versione nera (-B)",
+          "valore": "UVC-AI-Bullet, UVC-AI-Pro, UVC-AI-DSLR, UVC-G6-Bullet"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

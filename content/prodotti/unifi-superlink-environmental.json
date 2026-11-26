@@ -1,0 +1,120 @@
+{
+  "id": "P08",
+  "nome": "UniFi SuperLink Environmental",
+  "marca": "UniFi",
+  "ambito": "iot",
+  "ambitiSecondari": [
+    "videosorveglianza-accessi"
+  ],
+  "descrizione": "Sensore a batteria per temperatura, umidità, allagamento e luce.",
+  "prezzo": 44,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni dispositivo",
+          "valore": "53 x 49 x 23,5 mm (supporto 41,3 x 36,6 x 3,1 mm)"
+        },
+        {
+          "voce": "Peso",
+          "valore": "47,8 g (70 g con supporto)"
+        },
+        {
+          "voce": "Grado di protezione",
+          "valore": "IPX5"
+        },
+        {
+          "voce": "Montaggio",
+          "valore": "adesivo, magnete, viti"
+        }
+      ]
+    },
+    {
+      "gruppo": "Connettività",
+      "righe": [
+        {
+          "voce": "Protocollo",
+          "valore": "SuperLink (proprietario)"
+        },
+        {
+          "voce": "Frequenze",
+          "valore": "US 915,6-927,6 MHz; EU 865,1-869,5 MHz; JP 920,5-922,3 MHz"
+        },
+        {
+          "voce": "Guadagno antenna",
+          "valore": "0 dBi"
+        },
+        {
+          "voce": "Potenza TX max",
+          "valore": "14 dBm"
+        },
+        {
+          "voce": "Portata massima",
+          "valore": "2 km"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sensori",
+      "righe": [
+        {
+          "voce": "Misure",
+          "valore": "temperatura, umidità, luce ambientale, perdite d'acqua; jack AUX 3,5 mm (TRS o TS) per sonda perdite"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Batteria",
+          "valore": "litio CR123A"
+        },
+        {
+          "voce": "Durata batteria",
+          "valore": "fino a 6 anni"
+        },
+        {
+          "voce": "Tensione",
+          "valore": "3 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "34,9 mW"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-20 a 40 °C"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10-90 % senza condensa (valore del frammento ufficiale troncato; coincide con la copia di un rivenditore e con gli altri sensori SuperLink)",
+          "nascosta": true,
+          "motivoNascosta": "dato da confermare"
+        }
+      ]
+    },
+    {
+      "gruppo": "Requisito",
+      "righe": [
+        {
+          "voce": "Gateway",
+          "valore": "SuperLink Gateway necessario (store UniFi)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Sensori"
+}

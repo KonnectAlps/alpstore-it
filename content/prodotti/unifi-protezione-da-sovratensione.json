@@ -1,0 +1,88 @@
+{
+  "id": "P32",
+  "nome": "UniFi Protezione da sovratensione",
+  "marca": "UniFi",
+  "ambito": "videosorveglianza-accessi",
+  "ambitiSecondari": [],
+  "descrizione": "Protegge le telecamere da esterno da fulmini e picchi sul cavo.",
+  "prezzo": 12,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "ETH-SP-G2 (Ethernet Surge Protection Outdoor)"
+        },
+        {
+          "voce": "Dimensioni",
+          "valore": "91 x 61 x 32.5 mm"
+        },
+        {
+          "voce": "Peso",
+          "valore": "80 g"
+        },
+        {
+          "voce": "Materiale",
+          "valore": "Policarbonato"
+        },
+        {
+          "voce": "Protezione",
+          "valore": "IPX5"
+        }
+      ]
+    },
+    {
+      "gruppo": "Rete",
+      "righe": [
+        {
+          "voce": "Connettori",
+          "valore": "2 x RJ45 femmina (passivi, protetti da sovratensioni)"
+        },
+        {
+          "voce": "Compatibilità",
+          "valore": "reti fino a 2.5 GbE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "Tensione di scarica DC",
+          "valore": "90 V @ 100 V/s"
+        },
+        {
+          "voce": "Tensione impulso max",
+          "valore": "700 V @ 1 kV/µs"
+        },
+        {
+          "voce": "Corrente di scarica",
+          "valore": "10 kA+"
+        },
+        {
+          "voce": "Capacità max",
+          "valore": "1.0 pF @ 1 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Umidità operativa",
+          "valore": "10-90% senza condensa"
+        },
+        {
+          "voce": "Urti e vibrazioni",
+          "valore": "ETSI 300-019-1.4"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Alimentazione, montaggio e cavi"
+}

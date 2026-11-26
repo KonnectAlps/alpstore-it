@@ -1,0 +1,44 @@
+[
+  {
+    "id": "connettivita-iot",
+    "nome": "Connettività IoT",
+    "ambito": "iot",
+    "descrizione": "Linea dati per router, sensori e mezzi, con consumi nel portale.",
+    "canoneMensile": 5
+  },
+  {
+    "id": "connessione-5g",
+    "nome": "Connessione 5G",
+    "ambito": "connettivita-rete",
+    "descrizione": "Linea 5G come collegamento principale di router e telecamere.",
+    "canoneMensile": null
+  },
+  {
+    "id": "backup-5g",
+    "nome": "Backup 5G",
+    "ambito": "connettivita-rete",
+    "descrizione": "Linea 5G di riserva, usata se la principale non è disponibile.",
+    "canoneMensile": 26.9
+  },
+  {
+    "id": "ip-statico",
+    "nome": "IP statico",
+    "ambito": "cybersecurity",
+    "descrizione": "Un indirizzo IP fisso: VPN e accessi da remoto riconoscono la sede.",
+    "canoneMensile": 3
+  },
+  {
+    "id": "dns-protetto",
+    "nome": "DNS protetto",
+    "ambito": "cybersecurity",
+    "descrizione": "Filtra i domini richiesti dagli apparati e blocca quelli pericolosi.",
+    "canoneMensile": 2
+  },
+  {
+    "id": "vpn-gestita",
+    "nome": "VPN gestita",
+    "ambito": "cybersecurity",
+    "descrizione": "Accesso remoto agli apparati solo dalla rete aziendale.",
+    "canoneMensile": null
+  }
+]

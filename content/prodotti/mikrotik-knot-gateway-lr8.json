@@ -1,0 +1,242 @@
+{
+  "id": "P40",
+  "nome": "MikroTik KNOT Gateway LR8",
+  "marca": "MikroTik",
+  "ambito": "iot",
+  "ambitiSecondari": [],
+  "descrizione": "Gateway IoT da esterno (IP66), nero: raccoglie i sensori via Bluetooth e LoRa e li porta in rete.",
+  "prezzo": null,
+  "varianti": [],
+  "primaDellaConsegna": [
+    "linea"
+  ],
+  "compatibilita": [
+    {
+      "servizio": "connettivita-iot",
+      "esito": "dedotto",
+      "motivo": "Modulo cellulare e SIM nelle specifiche ufficiali (4G Cat 1/LTE-M/NB-IoT)"
+    },
+    {
+      "servizio": "ip-statico",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "vpn-gestita",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma che li offre anche sui gateway MikroTik IoT (26/11)"
+    },
+    {
+      "servizio": "dns-protetto",
+      "esito": "confermato",
+      "motivo": "Il titolare conferma il DNS su router e gateway, UniFi compresi (26/11)"
+    }
+  ],
+  "specifiche": [
+    {
+      "gruppo": "Prodotto",
+      "righe": [
+        {
+          "voce": "Codice",
+          "valore": "L14G-2ax-BT5-LR8&EG800K"
+        },
+        {
+          "voce": "Architettura",
+          "valore": "ARM 64 bit"
+        },
+        {
+          "voce": "Temperatura ambiente testata",
+          "valore": "-40 to 50 °C"
+        }
+      ]
+    },
+    {
+      "gruppo": "CPU",
+      "righe": [
+        {
+          "voce": "Modello",
+          "valore": "IPQ-5010, 2 core, 800 MHz"
+        }
+      ]
+    },
+    {
+      "gruppo": "Memoria",
+      "righe": [
+        {
+          "voce": "RAM / storage",
+          "valore": "256 MB / 128 MB NAND"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sistema",
+      "righe": [
+        {
+          "voce": "OS",
+          "valore": "RouterOS v7, licenza 4"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Ingressi",
+          "valore": "PoE-IN e terminale 2 pin"
+        },
+        {
+          "voce": "Terminale 2 pin",
+          "valore": "12-57 V"
+        },
+        {
+          "voce": "PoE-in",
+          "valore": "802.3af/at, 18-57 V"
+        },
+        {
+          "voce": "Consumo massimo",
+          "valore": "9 W"
+        },
+        {
+          "voce": "Raffreddamento",
+          "valore": "Passivo"
+        },
+        {
+          "voce": "Ingresso",
+          "valore": "PoE-in 802.3af/at 18-57 V oppure morsetto 12-57 V DC; consumo max 9 W (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "LTE",
+      "righe": [
+        {
+          "voce": "Categoria",
+          "valore": "CAT 1 bis (DL 10 Mbit/s; UL 5 Mbit/s)"
+        },
+        {
+          "voce": "Bande FDD",
+          "valore": "1, 3, 5, 7, 8, 20, 28"
+        }
+      ]
+    },
+    {
+      "gruppo": "SIM",
+      "righe": [
+        {
+          "voce": "Slot",
+          "valore": "1 modem Nano SIM + eSIM"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wireless",
+      "righe": [
+        {
+          "voce": "2.4 GHz",
+          "valore": "802.11b/g/n/ax (Wi-Fi 6), max 287 Mbit/s, 1 chain, antenna 3.9 dBi"
+        }
+      ]
+    },
+    {
+      "gruppo": "Bluetooth",
+      "righe": [
+        {
+          "voce": "Versione",
+          "valore": "5.1"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ethernet",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "1 x 10/100/1000"
+        }
+      ]
+    },
+    {
+      "gruppo": "Certificazioni",
+      "righe": [
+        {
+          "voce": "Normative",
+          "valore": "CE, EAC, RoHS"
+        }
+      ]
+    },
+    {
+      "gruppo": "Protezione",
+      "righe": [
+        {
+          "voce": "IP",
+          "valore": "IP66"
+        },
+        {
+          "voce": "IP",
+          "valore": "IP66 (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Dimensioni",
+      "righe": [
+        {
+          "voce": "Manuale",
+          "valore": "254 x 88 x 57 mm (manuale ufficiale https://manual.mikrotik.com/hardware/l14g-2ax-bt5-lr8-and-eg800k)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-40 to 50 °C (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Mobile",
+      "righe": [
+        {
+          "voce": "LTE",
+          "valore": "FDD B1,3,5,7,8,20,28; Cat 1 bis 10/5 Mbit/s, MIMO 1x1; SIM 1 Nano + eSIM (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "Wi-Fi",
+      "righe": [
+        {
+          "voce": "Standard",
+          "valore": "2,4 GHz 802.11b/g/n/ax, fino a 287 Mbit/s (manuale)",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    },
+    {
+      "gruppo": "LoRa",
+      "righe": [
+        {
+          "voce": "Banda",
+          "valore": "868 MHz (pagina ufficiale MikroTik https://mikrotik.com/product/knot_gateway_lr8: gateway IoT IP66 con BLE 5.1, LoRa 868 MHz, Wi-Fi, Gigabit Ethernet, LTE Cat 1 bis e GNSS; esiste una versione HaLow 915 MHz diversa); il manuale hardware non lo cita",
+          "nascosta": true,
+          "motivoNascosta": "cita la fonte nel testo: da ripulire"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Gateway IoT"
+}

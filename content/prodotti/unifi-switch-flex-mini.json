@@ -1,0 +1,173 @@
+{
+  "id": "P17",
+  "nome": "UniFi Switch Flex Mini",
+  "marca": "UniFi",
+  "ambito": "connettivita-rete",
+  "ambitiSecondari": [],
+  "descrizione": "Piccolo switch da scrivania o armadietto, per portare la rete UniFi dove serve.",
+  "prezzo": 26,
+  "varianti": [],
+  "primaDellaConsegna": [],
+  "compatibilita": [],
+  "specifiche": [
+    {
+      "gruppo": "Generale",
+      "righe": [
+        {
+          "voce": "Dimensioni",
+          "valore": "107 x 70 x 21 mm (4.2 x 2.8 x 0.8\")"
+        },
+        {
+          "voce": "Formato",
+          "valore": "Desktop compatto"
+        }
+      ]
+    },
+    {
+      "gruppo": "Porte",
+      "righe": [
+        {
+          "voce": "Porte",
+          "valore": "5 x GbE RJ45 (1G/100M/10M)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Prestazioni",
+      "righe": [
+        {
+          "voce": "Capacità di commutazione",
+          "valore": "10 Gbps"
+        },
+        {
+          "voce": "Throughput non bloccante",
+          "valore": "5 Gbps"
+        },
+        {
+          "voce": "Frequenza di inoltro",
+          "valore": "7 Mpps"
+        },
+        {
+          "voce": "VLAN supportate",
+          "valore": "1,000"
+        },
+        {
+          "voce": "Tabella MAC",
+          "valore": "2,000"
+        }
+      ]
+    },
+    {
+      "gruppo": "Funzioni",
+      "righe": [
+        {
+          "voce": "Livello 2",
+          "valore": "Egress rate limit, flow control, storm control, limite multicast e broadcast, port isolation, port mirroring, jumbo frame"
+        }
+      ]
+    },
+    {
+      "gruppo": "Alimentazione",
+      "righe": [
+        {
+          "voce": "Consumo massimo",
+          "valore": "2.5W"
+        },
+        {
+          "voce": "Metodo",
+          "valore": "USB Type-C 5V DC 1A; oppure PoE (ingresso)"
+        },
+        {
+          "voce": "Alimentatore",
+          "valore": "AC/DC esterno, 5W"
+        },
+        {
+          "voce": "Tensione supportata",
+          "valore": "4.8—5.2V DC/USB; 44V—57V PoE"
+        }
+      ]
+    },
+    {
+      "gruppo": "Gestione",
+      "righe": [
+        {
+          "voce": "Gestione",
+          "valore": "Ethernet"
+        }
+      ]
+    },
+    {
+      "gruppo": "Termica",
+      "righe": [
+        {
+          "voce": "Dissipazione",
+          "valore": "8.5 BTU/hr"
+        }
+      ]
+    },
+    {
+      "gruppo": "Fisica",
+      "righe": [
+        {
+          "voce": "Peso",
+          "valore": "150 g (5.3 oz)"
+        }
+      ]
+    },
+    {
+      "gruppo": "Materiali",
+      "righe": [
+        {
+          "voce": "Involucro e supporto",
+          "valore": "Policarbonato"
+        }
+      ]
+    },
+    {
+      "gruppo": "Sicurezza",
+      "righe": [
+        {
+          "voce": "Protezione ESD",
+          "valore": "Aria ±16kV, contatto ±12kV"
+        }
+      ]
+    },
+    {
+      "gruppo": "Ambiente",
+      "righe": [
+        {
+          "voce": "Temperatura operativa",
+          "valore": "-5 to 45° C (23 to 113° F)"
+        },
+        {
+          "voce": "Umidità operativa",
+          "valore": "10 to 90% senza condensa"
+        }
+      ]
+    },
+    {
+      "gruppo": "Conformità",
+      "righe": [
+        {
+          "voce": "Certificazioni",
+          "valore": "CE, FCC, IC, Anatel: 14501-20-08356"
+        },
+        {
+          "voce": "NDAA",
+          "valore": "Conforme"
+        }
+      ]
+    },
+    {
+      "gruppo": "Software",
+      "righe": [
+        {
+          "voce": "Requisito",
+          "valore": "UniFi Network 5.12.5 o successiva"
+        }
+      ]
+    }
+  ],
+  "immagine": null,
+  "tipo": "Switch"
+}
