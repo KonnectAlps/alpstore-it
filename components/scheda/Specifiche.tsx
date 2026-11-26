@@ -37,7 +37,7 @@ export function Specifiche({ gruppi }: { gruppi: Gruppo[] }) {
       <div className="flex flex-wrap items-center justify-between gap-x-gutter gap-y-2">
         <h2 id="specifiche" className="text-h3">Specifiche</h2>
         {!sempreAperte && (
-          <button type="button" className="btn btn-ghost btn-filo-fine !h-11"
+          <button type="button" className="btn btn-bordo btn-sm"
             onClick={() => elenco().forEach((d) => { d.open = !tutteAperte; })}>
             {tutteAperte ? 'Chiudi tutto' : 'Apri tutto'}
           </button>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ListChecks, Info } from 'lucide-react';
+import { Freccia } from '../ui/Freccia';
 import { useCatalogo } from '../ContestoCatalogo';
 import { Chip } from '../ui/ChipAmbito';
 import { useSelezione, togli } from '@/lib/selezione/store';
@@ -88,7 +89,7 @@ export function Pillola() {
                           : riga.genere === 'prodotto' ? euro(riga.importo)
                             : `da ${euro(riga.importo)}/${riga.voce.periodo}`}
                       </span>
-                      <button type="button" className="btn btn-ghost btn-filo-fine !h-11 text-small" onClick={() => togliVoce(riga.chiave, nome)}>
+                      <button type="button" className="btn btn-bordo btn-sm" onClick={() => togliVoce(riga.chiave, nome)}>
                         Rimuovi<span className="sr-only"> {nome}</span>
                       </button>
                     </div>
@@ -120,7 +121,7 @@ export function Pillola() {
                     </Link>
                   </p>
                 )}
-                <Link href="/selezione/" className="btn btn-primario mt-6 !flex w-full">Rivedi e invia</Link>
+                <Link href="/selezione/" className="btn btn-primario mt-6 !flex w-full">Rivedi e invia<Freccia /></Link>
               </>
             )}
           </div>

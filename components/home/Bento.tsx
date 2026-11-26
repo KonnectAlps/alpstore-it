@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { contenuti } from '@/lib/contenuti';
 import { Chip } from '../ui/ChipAmbito';
+import { Freccia } from '../ui/Freccia';
 
 const riquadro = 'su-grigio area-link relative flex min-h-[200px] flex-col rounded-tile bg-surface-light p-6';
 
@@ -32,7 +33,7 @@ export function Bento() {
         <h2 className="max-w-[14em] text-h4">Il catalogo completo, suddiviso per ambito</h2>
         <p className="mt-4 max-w-[52ch]">Apparati di rete, IoT, videosorveglianza e Wi-Fi, con prezzo di listino IVA esclusa o «Su richiesta».</p>
         <p className="mt-auto pt-6">
-          <Link href="/prodotti/" className="btn btn-ghost btn-filo">Sfoglia i prodotti<ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" className="freccia" /></Link>
+          <Link href="/prodotti/" className="btn btn-bordo">Sfoglia i prodotti<Freccia /></Link>
         </p>
       </li>
       {tessera('iot', 'desktop:col-start-1 desktop:row-start-1')}

@@ -50,7 +50,7 @@ export function Catalogo({ schede, opzioni, paginaIniziale }: { schede: Scheda[]
         <div className="mt-12 rounded-tile bg-surface-light p-6 tablet:p-12 su-grigio">
           <h2 className="text-h4">Nessun prodotto trovato</h2>
           <p className="mt-4 max-w-[62ch]">Nessun prodotto corrisponde ai filtri scelti. Togli un filtro oppure parti dal configuratore, che propone gli apparati adatti.</p>
-          <button type="button" className="btn btn-ghost btn-filo mt-6" onClick={() => cambiaFiltri(NESSUNO)}>Azzera i filtri</button>
+          <button type="button" className="btn btn-bordo mt-6" onClick={() => cambiaFiltri(NESSUNO)}>Azzera i filtri</button>
         </div>
       ) : (
         <ul className="mt-6 grid grid-cols-2 gap-gutter tablet:mt-12 desktop:grid-cols-3">

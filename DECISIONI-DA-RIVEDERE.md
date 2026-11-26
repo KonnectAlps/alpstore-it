@@ -25,6 +25,26 @@ Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni preced
 - **Rischio non verificabile ora:** non ci sono ancora foto. Le foto con fondo bianco sembreranno rettangoli bianchi; gli apparati neri su sfondo trasparente si vedranno poco. Prima di approvare va provata con 3 o 4 foto vere, con diritti d'uso confermati.
 - Se approvata: aggiornare `DESIGN-SYSTEM.md` (non l'ho modificato) e ricontrollare ogni pagina nuova in nero.
 
+## Pulsanti come KonnectAlps
+
+Richiesta di Ruggi del 26/11: pulsanti verdi e secondari uguali a quelli di KonnectAlps, con i secondari con il bordo e non «ghost». Valori copiati dal codice di KonnectAlps (`components/ui/button.tsx`, `app/globals.css`): angoli 16 px, Roboto 600, bordo 1 px, freccia in un tondo pieno, al passaggio del mouse ingrandimento e rotazione della freccia. Lo stile sta in `app/globals.css` (`.btn`, `.btn-primario`, `.btn-bordo`, `.btn-sm`); la freccia in `components/ui/Freccia.tsx`.
+
+**Cosa contraddice:** il design system dice «nessun bordo sui componenti» e prevede il secondario «ghost». `DESIGN-SYSTEM.md` non è stato modificato: **va aggiornato.**
+
+**Effetto da valutare:** le azioni ripetute pesano di più (12 riquadri per pagina di catalogo, fino a 6 nei servizi) e il verde si distingue meno dal resto.
+
+Scelte mie, da confermare:
+
+- Due misure, come su KonnectAlps: grande (testo 20 px, alta 50 px) per le azioni principali; piccola (14 px, 44 px) per card, righe dei servizi, pannello e comandi secondari.
+- Freccia solo sulle azioni che portano avanti o aggiungono. Senza freccia: Rimuovi, Annulla, Azzera, Apri tutto, Precedente, Successiva, Mostra tutti i tipi.
+- «Accedi» è un link di testo, come nella testata di KonnectAlps. Resta l'icona del link esterno (apre una nuova scheda) al posto della loro icona di accesso.
+- **Focus non copiato:** resta quello di AlpStore. L'anello verde di KonnectAlps sul bianco ha un contrasto di circa 1,3:1.
+- Pulsante non attivo: sbiadito al 50%, ma resta raggiungibile da tastiera dove serve leggere il motivo.
+- Con «movimento ridotto» attivo non ci sono ingrandimenti né rotazioni.
+- Nelle card su mobile i margini interni sono ridotti. Sotto 390 px «Mostra n prodotti» nel pannello filtri usa testo da 16 px.
+- Non sono pulsanti e non cambiano: filtri a pillola, numeri di pagina, schede degli ambiti, menu, pillola della selezione, scelta della lunghezza dei cavi.
+- In Home e nella pagina 404 i due pulsanti vanno su due righe se non ci stanno (per esempio a 1024 px); su mobile sono larghi quanto la pagina.
+
 ## Differenze rispetto ai disegni
 
 - Nelle schede su mobile, l'etichetta dell'ambito dei servizi sta sopra il titolo e non di fianco: i nomi per esteso non ci stanno.

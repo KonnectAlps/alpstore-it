@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { Freccia } from '../ui/Freccia';
 import { Chip } from '../ui/ChipAmbito';
 import { ImmagineProdotto } from '../ui/ImmagineProdotto';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
@@ -42,22 +43,22 @@ export function CardProdotto({ scheda }: { scheda: Scheda }) {
         <p className="flex min-h-7 items-center gap-2 text-small">
           {pezzi > 0 && (<><Check size={16} strokeWidth={1.5} aria-hidden="true" className="flex-none" />Nella selezione · {pezziTesto(pezzi)}</>)}
         </p>
-        <div className="flex flex-col items-stretch gap-1 tablet:flex-row tablet:flex-wrap tablet:items-center">
+        <div className="flex flex-col items-stretch gap-2 tablet:flex-row tablet:flex-wrap tablet:items-center">
           {conVarianti ? (
-            <Link href={href} className="btn btn-ghost tablet:btn-filo">
+            <Link href={href} className="btn btn-bordo btn-sm">
               Scegli la lunghezza<span className="sr-only"> di {scheda.nome}</span>
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" className="freccia max-tablet:hidden" />
+              <Freccia />
             </Link>
           ) : (
-            <button type="button" className="btn btn-ghost tablet:btn-filo"
+            <button type="button" className="btn btn-bordo btn-sm"
               onClick={() => modifica((s) => aggiungiProdotto(s, scheda.id, 1),
                 (s) => `Aggiunto alla selezione: ${scheda.nome}. ${vociTesto(s.voci.length)}.`)}>
               Aggiungi<span className="sr-only"> {scheda.nome} alla selezione</span>
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" className="freccia max-tablet:hidden" />
+              <Freccia />
             </button>
           )}
           {pezzi > 0 && !conVarianti && (
-            <button type="button" className="btn btn-ghost" onClick={() => togli(chiave, 'pagina', `${scheda.nome} rimosso dalla selezione.`)}>
+            <button type="button" className="btn btn-bordo btn-sm" onClick={() => togli(chiave, 'pagina', `${scheda.nome} rimosso dalla selezione.`)}>
               Rimuovi<span className="sr-only"> {scheda.nome} dalla selezione</span>
             </button>
           )}

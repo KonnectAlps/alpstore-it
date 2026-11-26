@@ -9,8 +9,8 @@ export function Paginazione({ corrente, pagine, totale, indirizzo, vai }:
     </Link>
   );
   const passo = (testo: string, n: number, attivo: boolean) =>
-    attivo ? link(n, 'btn btn-ghost max-tablet:!px-2', testo)
-      : <span aria-disabled="true" className="btn btn-ghost max-tablet:!px-2" aria-hidden="true">{testo}</span>;
+    attivo ? link(n, 'btn btn-bordo btn-sm max-tablet:!px-3', testo)
+      : <span aria-disabled="true" className="btn btn-bordo btn-sm max-tablet:!px-3" aria-hidden="true">{testo}</span>;
   return (
     <nav aria-label="Pagine del catalogo" className="mt-12 grid items-center gap-y-3 large:grid-cols-[1fr_auto_1fr]">
       {/* Il testo di stato completo non sta nello spazio disegnato: su schermi stretti va sopra i comandi. */}

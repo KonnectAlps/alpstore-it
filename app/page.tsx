@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { contenuti } from '@/lib/contenuti';
 import { Bento } from '@/components/home/Bento';
 import { Chip } from '@/components/ui/ChipAmbito';
+import { Freccia } from '@/components/ui/Freccia';
 
 export const metadata: Metadata = {
   title: 'AlpStore · Router 5G, IoT e videosorveglianza per imprese',
@@ -31,9 +32,9 @@ export default function Home() {
         <h1 className="text-h1 desktop:col-span-7">Connettività, IoT e videosorveglianza per imprese ed enti pubblici</h1>
         <div className="desktop:col-span-5">
           <p className="max-w-[52ch] text-lead">Catalogo di KonnectAlps: scegli apparati e servizi, componi la selezione, invia la richiesta. Ti ricontattiamo; il sito non incassa nulla.</p>
-          <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row">
-            <Link href="/configuratore/" className="btn btn-primario w-full tablet:w-auto tablet:min-w-[204px]">Configura ora</Link>
-            <Link href="/prodotti/" className="btn btn-ghost max-tablet:btn-filo">Sfoglia i prodotti<ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" className="freccia" /></Link>
+          <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
+            <Link href="/configuratore/" className="btn btn-primario w-full tablet:w-auto tablet:min-w-[204px]">Configura ora<Freccia /></Link>
+            <Link href="/prodotti/" className="btn btn-bordo w-full tablet:w-auto">Sfoglia i prodotti<Freccia /></Link>
           </div>
         </div>
       </section>

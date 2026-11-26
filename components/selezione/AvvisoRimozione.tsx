@@ -19,7 +19,7 @@ export function AvvisoRimozione({ className = '' }: { className?: string }) {
         {collegati.length === 1 && ` Rimosso anche il servizio collegato: ${collegati[0]}.`}
         {collegati.length > 1 && ` Rimossi anche i servizi collegati: ${collegati.join(', ')}.`}
       </p>
-      <button type="button" onClick={annullaRimozione} className="btn btn-ghost ml-auto !h-11 text-small">Annulla</button>
+      <button type="button" onClick={annullaRimozione} className="btn btn-bordo btn-sm ml-auto self-center">Annulla</button>
     </div>
   );
 }

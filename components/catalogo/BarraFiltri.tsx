@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { ArrowUpDown, ChevronDown, SlidersHorizontal, X } from 'lucide-react';
+import { Freccia } from '../ui/Freccia';
 import { type Filtri, type Disposizione, NESSUNO, DISPOSIZIONI, filtriAttivi, applica } from './filtri';
 import type { Scheda } from './tipi';
 
@@ -65,7 +66,7 @@ export function BarraFiltri({ filtri, opzioni, schede, quanti, cambia }:
 
       <div className="mt-3 flex items-center justify-between gap-4">
         <p role="status" className="tabular text-muted">{quanti === 1 ? '1 prodotto' : `${quanti} prodotti`}</p>
-        <button type="button" className="btn btn-ghost btn-filo-fine !h-11" disabled={!filtriAttivi(filtri)} onClick={() => cambia(NESSUNO)}>
+        <button type="button" className="btn btn-bordo btn-sm" disabled={!filtriAttivi(filtri)} onClick={() => cambia(NESSUNO)}>
           Azzera<span className="sr-only"> i filtri</span>
         </button>
       </div>
@@ -122,7 +123,7 @@ function PannelloFiltri({ filtri, opzioni, schede, cambia }: { filtri: Filtri; o
             {scelte('tipo', bozza.tipo, [['', 'Tutti i tipi'], ...opzioni.tipi.slice(0, tuttiITipi ? undefined : TIPI_IN_VISTA).map((t): [string, string] => [t, t])],
               (tipo) => setBozza({ ...bozza, tipo }))}
             {!tuttiITipi && opzioni.tipi.length > TIPI_IN_VISTA && (
-              <button type="button" className="btn btn-ghost btn-filo my-2" onClick={() => setTutti(true)}>Mostra tutti i tipi ({opzioni.tipi.length})</button>
+              <button type="button" className="btn btn-bordo btn-sm my-2" onClick={() => setTutti(true)}>Mostra tutti i tipi ({opzioni.tipi.length})</button>
             )}
           </details>
           <details className={gruppo}>
@@ -136,10 +137,11 @@ function PannelloFiltri({ filtri, opzioni, schede, cambia }: { filtri: Filtri; o
               (v) => setBozza({ ...bozza, disponi: v as Disposizione }))}
           </details>
         </div>
-        <div className="filetto flex flex-none items-center justify-between gap-3 border-t px-6 py-3">
-          <button type="button" className="btn btn-ghost btn-filo" onClick={() => setBozza(NESSUNO)}>Azzera</button>
-          <button type="button" className="btn btn-primario min-w-[216px]" onClick={() => { cambia(bozza); chiudi(); }}>
+        <div className="filetto flex flex-none items-center justify-between gap-3 border-t px-6 py-3 max-[389px]:px-4">
+          <button type="button" className="btn btn-bordo btn-sm" onClick={() => setBozza(NESSUNO)}>Azzera</button>
+          <button type="button" className="btn btn-primario min-w-0 max-w-[300px] flex-1 max-[389px]:text-[1rem]" onClick={() => { cambia(bozza); chiudi(); }}>
             {quanti === 1 ? 'Mostra 1 prodotto' : `Mostra ${quanti} prodotti`}
+            <Freccia />
           </button>
         </div>
       </dialog>

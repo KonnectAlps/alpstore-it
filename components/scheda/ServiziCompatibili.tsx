@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
+import { Freccia } from '../ui/Freccia';
 import { Chip } from '../ui/ChipAmbito';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
 import { useSelezione, modifica, togli } from '@/lib/selezione/store';
@@ -73,18 +74,18 @@ function Riga({ servizio: s, prodotto, variante, presente, stessoAmbito }:
         {aggiunto ? (
           <>
             <p className="flex items-center gap-2 text-small"><Check size={16} strokeWidth={1.5} aria-hidden="true" />Nella selezione</p>
-            <button type="button" className="btn btn-ghost btn-filo-fine !h-11"
+            <button type="button" className="btn btn-bordo btn-sm mt-1"
               onClick={() => togli(chiave, 'pagina', `${s.nome} rimosso dalla selezione.`)}>
               Rimuovi<span className="sr-only"> {s.nome}</span>
             </button>
           </>
         ) : (
-          <button type="button" className="btn btn-ghost btn-filo-fine !h-11" aria-disabled={!presente}
+          <button type="button" className="btn btn-bordo btn-sm" aria-disabled={!presente}
             aria-describedby={presente ? undefined : MOTIVO}
             onClick={() => presente && modifica((x) => aggiungiServizio(x, s.id, prodotto, variante),
               (x) => `Aggiunto alla selezione: ${s.nome}. ${vociTesto(x.voci.length)}.`)}>
             Aggiungi<span className="sr-only"> {s.nome}</span>
-            <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" className="freccia" />
+            <Freccia />
           </button>
         )}
       </div>

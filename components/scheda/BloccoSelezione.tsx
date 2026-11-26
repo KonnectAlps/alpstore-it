@@ -2,6 +2,7 @@
 // Prezzo, lunghezza (se serve), pezzi e «Aggiungi alla selezione».
 import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import { Freccia } from '../ui/Freccia';
 import { useCatalogo } from '../ContestoCatalogo';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
 import { useSelezione, modifica, togli } from '@/lib/selezione/store';
@@ -67,15 +68,16 @@ export function BloccoSelezione({ id }: { id: string }) {
         {prezzo !== null && <span className="text-small text-muted">Prezzo di listino</span>}
       </p>
 
-      <div className="mt-4 flex flex-col items-stretch gap-4 tablet:flex-row tablet:items-end tablet:gap-6">
+      <div className="mt-4 flex flex-col items-stretch gap-4 tablet:flex-row tablet:flex-wrap tablet:items-end tablet:gap-x-6">
         <label className="block">
           <span className="etichetta mb-1 block">Pezzi</span>
           <input type="number" inputMode="numeric" min={1} max={PEZZI_MASSIMI} value={pezzi}
             onChange={(e) => setPezzi(e.target.value)} onBlur={() => setPezzi(String(numero()))} className="campo tabular w-[90px]" />
         </label>
-        <button type="submit" className="btn btn-primario tablet:min-w-0 tablet:max-w-[318px] tablet:flex-1" disabled={daScegliere}
+        <button type="submit" className="btn btn-primario tablet:max-w-[340px] tablet:grow tablet:basis-[300px]" disabled={daScegliere}
           aria-describedby={daScegliere ? 'scegli-lunghezza' : undefined}>
           Aggiungi alla selezione
+          <Freccia />
         </button>
       </div>
       {daScegliere && <p id="scegli-lunghezza" className="mt-2 text-small text-muted tablet:pl-[114px]">Scegli la lunghezza</p>}
@@ -87,7 +89,7 @@ export function BloccoSelezione({ id }: { id: string }) {
             <p className="flex items-center gap-2">
               <Check size={18} strokeWidth={1.5} aria-hidden="true" />Nella selezione · {pezziTesto(quantiNella)}
             </p>
-            <button type="button" className="btn btn-ghost !h-11"
+            <button type="button" className="btn btn-bordo btn-sm"
               onClick={() => togli(chiave, 'pagina', `${p.nome} rimosso dalla selezione.`)}>
               Rimuovi<span className="sr-only"> {p.nome} dalla selezione</span>
             </button>

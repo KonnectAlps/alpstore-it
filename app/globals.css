@@ -25,33 +25,43 @@
 
   .etichetta { font-weight: 500; font-size: var(--text-small); line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; }
 
-  /* Bottoni */
+  /* Bottoni: stessi valori dei pulsanti di KonnectAlps (app/globals.css del loro sito).
+     Due soli tipi: verde pieno e con bordo. Misura grande (testo 20 px) e piccola (14 px). */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: var(--control-h-mobile); min-width: var(--target-min);
-    border-radius: var(--radius-button); font-weight: 600; font-size: 1rem; line-height: 1.25;
-    text-align: center; cursor: pointer; white-space: nowrap;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: var(--control-h-mobile); padding: 8px 20px;
+    border: 1px solid transparent; border-radius: var(--radius-button);
+    font-weight: 600; font-size: 1.25rem; line-height: 1.5; text-align: center; white-space: nowrap; cursor: pointer;
+    transition: opacity 0.3s ease-in-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease-in-out;
   }
-  @media (min-width: 640px) { .btn { height: var(--control-h); } }
-  .btn-primario { padding-inline: 24px; background: var(--color-primary); color: var(--color-on-primary); }
-  .btn-primario:hover { background: var(--color-primary-hover); }
-  .btn-primario:active { background: var(--color-primary-active); }
-  .btn-primario:disabled { background: var(--color-surface-light); color: var(--color-text-muted); cursor: not-allowed; }
-  .btn-ghost { padding-inline: 16px; background: transparent; color: var(--color-ink); }
-  .btn-ghost:hover { background: var(--color-surface-light); }
-  .btn-ghost:active { background: var(--color-surface-light-active); }
-  /* Ghost sopra un riquadro grigio: al passaggio diventa bianco */
-  .su-grigio .btn-ghost:hover { background: var(--color-paper); }
-  .su-scuro .btn-ghost { color: var(--color-paper-warm); }
-  .su-scuro .btn-ghost:hover { background: var(--color-surface-dark); }
-  .btn-ghost:disabled, .btn-ghost[aria-disabled="true"] { color: var(--color-text-muted); cursor: not-allowed; background: transparent; }
-  /* Ghost allineato al testo: il fondo al passaggio sporge ai lati */
-  .btn-filo { margin-inline-start: -16px; }
-  .btn-filo-fine { margin-inline-end: -16px; }
+  .btn:has(.btn-icona) { padding: 8px 10px 8px 20px; }
+  .btn:active { transform: scale(0.97); transition-duration: 0.12s; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-icona { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-pill); }
+  .btn-icona svg { transition: transform 0.3s ease-in-out; }
+
+  .btn-primario { background: var(--color-primary); color: var(--color-on-primary); }
+  .btn-primario .btn-icona { background: var(--color-on-primary); color: var(--color-primary); }
+
+  /* Con bordo: segue il colore del testo, quindi vale sia sul nero sia sul bianco */
+  .btn-bordo { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+  .btn-bordo .btn-icona { background: var(--color-ink); color: var(--color-paper); }
+
+  .btn-sm { min-height: var(--target-min); min-width: var(--target-min); gap: 8px; font-size: var(--text-small); }
+  .btn-sm .btn-icona { width: 26px; height: 26px; }
+
+  @media (min-width: 1024px) {
+    .btn:not(:disabled, [aria-disabled="true"]):hover { transform: scale(1.05); }
+    .btn:not(:disabled, [aria-disabled="true"]):active { transform: scale(0.97); }
+    .btn:not(:disabled, [aria-disabled="true"]):hover .btn-icona svg { transform: rotate(12deg); }
+    .btn-primario:not(:disabled, [aria-disabled="true"]):hover { opacity: 0.9; }
+    .btn-bordo:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--color-ink) 10%, transparent); }
+  }
+
+  /* Frecce dei riquadri interi cliccabili (non sono pulsanti) */
   .freccia { transition: transform var(--dur-fast) var(--ease-out); flex: none; }
-  .btn:hover .freccia, .area-link:hover .freccia { transform: translateX(4px); }
-  .btn:disabled .freccia, .btn[aria-disabled="true"] .freccia { transform: none; }
+  .area-link:hover .freccia { transform: translateX(4px); }
 
   .link { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .link:hover { text-decoration-thickness: 3px; }
@@ -88,6 +98,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0ms !important; scroll-behavior: auto !important; }
+  .btn, .btn-icona svg { transform: none !important; transition: none !important; }
 }
 
 @layer components {
@@ -114,7 +125,12 @@
     .card-prodotto .chip { text-transform: none; letter-spacing: 0; border-radius: var(--radius-field); padding-inline: 8px; }
   }
   /* Bottoni dentro le card: possono andare a capo */
-  .card-prodotto .btn { white-space: normal; height: auto; min-height: var(--target-min); padding-block: 6px; }
+  .card-prodotto .btn { white-space: normal; line-height: 1.25; }
+  /* Su mobile la card è larga circa 112-130 px: margini interni ridotti per tenere la freccia */
+  @media (max-width: 639px) {
+    .card-prodotto .btn { gap: 6px; padding-inline: 8px; }
+    .card-prodotto .btn:has(.btn-icona) { padding-inline: 10px 6px; }
+  }
 
   .scelta { /* chip di filtro */
     display: inline-flex; flex: none; align-items: center; justify-content: center; height: 44px; min-width: 72px;
