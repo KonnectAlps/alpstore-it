@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { Chip } from '../ui/ChipAmbito';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
 import { useSelezione, modifica, togli } from '@/lib/selezione/store';
@@ -18,60 +18,78 @@ export function ServiziCompatibili({ prodotto, servizi }: { prodotto: string; se
   const { selezione } = useSelezione();
   const madre = selezione.voci.find((v) => v.tipo === 'prodotto' && v.id === prodotto);
   return (
-    <ul className="mt-8">
-      {servizi.map((s) => (
-        <Riga key={s.id} servizio={s} prodotto={prodotto} presente={Boolean(madre)}
-          variante={madre?.tipo === 'prodotto' ? madre.variante : undefined} />
-      ))}
-    </ul>
+    <>
+      {!madre && <p id={MOTIVO} className="mt-3 text-muted">Per aggiungere un servizio, aggiungi prima questo prodotto.</p>}
+      <ul className="filetto mt-4 border-t">
+        {servizi.map((s, i) => (
+          <Riga key={s.id} servizio={s} prodotto={prodotto} presente={Boolean(madre)}
+            stessoAmbito={i > 0 && servizi[i - 1].ambito.nome === s.ambito.nome}
+            variante={madre?.tipo === 'prodotto' ? madre.variante : undefined} />
+        ))}
+      </ul>
+    </>
   );
 }
 
-function Riga({ servizio: s, prodotto, variante, presente }:
-  { servizio: RigaServizio; prodotto: string; variante?: string; presente: boolean }) {
+const MOTIVO = 'motivo-servizi';
+
+function Riga({ servizio: s, prodotto, variante, presente, stessoAmbito }:
+  { servizio: RigaServizio; prodotto: string; variante?: string; presente: boolean; stessoAmbito: boolean }) {
   const { selezione, rimozione } = useSelezione();
   const chiave = chiaveVoce({ tipo: 'servizio', id: s.id, prodotto, variante, periodo: 'mese' });
   const aggiunto = selezione.voci.some((v) => chiaveVoce(v) === chiave);
   const rimossaQui = rimozione?.origine === 'pagina' && rimozione.chiave === chiave;
-  const azione = useRef<HTMLDivElement>(null);
+  const avviso = useRef<HTMLDivElement>(null);
   const eraRimossa = useRef(rimossaQui);
   useEffect(() => {
-    if (rimossaQui && !eraRimossa.current) azione.current?.querySelector('button')?.focus();
+    if (rimossaQui && !eraRimossa.current) avviso.current?.querySelector('button')?.focus();
     eraRimossa.current = rimossaQui;
   }, [rimossaQui]);
-  const motivo = `motivo-${s.id}`;
+  const canone = s.canoneMensile === null ? 'Su richiesta' : `da ${euro(s.canoneMensile)}/mese`;
 
   return (
-    <li className="filetto grid gap-x-gutter gap-y-3 border-b py-4 desktop:grid-cols-12 desktop:items-center">
-      <p className="desktop:col-span-2"><Chip colore={s.ambito.colore}>{s.ambito.nome}</Chip></p>
-      <div className="desktop:col-span-5">
-        <h3 className="nome-prodotto">{s.nome}</h3>
-        <p className="text-muted">{s.descrizione}</p>
+    <li className="filetto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b py-2 desktop:grid-cols-12 desktop:gap-x-gutter">
+      {/* Su schermi stretti l'etichetta compare solo alla prima riga di ogni ambito; ai lettori di schermo sempre. */}
+      <p className={`col-span-2 pt-2 desktop:col-span-2 desktop:pt-0 ${stessoAmbito ? 'max-desktop:sr-only' : ''}`}>
+        <Chip colore={s.ambito.colore}>{s.ambito.nome}</Chip>
+      </p>
+      <div className="min-w-0 desktop:col-span-6">
+        {/* Mobile e tablet: la descrizione si apre toccando il nome. */}
+        <details className="apribile desktop:hidden">
+          <summary className="flex min-h-target cursor-pointer items-center gap-2">
+            <h3 className="nome-prodotto">{s.nome}</h3>
+            <ChevronDown size={20} strokeWidth={1.5} aria-hidden="true" className="segno flex-none" />
+          </summary>
+          <p className="pb-2 text-small text-muted">{s.descrizione}</p>
+        </details>
+        <div className="max-desktop:hidden">
+          <h3 className="nome-prodotto">{s.nome}</h3>
+          <p className="text-small text-muted">{s.descrizione}</p>
+        </div>
+        <p className="tabular text-small desktop:hidden">{canone}</p>
       </div>
-      <p className="tabular desktop:col-span-2">{s.canoneMensile === null ? 'Su richiesta' : `da ${euro(s.canoneMensile)}/mese`}</p>
-      <div ref={azione} className="desktop:col-span-3">
-        {rimossaQui && <AvvisoRimozione className="mb-2" />}
+      <p className="tabular max-desktop:hidden desktop:col-span-2">{canone}</p>
+      <div className="flex flex-col items-end desktop:col-span-2">
         {aggiunto ? (
-          <div className="flex flex-wrap items-center gap-x-3">
-            <p className="flex items-center gap-2"><Check size={18} strokeWidth={1.5} aria-hidden="true" />Nella selezione</p>
-            <button type="button" className="btn btn-ghost !h-11"
+          <>
+            <p className="flex items-center gap-2 text-small"><Check size={16} strokeWidth={1.5} aria-hidden="true" />Nella selezione</p>
+            <button type="button" className="btn btn-ghost btn-filo-fine !h-11"
               onClick={() => togli(chiave, 'pagina', `${s.nome} rimosso dalla selezione.`)}>
               Rimuovi<span className="sr-only"> {s.nome}</span>
             </button>
-          </div>
-        ) : (
-          <>
-            <button type="button" className="btn btn-ghost btn-filo !h-11" aria-disabled={!presente}
-              aria-describedby={presente ? undefined : motivo}
-              onClick={() => presente && modifica((x) => aggiungiServizio(x, s.id, prodotto, variante),
-                (x) => `Aggiunto alla selezione: ${s.nome}. ${vociTesto(x.voci.length)}.`)}>
-              Aggiungi<span className="sr-only"> {s.nome}</span>
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" className="freccia" />
-            </button>
-            {!presente && <p id={motivo} className="text-small text-muted">Aggiungi prima questo prodotto</p>}
           </>
+        ) : (
+          <button type="button" className="btn btn-ghost btn-filo-fine !h-11" aria-disabled={!presente}
+            aria-describedby={presente ? undefined : MOTIVO}
+            onClick={() => presente && modifica((x) => aggiungiServizio(x, s.id, prodotto, variante),
+              (x) => `Aggiunto alla selezione: ${s.nome}. ${vociTesto(x.voci.length)}.`)}>
+            Aggiungi<span className="sr-only"> {s.nome}</span>
+            <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" className="freccia" />
+          </button>
         )}
       </div>
+      {/* Il focus arriva ad «Annulla», l'unico pulsante dell'avviso. */}
+      <div ref={avviso} className="col-span-2 empty:hidden desktop:col-span-12">{rimossaQui && <AvvisoRimozione />}</div>
     </li>
   );
 }

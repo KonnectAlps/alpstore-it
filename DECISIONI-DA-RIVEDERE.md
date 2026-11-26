@@ -7,6 +7,11 @@ Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto
 - Le card del catalogo hanno «Aggiungi».
 - La card dei cavi ha «Scegli la lunghezza». Se un cavo è nella selezione, la card mostra lo stato e non «Rimuovi».
 - Da 1024 px il catalogo ha 3 card per riga invece delle 4 del wireframe (richiesta di Ruggi, 26/11). Sotto restano 2. Una pagina da 12 prodotti passa da 3 a 4 righe. Vale anche per le viste per ambito.
+- Scheda prodotto compattata (richiesta di Ruggi, 26/11: Servizi compatibili e Specifiche troppo lunghe). **La soluzione scelta è mia, da confermare:**
+  - Specifiche: un gruppo apribile per voce, tutti chiusi, su due colonne da 1024 px, con «Apri tutto». Fino a 8 righe restano aperte. Il testo è sempre nella pagina. La ricerca nella pagina dentro i gruppi chiusi dipende dal browser e non è verificata.
+  - Servizi: una riga per servizio. Sotto 1024 px la descrizione si apre toccando il nome e l'etichetta dell'ambito compare solo alla prima riga di ogni ambito.
+  - L'avviso del servizio non aggiungibile compare una volta sola, con un testo scritto da me: «Per aggiungere un servizio, aggiungi prima questo prodotto.»
+  - I due titoli di sezione sono un livello più piccoli.
 
 ## Differenze rispetto ai disegni
 
@@ -26,6 +31,7 @@ Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto
 - Filtri: «Tipo: tutti», «Compatibile con: tutti», «Tutti i tipi», «Tutti i servizi», «Mostra tutti i tipi (n)», «Mostra n prodotti», «Chiudi i filtri».
 - Pannello della selezione: «Esclusa 1 voce su richiesta.», «1 voce richiede passaggi prima della consegna», «Rimossi anche i servizi collegati: …», «x €/mese» o «/anno», etichetta neutra «Servizi», «Vedi tutte».
 - Servizio aggiunto dalla scheda: «Nella selezione» e «Rimuovi».
+- «Apri tutto», «Chiudi tutto», «Per aggiungere un servizio, aggiungi prima questo prodotto.»
 - «Vai al contenuto» (link per chi usa la tastiera).
 - Segnaposto: «[Pagina in preparazione: …]» e «[Testo da definire: …]».
 - Titoli delle pagine del catalogo successive alla prima con « · pagina N». Alcune descrizioni per i motori di ricerca possono superare la lunghezza consigliata.

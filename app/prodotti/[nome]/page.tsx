@@ -8,6 +8,7 @@ import { Chip } from '@/components/ui/ChipAmbito';
 import { ImmagineProdotto } from '@/components/ui/ImmagineProdotto';
 import { BloccoSelezione } from '@/components/scheda/BloccoSelezione';
 import { ServiziCompatibili } from '@/components/scheda/ServiziCompatibili';
+import { Specifiche } from '@/components/scheda/Specifiche';
 import { euro } from '@/lib/formato';
 
 export const dynamicParams = false;
@@ -96,27 +97,14 @@ export default async function SchedaProdotto({ params }: Parametri) {
 
         {servizi.length > 0 && (
           <section aria-labelledby="servizi" className="pt-section">
-            <h2 id="servizi" className="text-h2">Servizi compatibili</h2>
+            <h2 id="servizi" className="text-h3">Servizi compatibili</h2>
             <ServiziCompatibili prodotto={p.id} servizi={servizi} />
           </section>
         )}
 
         {gruppi.length > 0 && (
-          <section aria-labelledby="specifiche" className="pt-section">
-            <h2 id="specifiche" className="text-h2">Specifiche</h2>
-            {gruppi.map((g) => (
-              <div key={g.gruppo} className="mt-8">
-                <h3 className="etichetta !font-sans !font-medium">{g.gruppo}</h3>
-                <dl className="mt-2">
-                  {g.righe.map((r) => (
-                    <div key={r.voce} className="filetto grid min-h-12 grid-cols-[2fr_3fr] items-center gap-x-gutter border-b py-3 desktop:grid-cols-12">
-                      <dt className="text-small font-medium text-muted desktop:col-span-4">{r.voce}</dt>
-                      <dd className="tabular min-w-0 [overflow-wrap:anywhere] desktop:col-span-8">{r.valore}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
+          <section aria-labelledby="specifiche" className="pt-section-tight">
+            <Specifiche gruppi={gruppi} />
           </section>
         )}
       </div>

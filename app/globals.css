@@ -90,6 +90,14 @@
 }
 
 @layer components {
+  /* Voci apribili: al posto del triangolo del browser, una freccia che si gira */
+  .apribile summary { list-style: none; }
+  .apribile summary::-webkit-details-marker { display: none; }
+  .apribile .segno { transition: transform var(--dur-fast) var(--ease-out); }
+  .apribile[open] > summary .segno { transform: rotate(180deg); }
+}
+
+@layer components {
   /* Segnaposto per le immagini senza diritti d'uso confermati */
   .segnaposto { background: var(--color-surface-light); }
   .su-grigio .segnaposto { background: var(--color-paper); }
