@@ -22,7 +22,7 @@ Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni preced
 - Nei disegni non c'erano sezioni nere da invertire, quindi **le pause bianche le ho scelte io**: «Come funziona» nella Home e «Servizi compatibili» nella scheda. Catalogo e schede senza servizi sono interamente neri.
 - Pannello e pillola della selezione sono grigio scuro, perché sul nero l'ombra non si vede.
 - Il nero è `#111311`, quello del design system, non il nero assoluto.
-- **Provata con le foto (27/11):** gli apparati neri sul fondo scuro si distinguono poco. Da decidere se mettere un fondo chiaro neutro dietro le foto, oppure tornare al bianco. Non ho applicato nulla.
+- **Fondo delle foto, approvato da Ruggi il 27/11: `#DCDEDC`** in catalogo e schede, uguale con il sito nero o bianco. Segnaposto dei prodotti: stesso fondo, icona `#4A4A4A`. Copertine degli articoli e loro segnaposto invariati. Il grigio `#F0F0F0` del design system è stato scartato perché diversi apparati bianchi ci si confondono. La scelta è visiva. Il colore è nuovo: **da aggiungere al design system.**
 - Se approvata: aggiornare `DESIGN-SYSTEM.md` (non l'ho modificato) e ricontrollare ogni pagina nuova in nero.
 
 ## Pulsanti come KonnectAlps

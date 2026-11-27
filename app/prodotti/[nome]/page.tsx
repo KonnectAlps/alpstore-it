@@ -64,7 +64,7 @@ export default async function SchedaProdotto({ params }: Parametri) {
         <div className="grid gap-x-gutter gap-y-6 pt-6 tablet:pt-16 desktop:grid-cols-12 desktop:pt-32">
           <div className="desktop:col-span-7 desktop:col-start-6 desktop:row-start-1">
             <ImmagineProdotto immagine={immagineProdotto(p)} priorita dimensioni="(min-width: 1024px) 58vw, 100vw"
-              className="aspect-[4/3] w-full rounded-tile bg-surface-light tablet:aspect-[16/10] desktop:aspect-[4/3]" />
+              className="fondo-foto aspect-[4/3] w-full rounded-tile tablet:aspect-[16/10] desktop:aspect-[4/3]" />
           </div>
           <div className="desktop:col-span-5 desktop:col-start-1 desktop:row-start-1 desktop:self-start">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

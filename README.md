@@ -92,7 +92,7 @@ La build **non** esegue lo script. Serve solo a creare i dati di partenza e, sen
 
 ## Aspetto: prova in nero
 
-Il sito è ora in **nero prevalente con pause bianche**, come prova da approvare. Per tornare al bianco, in `lib/aspetto.ts` cambia `'nero'` in `'bianco'` (l'ultimo valore della riga `FONDO`) e ricompila. I colori della prova stanno in `styles/fondo-nero.css`; `styles/tokens.css` è invariato. Per rendere bianca una sezione nella versione nera si usa la classe `pausa`.
+Il sito è ora in **nero prevalente con pause bianche**, come prova da approvare. Per tornare al bianco, in `lib/aspetto.ts` cambia `'nero'` in `'bianco'` (l'ultimo valore della riga `FONDO`) e ricompila. I colori della prova stanno in `styles/fondo-nero.css`; `styles/tokens.css` è invariato. Il fondo delle foto dei prodotti (`--color-foto-fondo`, in fondo a `app/globals.css`) non cambia con l'aspetto. Per rendere bianca una sezione nella versione nera si usa la classe `pausa`.
 
 ## Motori di ricerca
 

@@ -31,7 +31,7 @@ export function CardProdotto({ scheda }: { scheda: Scheda }) {
   return (
     <li className="card-prodotto su-grigio flex flex-col rounded-card bg-surface-light p-4">
       <div className="area-link relative flex flex-col items-start">
-        <ImmagineProdotto immagine={scheda.immagine} className="aspect-[4/3] w-full rounded-field bg-paper"
+        <ImmagineProdotto immagine={scheda.immagine} className="fondo-foto aspect-[4/3] w-full rounded-field"
           dimensioni="(min-width: 1440px) 405px, (min-width: 1024px) 30vw, 50vw" />
         <p className="mt-3"><Chip colore={scheda.ambito.colore}>{scheda.ambito.nome}</Chip></p>
         <h2 className="nome-prodotto mt-3 min-h-[4.05em] break-words desktop:min-h-[2.7em]">

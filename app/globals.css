@@ -222,3 +222,10 @@ html:has(button[aria-controls="pannello-selezione"]) { scroll-padding-bottom: ca
 .testo-articolo .parametri th { width: 9.5rem; font-weight: 500; }
 .testo-articolo .parametri tbody tr:first-child > * { border-top: 1px solid var(--hairline-light); }
 @media (max-width: 639px) { .testo-articolo .parametri th { width: 7.5rem; padding-right: 0.75rem; } }
+
+/* Fondo delle foto dei prodotti (scelto da Ruggi il 27/11): lo stesso con il sito nero o bianco.
+   Non è ancora nel design system, e tokens.css resta una copia invariata: per questo sta qui.
+   Fuori dai livelli, così vale anche sopra .segnaposto. */
+:root { --color-foto-fondo: #dcdedc; --color-foto-icona: #4a4a4a; }
+.fondo-foto, .fondo-foto.segnaposto { background: var(--color-foto-fondo); }
+.fondo-foto.segnaposto svg { color: var(--color-foto-icona); }

@@ -6,7 +6,9 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato al 27/11, dopo l
 
 | Punto | Dove |
 |---|---|
-| Nero prevalente con pause bianche: approvare o tornare al bianco. Ora ci sono le foto: **gli apparati neri sul fondo scuro si distinguono poco** (per esempio RUTM50 e G6 Bullet). Possibile rimedio, non applicato: un fondo chiaro neutro dietro le foto | tutto il sito, catalogo e schede |
+| Nero prevalente con pause bianche: approvare o tornare al bianco. Il fondo delle foto (`#DCDEDC`, approvato il 27/11) vale in entrambi i casi | tutto il sito |
+| La foto del GH5200 ha in parte un suo sfondo sfumato: sul fondo `#DCDEDC` può restare visibile un bordo leggero. Servirebbe un'altra foto, o uno scontorno | scheda GH5200 |
+| Il fondo foto `#DCDEDC` va aggiunto al design system (`DESIGN-SYSTEM.md` e token): non li ho modificati. Nel sito sta in `app/globals.css` | design system |
 | **Foto che possono ingannare:** «Base inclinata per Bullet» e «Scatola di giunzione» mostrano anche una telecamera, che non è compresa. Da sostituire o accompagnare con una didascalia | due schede accessorio |
 | **Foto poco riconoscibili:** Access G2 Reader e G4 Doorbell Pro sono viste di lato | due schede |
 | **Foto Ubiquiti sgranate nella scheda:** i file sono larghi 384 px, la scheda su desktop li disegna fino a 581 px (anche di più su schermi ad alta densità). Esiste forse una versione più grande: sarebbe un file diverso e va autorizzato prima di scaricarlo | schede UniFi |
