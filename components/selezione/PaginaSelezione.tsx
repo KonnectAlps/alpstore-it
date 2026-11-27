@@ -13,7 +13,8 @@ import { riepiloga, nomeRiga, prezzoRiga, type Riga } from '@/lib/selezione/riep
 import type { ServizioBrowser } from '@/lib/catalogo-browser';
 import { euro, giornoMese } from '@/lib/formato';
 import { AvvisoRimozione } from './AvvisoRimozione';
-import { ChipRiga, RigheSolaLettura } from './RigheSolaLettura';
+import { ChipRiga, RigheSolaLettura, MODELLO_DAL_TECNICO } from './RigheSolaLettura';
+import { ZoneSegnate } from './ZoneSegnate';
 import { Subtotali } from './Subtotali';
 import { stampaDocumento } from './Documento';
 import { useRouter } from 'next/navigation';
@@ -44,8 +45,9 @@ function RigaModificabile({ riga }: { riga: Riga }) {
           <ChipRiga riga={riga} />
           <div className="min-w-0">
             <p className="break-words font-semibold">
-              {riga.genere === 'prodotto' ? <Link href={`/prodotti/${riga.prodotto.slug}/`} className="hover:underline">{nome}</Link> : nome}
+              {riga.genere === 'prodotto' && riga.prodotto.slug ? <Link href={`/prodotti/${riga.prodotto.slug}/`} className="hover:underline">{nome}</Link> : nome}
             </p>
+            {riga.genere === 'prodotto' && riga.prodotto.funzione && <p className="text-small text-muted">{MODELLO_DAL_TECNICO}</p>}
             {riga.genere === 'prodotto' && riga.variante && (
               <p className="text-small">
                 {riga.variante} · <Link href={`/prodotti/${riga.prodotto.slug}/`} className="link inline-flex min-h-target items-center">Cambia<span className="sr-only"> lunghezza di {nome}</span></Link>
@@ -154,7 +156,10 @@ export function PaginaSelezione() {
   if (pronta && selezione.inviata && r.righe.length) {
     corpo = (
       <div className="mt-10 grid gap-gutter desktop:mt-16 desktop:grid-cols-12">
-        <RigheSolaLettura righe={r.righe} className="filetto border-t desktop:col-span-7" etichetta="Voci della richiesta inviata" />
+        <div className="desktop:col-span-7">
+          <RigheSolaLettura righe={r.righe} className="filetto border-t" etichetta="Voci della richiesta inviata" />
+          <ZoneSegnate zone={r.zone} />
+        </div>
         <div className="desktop:col-span-5">
           <p className="font-semibold">Richiesta inviata il {giornoMese(selezione.inviata)}. Ti ricontattiamo.</p>
           <Subtotali riepilogo={r} className="mt-4" />
@@ -193,6 +198,7 @@ export function PaginaSelezione() {
               {posto === r.righe.length && notaRimozione}
             </ul>
             <p className="mt-3 text-small text-muted">IVA esclusa</p>
+            <ZoneSegnate zone={r.zone} className="mt-8" modificabili />
             <AltriServizi />
           </div>
 

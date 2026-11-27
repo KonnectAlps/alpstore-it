@@ -8,8 +8,14 @@ const CHIAVE = 'alpstore.selezione.v1';
 const CHIAVE_ARRIVO = 'alpstore.selezione.arrivo';
 
 export interface Rimozione { chiave: string; origine: 'pannello' | 'pagina' | 'servizi'; tolte: { posizione: number; voce: Voce }[] }
+export interface OpzioniModifica {
+  /** Da fare solo quando la modifica è avvenuta davvero. */
+  dopo?: () => void;
+  /** Testo del pulsante di conferma, se la selezione è già inviata. */
+  conferma?: string;
+}
 /** Aggiunta chiesta quando la selezione è già inviata: aspetta una conferma. */
-export interface Pendente { applica: (s: Selezione) => Selezione; annuncio?: (s: Selezione) => string }
+export interface Pendente extends OpzioniModifica { applica: (s: Selezione) => Selezione; annuncio?: (s: Selezione) => string }
 interface Stato {
   selezione: Selezione;
   rimozione: Rimozione | null;
@@ -87,13 +93,14 @@ function salva(s: Selezione, extra: Partial<Stato> = {}) {
 }
 
 /** Cambia la selezione. Se è già stata inviata non la tocca: chiede se iniziarne una nuova. */
-export function modifica(applica: (s: Selezione) => Selezione, annuncio?: (s: Selezione) => string) {
+export function modifica(applica: (s: Selezione) => Selezione, annuncio?: (s: Selezione) => string, opzioni: OpzioniModifica = {}) {
   if (stato.selezione.inviata) {
-    pubblica({ pendente: { applica, annuncio }, apertura: stato.apertura + 1, annuncio: 'Selezione già inviata. Iniziarne una nuova?' });
+    pubblica({ pendente: { applica, annuncio, ...opzioni }, apertura: stato.apertura + 1, annuncio: 'Selezione già inviata. Iniziarne una nuova?' });
     return;
   }
   const nuova = applica(stato.selezione);
   salva(nuova, { annuncio: annuncio?.(nuova) ?? '' });
+  opzioni.dopo?.();
 }
 
 export function iniziaNuovaConPendente() {
@@ -101,6 +108,7 @@ export function iniziaNuovaConPendente() {
   if (!p) return;
   const nuova = p.applica(vuota());
   salva(nuova, { annuncio: p.annuncio?.(nuova) ?? '' });
+  p.dopo?.();
 }
 export function annullaPendente() { pubblica({ pendente: null, annuncio: '' }); }
 

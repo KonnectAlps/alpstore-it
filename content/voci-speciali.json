@@ -3,6 +3,37 @@
     "id": "connessione-satellitare",
     "nome": "Connessione satellitare",
     "nota": "Apparato e canone da definire",
+    "ambito": "connettivita-rete",
+    "suRichiesta": true
+  },
+  {
+    "id": "alimentazione-di-riserva",
+    "nome": "Alimentazione di riserva",
+    "nota": "Non a catalogo: lo valuta il tecnico",
+    "ambito": "iot"
+  },
+  {
+    "id": "sbarre-e-comandi",
+    "nome": "Sbarre e comandi",
+    "nota": "Non a catalogo: lo valuta il tecnico",
+    "ambito": "videosorveglianza-accessi"
+  },
+  {
+    "id": "serrature-e-comandi-dei-varchi",
+    "nome": "Serrature e comandi dei varchi",
+    "nota": "Non a catalogo: lo valuta il tecnico",
+    "ambito": "videosorveglianza-accessi"
+  },
+  {
+    "id": "router-da-veicolo",
+    "nome": "Router da veicolo",
+    "nota": "Non a catalogo: lo valuta il tecnico",
     "ambito": "connettivita-rete"
+  },
+  {
+    "id": "localizzazione-e-sos",
+    "nome": "Localizzazione e SOS",
+    "nota": "Non a catalogo: lo valuta il tecnico",
+    "ambito": "iot"
   }
 ]

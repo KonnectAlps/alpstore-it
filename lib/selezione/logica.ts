@@ -9,9 +9,20 @@ export type VoceProdotto = { tipo: 'prodotto'; id: string; variante?: string; pe
 export type VoceServizio = { tipo: 'servizio'; id: string; prodotto: string; variante?: string; periodo: Periodo };
 export type VoceDaValutare = { tipo: 'da-valutare'; id: string; pezzi?: number };
 export type Voce = VoceProdotto | VoceServizio | VoceDaValutare;
-export interface Selezione { versione: 1; voci: Voce[]; inviata: string | null; aggiornata: string }
+/** Quanti apparati vanno posizionati in una zona della pianta. */
+export type ZonaSegnata = { caso: string; zona: string; pezzi: number };
+export interface Selezione { versione: 1; voci: Voce[]; zone: ZonaSegnata[]; inviata: string | null; aggiornata: string }
 
-export const vuota = (): Selezione => ({ versione: 1, voci: [], inviata: null, aggiornata: new Date(0).toISOString() });
+export const vuota = (): Selezione => ({ versione: 1, voci: [], zone: [], inviata: null, aggiornata: new Date(0).toISOString() });
+
+/** La prima voce di una selezione vuota non si porta dietro le zone di quella precedente. */
+const daCapo = (s: Selezione): Selezione => (s.voci.length ? s : { ...s, zone: [] });
+
+/** Le zone di un caso sostituiscono quelle segnate prima per lo stesso caso. */
+export function segnaZone(s: Selezione, caso: string, zone: { zona: string; pezzi: number }[]): Selezione {
+  return { ...s, zone: [...s.zone.filter((z) => z.caso !== caso), ...zone.filter((z) => z.pezzi > 0).map((z) => ({ caso, ...z }))] };
+}
+export const togliZone = (s: Selezione, caso: string): Selezione => ({ ...s, zone: s.zone.filter((z) => z.caso !== caso) });
 
 export const chiaveProdotto = (id: string, variante?: string) => (variante ? `${id}:${variante}` : id);
 export const chiaveVoce = (v: Voce) =>
@@ -19,7 +30,8 @@ export const chiaveVoce = (v: Voce) =>
     : v.tipo === 'servizio' ? `${chiaveProdotto(v.prodotto, v.variante)}+${v.id}`
       : `?${v.id}`;
 
-export function aggiungiProdotto(s: Selezione, id: string, pezzi: number, variante?: string): Selezione {
+export function aggiungiProdotto(prima: Selezione, id: string, pezzi: number, variante?: string): Selezione {
+  const s = daCapo(prima);
   const chiave = chiaveProdotto(id, variante);
   const gia = s.voci.find((v) => v.tipo === 'prodotto' && chiaveVoce(v) === chiave);
   const voci: Voce[] = gia
@@ -40,7 +52,8 @@ export function aggiungiServizio(s: Selezione, servizio: string, prodotto: strin
   return { ...s, voci: [...s.voci.slice(0, fine), nuova, ...s.voci.slice(fine)] };
 }
 
-export function aggiungiDaValutare(s: Selezione, id: string, pezzi?: number): Selezione {
+export function aggiungiDaValutare(prima: Selezione, id: string, pezzi?: number): Selezione {
+  const s = daCapo(prima);
   if (s.voci.some((v) => v.tipo === 'da-valutare' && v.id === id)) return s;
   return { ...s, voci: [...s.voci, { tipo: 'da-valutare', id, ...(pezzi ? { pezzi } : {}) }] };
 }
@@ -62,7 +75,10 @@ export function rimuoviMolte(s: Selezione, chiavi: string[]): { selezione: Selez
 
 /** Due selezioni hanno lo stesso contenuto, qualunque sia l'ordine. */
 export function stessoContenuto(a: Selezione, b: Selezione): boolean {
-  const impronta = (s: Selezione) => s.voci.map((v) => JSON.stringify([chiaveVoce(v), 'pezzi' in v ? v.pezzi ?? null : null, v.tipo === 'servizio' ? v.periodo : null])).sort().join('|');
+  const impronta = (s: Selezione) => [
+    ...s.voci.map((v) => JSON.stringify([chiaveVoce(v), 'pezzi' in v ? v.pezzi ?? null : null, v.tipo === 'servizio' ? v.periodo : null])),
+    ...s.zone.map((z) => JSON.stringify([z.caso, z.zona, z.pezzi])),
+  ].sort().join('|');
   return impronta(a) === impronta(b);
 }
 
@@ -107,5 +123,11 @@ export function interpreta(testo: string, adesso = Date.now()): Selezione | null
   }
   const senzaOrfani = voci.filter((v) => v.tipo !== 'servizio'
     || voci.some((p) => p.tipo === 'prodotto' && chiaveVoce(p) === chiaveProdotto(v.prodotto, v.variante)));
-  return { versione: 1, voci: senzaOrfani, inviata: typeof s.inviata === 'string' ? s.inviata : null, aggiornata: s.aggiornata };
+  const zone: ZonaSegnata[] = [];
+  for (const z of (Array.isArray(s.zone) ? s.zone : []) as unknown[]) {
+    const x = z as Record<string, unknown>;
+    if (x && typeof x.caso === 'string' && typeof x.zona === 'string' && Number.isInteger(x.pezzi) && (x.pezzi as number) > 0)
+      zone.push({ caso: x.caso, zona: x.zona, pezzi: Math.min(PEZZI_MASSIMI, x.pezzi as number) });
+  }
+  return { versione: 1, voci: senzaOrfani, zone, inviata: typeof s.inviata === 'string' ? s.inviata : null, aggiornata: s.aggiornata };
 }

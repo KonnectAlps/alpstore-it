@@ -57,6 +57,11 @@ export function ambitiDelCatalogo(): (Ambito & { quanti: number })[] {
     .filter((a) => a.quanti > 0);
 }
 
+/** Servizi con una compatibilità confermata o documentata: gli unici che il configuratore può preselezionare. */
+export function serviziCerti(p: Prodotto): string[] {
+  return p.compatibilita.filter((c) => c.esito === 'confermato' || c.esito === 'documentato').map((c) => c.servizio);
+}
+
 export function serviziCompatibili(p: Prodotto): Servizio[] {
   const { servizi, impostazioni } = contenuti();
   const attivi = new Set(

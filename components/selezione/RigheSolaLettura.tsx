@@ -4,9 +4,11 @@ import { Chip } from '../ui/ChipAmbito';
 import { type Riga, nomeRiga, prezzoRiga } from '@/lib/selezione/riepilogo';
 import { pezziTesto } from '@/lib/formato';
 
+export const MODELLO_DAL_TECNICO = 'Modello scelto dal tecnico';
+
 /** Seconda riga di una voce: lunghezza e pezzi, canone, oppure la nota delle voci senza prodotto. */
 export function dettaglioRiga(r: Riga): string {
-  if (r.genere === 'prodotto') return [r.variante, pezziTesto(r.voce.pezzi)].filter(Boolean).join(' · ');
+  if (r.genere === 'prodotto') return [r.prodotto.funzione ? MODELLO_DAL_TECNICO : r.variante, pezziTesto(r.voce.pezzi)].filter(Boolean).join(' · ');
   if (r.genere === 'servizio') return `Canone ${r.voce.periodo === 'anno' ? 'annuale' : 'mensile'} · × ${r.pezzi} · ${r.madre.nome}`;
   return [r.speciale.nota, r.voce.pezzi ? pezziTesto(r.voce.pezzi) : null].filter(Boolean).join(' · ');
 }

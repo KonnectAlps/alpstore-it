@@ -30,7 +30,33 @@ export interface Prodotto {
 }
 export interface Avviso { testo: string; link: { testo: string; indirizzo: string } | null; riepilogo?: string }
 /** Voce della Selezione senza prodotto a catalogo (satellitare, voci del configuratore). */
-export interface VoceSpeciale { id: string; nome: string; nota: string; ambito: string }
+export interface VoceSpeciale { id: string; nome: string; nota: string; ambito: string; suRichiesta?: boolean }
+
+/** content/configuratore.json */
+export interface FunzioneConfiguratore {
+  id: string; nome: string; ambito: string; nomeBreve?: string; requisiti?: string;
+  candidati: { prodotti?: string[]; tipi?: string[]; esclusi?: string[] };
+}
+/** Una riga di soluzione: un modello preciso oppure una funzione, il cui modello lo sceglie il tecnico. */
+export type RigaCaso = { perUnita: boolean } & ({ funzione: string } | { prodotto: string; tipo: string });
+export interface Caso {
+  id: string; chip: string; ambito: string; titolo: string; nome: string; testo: string; domanda: string; unita: [string, string];
+  righe: RigaCaso[];
+  servizi: { preselezionati: string[]; facoltativi: string[]; alternativi?: string[][] };
+  daValutare: string[];
+  calcolatore: { precompila: string | null } | null;
+  zone: { id: string; nome: string }[];
+}
+export type Famiglia = { id: string; nome: string; testo: string } & ({ funzione: string } | { prodotto: string; tipo: string });
+export interface RigaCalcolatore { id: string; etichetta: string; gbAlMese: number; genere: 'ciascuno' | 'ciascuna' }
+export interface Configuratore {
+  casi: Caso[];
+  casoDiverso: { chip: string; titolo: string; testo: string };
+  funzioni: FunzioneConfiguratore[];
+  famiglie: Famiglia[];
+  calcolatore: RigaCalcolatore[];
+  testiServizi: Record<string, { testo: string; linea: boolean }>;
+}
 export interface Recapiti {
   ragioneSociale: string; via: string; citta: string; partitaIva: string;
   telefono: string; email: string; emailAssistenza: string; accediUrl: string;
@@ -42,6 +68,8 @@ export interface Esempio {
   testoElenco: string; introduzione: string; situazione: string; soluzione: string;
   prodottiUsati: ({ nome: string } | { servizio: string } | { prodotto: string })[];
   titoloPagina: string; descrizionePagina: string;
+  /** Caso del configuratore da cui partire e, se nota, la quantità. */
+  configuratore?: string; configuratoreQuantita?: number;
 }
 export interface Documento {
   id: string; voceIndice: string; titolo: string; riassunto: string;
@@ -70,4 +98,5 @@ export interface Contenuti {
   vociSpeciali: VoceSpeciale[];
   documenti: Documento[];
   articoli: Articolo[];
+  configuratore: Configuratore;
 }

@@ -8,7 +8,7 @@ import { useSelezione } from '@/lib/selezione/store';
 import { riepiloga, nomeRiga, prezzoRiga, righeSubtotali, notaEscluse } from '@/lib/selezione/riepilogo';
 import { codifica } from '@/lib/selezione/collegamento';
 import { dettaglioRiga } from './RigheSolaLettura';
-import { dataCompleta, giornoMese } from '@/lib/formato';
+import { dataCompleta, giornoMese, pezziTesto } from '@/lib/formato';
 
 /** Apre la finestra di stampa con il solo documento. Stampando in altro modo si stampa la pagina com'è. */
 export function stampaDocumento() {
@@ -72,6 +72,13 @@ export function Documento() {
         <tbody>{righeSubtotali(r).map((x) => <tr key={x.nome}><td>{x.nome}</td><td>{x.valore}</td></tr>)}</tbody>
       </table>
       <p>IVA esclusa.{notaEscluse(r) && ` ${notaEscluse(r)}`}</p>
+
+      {r.zone.length > 0 && (
+        <div className="documento-blocco">
+          <p className="documento-sezione">Zone segnate</p>
+          {r.zone.map((g) => <p key={g.caso}>{g.nome}: {g.righe.map((z) => `${z.nome} ${pezziTesto(z.pezzi)}`).join(', ')}</p>)}
+        </div>
+      )}
 
       {r.consegna.length > 0 && (
         <div className="documento-blocco">

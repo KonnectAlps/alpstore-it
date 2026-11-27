@@ -1,6 +1,6 @@
 # Decisioni da rivedere
 
-Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 3.
+Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 4.
 
 ## Già approvate da Ruggi
 
@@ -141,6 +141,27 @@ Scelte mie, da confermare:
 - Ordine: dal più recente; le guide senza data in fondo, in ordine di titolo.
 - Le guide celle frigo ed energia aprono il configuratore con il caso già scelto (approvato da Ruggi il 26/11, ma non disegnato).
 
-## Da decidere nelle fasi successive
+## Fase 4: configuratore
 
-- Configuratore: «Modello scelto dal tecnico»; planimetria solo per le celle frigo; spazio in basso per la pillola; sovrapposizione fra pillola e riepilogo su desktop.
+**Approvati da Ruggi:** un servizio si aggancia a una riga generica se tutti i modelli possibili lo accettano, ed è già spuntato solo se confermato o documentato per tutti; il pulsante degli esempi c'è in tre su quattro (non in «accessi e parcheggi»), e senza una quantità nell'esempio si apre la domanda sulla quantità.
+
+**Da approvare, perché i disegni o i testi non lo dicono**
+
+- Fasce della quantità: al passaggio del mouse grigio più chiaro; scelta, fondo pieno invertito. Sono veri pulsanti di opzione (si usano con le frecce). Senza fascia non c'è «Continua».
+- Riepilogo su desktop: resta fisso durante lo scorrimento, le voci scorrono e il pulsante resta in vista. **A 1024 × 700, con la pagina in cima, la pillola della selezione copre un angolo del riepilogo e del pulsante.** Dopo circa 100 px di scorrimento non succede più.
+- Sotto i 1024 px: barra in basso con numero di voci, note e pulsante; la pillola e il suo pannello si spostano sopra. Sugli schermi alti meno di 520 px la barra non resta fissa. L'elenco completo delle voci del riepilogo non c'è: le voci si vedono nella pagina.
+- «Indietro» sotto i 1024 px sta in fondo alle voci.
+- «Indietro» del browser torna al passo di prima. Dopo «Aggiungi alla selezione» non torna al pulsante appena premuto, per non raddoppiare le quantità per errore. Ricaricando la pagina si resta nel passo. Nulla viene salvato nel browser finché non si aggiunge.
+- Cambiando il numero al passo 2 si azzerano i pezzi modificati a mano e la stima del traffico.
+- La soluzione si aggiunge intera: nelle righe non c'è «Rimuovi» né un collegamento alla scheda. I disegni hanno un comando a destra di ogni riga, senza testo nei contenuti. Per lo stesso motivo nell'uscita c'è solo «Vai alla selezione».
+- Prezzo nelle righe: unitario («44 € + IVA»), come nell'esempio dei testi. Nel riepilogo, per quantità.
+- Un servizio si aggancia a una sola riga, la prima con compatibilità certa: il numero dei canoni segue i pezzi di quella riga. La riga di destinazione si vede nell'uscita e nella selezione, non nella soluzione.
+- La stima del calcolatore si mostra sopra la soluzione e non entra nella richiesta.
+- Il calcolatore precompila solo Mezzi (mezzi e GPS), Punti vendita e Linea di riserva (router di backup). Il progetto chiede righe precompilate dal caso, ma non dice quali per gli altri.
+- Pianta: elenco di zone con un campo numerico ciascuna. L'avviso confronta i segni con il totale dei pezzi di tutte le righe, router e gateway compresi.
+- Nella selezione le zone si possono togliere per caso, con «Annulla». Non si modificano lì: si rifà il configuratore. Svuotando la selezione si perdono.
+- «Registratore» è una riga generica, anche se a catalogo c'è solo UniFi UNVR. «Router o gateway» e «Router con linea» sono nomi di riga miei.
+- Colori delle etichette dei casi: assegnati da me secondo l'ambito.
+- I testi usano «Modello scelto dal tecnico» (lotto 3), non «dal nostro tecnico» (richiesta di avvio); «Si parte da» (lotto 2), non «Parti da» (progetto); «Soluzione per» (lotto 3), non «La soluzione per» (progetto).
+
+**Testi scritti da me:** «Inizia una nuova con questa soluzione», «Che cosa serve · n pezzi», «Inserisci un numero intero tra 1 e 999.», «Inserisci un numero intero tra 0 e 9999.», «Zone segnate», «Pezzi» e gli annunci per i lettori di schermo («Soluzione aggiunta alla selezione.», «Zone … rimosse», «Zone ripristinate.»).

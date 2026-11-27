@@ -93,7 +93,7 @@ export function Pillola() {
         <>
           <button ref={pulsante} type="button" onClick={() => { if (aperto) annullaPendente(); setAperto((a) => !a); }}
             aria-expanded={aperto} aria-controls="pannello-selezione" aria-label={nomePulsante}
-            className={`flottante fixed bottom-4 right-4 z-30 flex h-12 items-center gap-3 rounded-pill bg-paper pl-4 pr-3 font-semibold shadow-float ${arrivo || inviata ? 'min-w-[232px]' : 'min-w-[180px]'}`}>
+            className={`flottante fixed bottom-[calc(16px+var(--barra,0px))] right-4 z-30 flex h-12 items-center gap-3 rounded-pill bg-paper pl-4 pr-3 font-semibold shadow-float ${arrivo || inviata ? 'min-w-[232px]' : 'min-w-[180px]'}`}>
             {arrivo ? <TriangleAlert size={20} strokeWidth={1.5} aria-hidden="true" /> : <ListChecks size={20} strokeWidth={1.5} aria-hidden="true" />}
             {!arrivo && inviata ? (
               <><span>Inviata</span><span className="tabular ml-auto pr-1 font-normal">il {data}</span></>
@@ -102,7 +102,7 @@ export function Pillola() {
             )}
           </button>
           <div ref={pannello} id="pannello-selezione" hidden={!aperto} tabIndex={-1} role="region" aria-labelledby="titolo-pannello"
-            className="flottante fixed bottom-[76px] right-4 z-30 max-h-[calc(100dvh-160px)] w-[546px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain rounded-card bg-paper p-6 shadow-float">
+            className="flottante fixed bottom-[calc(76px+var(--barra,0px))] right-4 z-30 max-h-[calc(100dvh-160px-var(--barra,0px))] w-[546px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain rounded-card bg-paper p-6 shadow-float">
             <div className="flex items-baseline gap-3">
               <h2 id="titolo-pannello" className="text-h5">La selezione</h2>
               <span className="text-small text-muted">{vociTesto(quante)}</span>
@@ -126,7 +126,7 @@ export function Pillola() {
                 <Avviso><p>Selezione già inviata. Iniziarne una nuova?</p></Avviso>
                 <div {...elenco(r.righe)}><RigheSolaLettura righe={r.righe} /></div>
                 <div className="mt-6 flex flex-col items-start gap-3">
-                  <button type="button" className="btn btn-bordo !whitespace-normal" onClick={() => { iniziaNuovaConPendente(); alPannello(); }}>Inizia una nuova con questo prodotto</button>
+                  <button type="button" className="btn btn-bordo !whitespace-normal" onClick={() => { iniziaNuovaConPendente(); alPannello(); }}>{pendente?.conferma ?? 'Inizia una nuova con questo prodotto'}</button>
                   <button type="button" className="btn btn-bordo" onClick={() => { annullaPendente(); setAperto(false); pulsante.current?.focus(); }}>Annulla</button>
                 </div>
               </>

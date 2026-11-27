@@ -14,6 +14,7 @@ export function codifica(s: Selezione): string {
     else if (v.tipo === 'servizio') parti.push(['s', v.id, v.prodotto, v.variante ?? '', v.periodo === 'anno' ? 'a' : 'm'].join(SEPARA_CAMPI));
     else parti.push(['v', v.id, v.pezzi ?? ''].join(SEPARA_CAMPI));
   }
+  for (const z of s.zone) parti.push(['z', z.caso, z.zona, z.pezzi].join(SEPARA_CAMPI));
   // La cifra iniziale è la versione del formato.
   return `${PREFISSO}1${SEPARA_VOCI}${parti.join(SEPARA_VOCI)}`;
 }
@@ -26,6 +27,7 @@ export function decodifica(hash: string, adesso = new Date()): Selezione | null 
   const [versione, ...parti] = testo.split(SEPARA_VOCI);
   if (versione !== '1' || !parti.length || parti.length > 200) return null;
   const voci: Voce[] = [];
+  const zone: { caso: string; zona: string; pezzi: number }[] = [];
   const servizi: { id: string; prodotto: string; variante?: string; periodo: 'mese' | 'anno' }[] = [];
   for (const parte of parti) {
     const [tipo, id, a = '', b = '', c = ''] = parte.split(SEPARA_CAMPI);
@@ -33,10 +35,11 @@ export function decodifica(hash: string, adesso = new Date()): Selezione | null 
     if (tipo === 'p') voci.push({ tipo: 'prodotto', id, pezzi: Number(a), ...(b && valido.test(b) ? { variante: b } : {}) });
     else if (tipo === 's' && valido.test(a)) servizi.push({ id, prodotto: a, ...(b && valido.test(b) ? { variante: b } : {}), periodo: c === 'a' ? 'anno' : 'mese' });
     else if (tipo === 'v') voci.push({ tipo: 'da-valutare', id, ...(a ? { pezzi: Number(a) } : {}) });
+    else if (tipo === 'z' && valido.test(a)) zone.push({ caso: id, zona: a, pezzi: Number(b) });
     else return null;
   }
   // Stesso controllo usato per quello che si legge dal browser.
-  let s = interpreta(JSON.stringify({ versione: 1, voci, inviata: null, aggiornata: adesso.toISOString() }), adesso.getTime()) ?? vuota();
+  let s = interpreta(JSON.stringify({ versione: 1, voci, zone, inviata: null, aggiornata: adesso.toISOString() }), adesso.getTime()) ?? vuota();
   for (const x of servizi) {
     const prima = s;
     s = aggiungiServizio(s, x.id, x.prodotto, x.variante);

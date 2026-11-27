@@ -2,7 +2,7 @@
 
 Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non invia richieste e tutte le pagine sono escluse dai motori di ricerca.
 
-**Stato:** fase 3, contenuti. Sono complete tutte le pagine tranne il configuratore, che arriva nella fase 4 e fino ad allora mostra il testo «Pagina in preparazione».
+**Stato:** fase 4, configuratore. Tutte le pagine ci sono, compresi i due percorsi del configuratore e il calcolatore. Manca la verifica finale.
 
 `GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva prima della verifica finale.
 
@@ -44,13 +44,15 @@ Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
 | Cartella o file | Contenuto |
 |---|---|
 | `content/prodotti/` | un file JSON per prodotto |
-| `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni, voci speciali della selezione (satellitare) |
-| `content/esempi/` | un file per esempio di soluzione |
+| `content/*.json` | ambiti, tipi, servizi, avvisi, recapiti, impostazioni, voci speciali della selezione (voci da valutare, satellitare compreso) |
+| `content/configuratore.json` | casi, righe di ogni soluzione, famiglie del percorso «da zero», stime del calcolatore, testi brevi dei servizi, zone della pianta |
+| `content/esempi/` | un file per esempio di soluzione. Con il campo `configuratore` (l'`id` di un caso) la pagina mostra «Configura una soluzione simile»; senza, il pulsante non c'è |
 | `content/articoli/` | un file Markdown per articolo o guida: i dati tra le righe `---`, sotto il testo. Il nome del file diventa l'indirizzo |
 | `content/documenti.json`, `content/testi-legali/` | elenco dei documenti con i riassunti; testi legali completi in HTML. I testi legali non si riscrivono |
 | `public/documenti/file/` | i PDF scaricabili |
 | `immagini/prodotti/`, `immagini/articoli/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
-| `lib/contenuti/` | regole di controllo dei contenuti (`leggi.mjs`, `leggi-articoli.mjs`, `controlla-html.mjs`) |
+| `lib/contenuti/` | regole di controllo dei contenuti (`leggi.mjs`, `leggi-articoli.mjs`, `leggi-configuratore.mjs`, `controlla-html.mjs`) |
+| `lib/configuratore/`, `components/configuratore/` | logica e schermate del configuratore. La regola del pool, da verificare, sta solo in `calcolatore.ts` |
 | `scripts/importazione/` | importazione iniziale dei dati e relativo rapporto |
 | `SPECIFICHE-DA-RIVEDERE.csv` | specifiche nascoste, da controllare (si apre con Excel o Numbers). La build non lo legge e non si aggiorna da solo |
 

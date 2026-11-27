@@ -19,6 +19,8 @@ export interface Riepilogo {
   /** Voci senza un prodotto a catalogo. */
   daValutare: number;
   primaDellaConsegna: number;
+  /** Zone della pianta segnate nel configuratore, raggruppate per caso. */
+  zone: { caso: string; nome: string; righe: { nome: string; pezzi: number }[] }[];
   /** Per ogni avviso, i nomi dei prodotti che lo richiedono. */
   consegna: { id: string; testo: string; prodotti: string[] }[];
 }
@@ -61,6 +63,12 @@ export function riepiloga(s: Selezione, catalogo: CatalogoBrowser): Riepilogo {
     suRichiesta: righe.filter((r) => r.genere !== 'speciale' && r.importo === null).length,
     daValutare: righe.filter((r) => r.genere === 'speciale').length,
     primaDellaConsegna: prodotti.filter((r) => r.prodotto.avvisi.length > 0).length,
+    zone: righe.length ? Object.entries(catalogo.zone)
+      .map(([caso, c]) => ({
+        caso, nome: c.nome,
+        righe: s.zone.filter((z) => z.caso === caso && c.zone[z.zona]).map((z) => ({ nome: c.zone[z.zona], pezzi: z.pezzi })),
+      }))
+      .filter((g) => g.righe.length > 0) : [],
     consegna: Object.entries(catalogo.avvisi)
       .map(([id, testo]) => ({ id, testo, prodotti: [...new Set(prodotti.filter((r) => r.prodotto.avvisi.includes(id)).map((r) => r.prodotto.nome))] }))
       .filter((g) => g.prodotti.length > 0),

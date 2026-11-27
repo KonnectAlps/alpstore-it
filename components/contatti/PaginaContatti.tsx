@@ -5,16 +5,17 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Freccia } from '../ui/Freccia';
 import { useCatalogo } from '../ContestoCatalogo';
 import { ModuloRichiesta, AvvisoDiProva } from '../modulo/ModuloRichiesta';
-import { ChipRiga } from '../selezione/RigheSolaLettura';
+import { ChipRiga, MODELLO_DAL_TECNICO } from '../selezione/RigheSolaLettura';
+import { ZoneSegnate } from '../selezione/ZoneSegnate';
 import { useSelezione, segnaInviata } from '@/lib/selezione/store';
-import { riepiloga, nomeRiga, prezzoRiga, type Riga } from '@/lib/selezione/riepilogo';
+import { riepiloga, nomeRiga, prezzoRiga, type Riga, type Riepilogo } from '@/lib/selezione/riepilogo';
 import { pezziTesto, vociTesto } from '@/lib/formato';
 
 const sotto = (r: Riga) => (r.genere === 'servizio' ? 'Servizio'
   : r.genere === 'speciale' ? r.speciale.nota
-    : [r.variante, pezziTesto(r.voce.pezzi)].filter(Boolean).join(' · '));
+    : [r.prodotto.funzione ? MODELLO_DAL_TECNICO : r.variante, pezziTesto(r.voce.pezzi)].filter(Boolean).join(' · '));
 
-function RiquadroSelezione({ righe, includi, cambia }: { righe: Riga[]; includi: boolean; cambia: (v: boolean) => void }) {
+function RiquadroSelezione({ righe, zone, includi, cambia }: { righe: Riga[]; zone: Riepilogo['zone']; includi: boolean; cambia: (v: boolean) => void }) {
   const [aperto, setAperto] = useState(false);
   const [tutte, setTutte] = useState(false);
   const id = useId();
@@ -51,6 +52,7 @@ function RiquadroSelezione({ righe, includi, cambia }: { righe: Riga[]; includi:
             {tutte ? 'Mostra meno' : `Mostra tutte (${righe.length})`}
           </button>
         )}
+        <ZoneSegnate zone={zone} className="filetto mt-3 border-t text-left" />
       </div>
     </div>
   );
@@ -109,7 +111,7 @@ export function PaginaContatti({ recapiti }: { recapiti: { telefono: string; ema
         </dl>
         <div className="desktop:col-span-7">
           <h2 className="sr-only">Scrivi al team</h2>
-          {conSelezione && <div className="mb-6"><RiquadroSelezione righe={r.righe} includi={includi} cambia={setIncludi} /></div>}
+          {conSelezione && <div className="mb-6"><RiquadroSelezione righe={r.righe} zone={r.zone} includi={includi} cambia={setIncludi} /></div>}
           <ModuloRichiesta etichettaNote="Messaggio" alInvio={() => {
             if (conSelezione && includi) { segnaInviata(); router.push('/richiesta-inviata/'); }
             else setInviato(true);

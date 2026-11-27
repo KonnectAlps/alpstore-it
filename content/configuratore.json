@@ -1,0 +1,335 @@
+{
+  "casi": [
+    {
+      "id": "mezzi-e-furgoni",
+      "chip": "Flotte",
+      "ambito": "iot",
+      "titolo": "Mezzi e furgoni",
+      "nome": "Mezzi e furgoni",
+      "testo": "Posizione e connessione a bordo, da valutare con un tecnico.",
+      "domanda": "Quanti mezzi?",
+      "unita": ["mezzo", "mezzi"],
+      "righe": [],
+      "servizi": {"preselezionati": [], "facoltativi": []},
+      "daValutare": ["router-da-veicolo"],
+      "calcolatore": {"precompila": "mezzi-e-gps"},
+      "zone": []
+    },
+    {
+      "id": "celle-frigo",
+      "chip": "Sensori",
+      "ambito": "iot",
+      "titolo": "Celle frigo",
+      "nome": "Celle frigo",
+      "testo": "Sensori di temperatura e allarmi, con linea dati e accesso remoto.",
+      "domanda": "Quante celle?",
+      "unita": ["cella", "celle"],
+      "righe": [
+        {"prodotto": "unifi-superlink-environmental", "tipo": "Sensore", "perUnita": true},
+        {"prodotto": "unifi-superlink-entry", "tipo": "Sensore", "perUnita": true},
+        {"prodotto": "unifi-superlink-gateway", "tipo": "Gateway", "perUnita": false},
+        {"funzione": "f-router-con-linea", "perUnita": false}
+      ],
+      "servizi": {"preselezionati": ["connettivita-iot", "vpn-gestita"], "facoltativi": []},
+      "daValutare": ["alimentazione-di-riserva"],
+      "calcolatore": {"precompila": null},
+      "zone": [
+        {"id": "cella", "nome": "Cella"},
+        {"id": "ingresso", "nome": "Ingresso"},
+        {"id": "zona-di-carico", "nome": "Zona di carico"}
+      ]
+    },
+    {
+      "id": "telecamere-in-cantiere",
+      "chip": "Video",
+      "ambito": "videosorveglianza-accessi",
+      "titolo": "Cantieri",
+      "nome": "Telecamere in cantiere",
+      "testo": "Telecamere e registratore con router 5G dove non c'è una linea.",
+      "domanda": "Quante telecamere?",
+      "unita": ["telecamera", "telecamere"],
+      "righe": [
+        {"funzione": "f-telecamera", "perUnita": true},
+        {"funzione": "f-registratore", "perUnita": false},
+        {"funzione": "f-router-5g", "perUnita": false}
+      ],
+      "servizi": {"preselezionati": ["connessione-5g", "ip-statico"], "facoltativi": []},
+      "daValutare": ["connessione-satellitare"],
+      "calcolatore": null,
+      "zone": []
+    },
+    {
+      "id": "punti-vendita",
+      "chip": "Rete",
+      "ambito": "connettivita-rete",
+      "titolo": "Punti vendita",
+      "nome": "Punti vendita",
+      "testo": "Seconda linea per casse e POS, con telecamere facoltative.",
+      "domanda": "Quante sedi?",
+      "unita": ["sede", "sedi"],
+      "righe": [{"funzione": "f-router-5g-due-sim", "perUnita": true}],
+      "servizi": {"preselezionati": ["backup-5g", "dns-protetto"], "facoltativi": []},
+      "daValutare": [],
+      "calcolatore": {"precompila": "router-di-backup"},
+      "zone": []
+    },
+    {
+      "id": "controllo-accessi",
+      "chip": "Lettori",
+      "ambito": "videosorveglianza-accessi",
+      "titolo": "Controllo accessi",
+      "nome": "Controllo accessi",
+      "testo": "Lettori per porte e varchi; serrature e comandi da valutare.",
+      "domanda": "Quanti varchi?",
+      "unita": ["varco", "varchi"],
+      "righe": [{"prodotto": "unifi-access-g2-reader", "tipo": "Lettore", "perUnita": true}],
+      "servizi": {"preselezionati": [], "facoltativi": ["vpn-gestita"]},
+      "daValutare": ["serrature-e-comandi-dei-varchi"],
+      "calcolatore": null,
+      "zone": []
+    },
+    {
+      "id": "linea-di-riserva",
+      "chip": "Router",
+      "ambito": "connettivita-rete",
+      "titolo": "Linea di riserva",
+      "nome": "Linea di riserva",
+      "testo": "Router con una seconda linea 5G che subentra se la principale cade.",
+      "domanda": "Quante sedi?",
+      "unita": ["sede", "sedi"],
+      "righe": [{"funzione": "f-router-5g-due-sim", "perUnita": true}],
+      "servizi": {"preselezionati": ["backup-5g", "dns-protetto"], "facoltativi": []},
+      "daValutare": [],
+      "calcolatore": {"precompila": "router-di-backup"},
+      "zone": []
+    },
+    {
+      "id": "macchinari-e-impianti",
+      "chip": "Gateway",
+      "ambito": "iot",
+      "titolo": "Impianti",
+      "nome": "Macchinari e impianti",
+      "testo": "Gateway e router per teleassistenza e dati dagli impianti.",
+      "domanda": "Quanti impianti?",
+      "unita": ["impianto", "impianti"],
+      "righe": [{"funzione": "f-router-o-gateway", "perUnita": true}],
+      "servizi": {"preselezionati": ["vpn-gestita", "connettivita-iot"], "facoltativi": []},
+      "daValutare": ["connessione-satellitare"],
+      "calcolatore": {"precompila": null},
+      "zone": []
+    },
+    {
+      "id": "parcheggi-e-piazzali",
+      "chip": "Targhe",
+      "ambito": "videosorveglianza-accessi",
+      "titolo": "Parcheggi",
+      "nome": "Parcheggi e piazzali",
+      "testo": "Lettura targhe e router 5G; sbarre e comandi da valutare.",
+      "domanda": "Quanti varchi?",
+      "unita": ["varco", "varchi"],
+      "righe": [
+        {"prodotto": "unifi-ai-lpr", "tipo": "Lettura targhe", "perUnita": true},
+        {"funzione": "f-router-5g", "perUnita": false}
+      ],
+      "servizi": {"preselezionati": ["connessione-5g"], "facoltativi": []},
+      "daValutare": ["sbarre-e-comandi"],
+      "calcolatore": null,
+      "zone": []
+    },
+    {
+      "id": "rifugi-e-strutture-isolate",
+      "chip": "Remoto",
+      "ambito": "connettivita-rete",
+      "titolo": "Rifugi isolati",
+      "nome": "Rifugi e strutture isolate",
+      "testo": "Sensori, telecamere e linea 5G; il satellitare su richiesta.",
+      "domanda": "Quante strutture?",
+      "unita": ["struttura", "strutture"],
+      "righe": [
+        {"funzione": "f-sensore", "perUnita": true},
+        {"funzione": "f-telecamera", "perUnita": true},
+        {"funzione": "f-router-5g", "perUnita": true}
+      ],
+      "servizi": {"preselezionati": ["connessione-5g"], "facoltativi": []},
+      "daValutare": ["connessione-satellitare"],
+      "calcolatore": null,
+      "zone": []
+    },
+    {
+      "id": "connessione-5g",
+      "chip": "Linea",
+      "ambito": "connettivita-rete",
+      "titolo": "Connessione 5G",
+      "nome": "Connessione 5G",
+      "testo": "Router 5G come linea principale o di riserva.",
+      "domanda": "Quante sedi?",
+      "unita": ["sede", "sedi"],
+      "righe": [{"funzione": "f-router-5g", "perUnita": true}],
+      "servizi": {
+        "preselezionati": ["connessione-5g"],
+        "facoltativi": ["backup-5g", "ip-statico"],
+        "alternativi": [["connessione-5g", "backup-5g"]]
+      },
+      "daValutare": [],
+      "calcolatore": {"precompila": null},
+      "zone": []
+    },
+    {
+      "id": "chi-lavora-da-solo",
+      "chip": "SOS",
+      "ambito": "iot",
+      "titolo": "Chi lavora da solo",
+      "nome": "Chi lavora da solo",
+      "testo": "Nessun apparato a catalogo: si definisce con l'azienda.",
+      "domanda": "Quante persone?",
+      "unita": ["persona", "persone"],
+      "righe": [],
+      "servizi": {"preselezionati": [], "facoltativi": []},
+      "daValutare": ["localizzazione-e-sos"],
+      "calcolatore": null,
+      "zone": []
+    }
+  ],
+  "casoDiverso": {
+    "chip": "Altro",
+    "titolo": "Un caso diverso",
+    "testo": "Descrivi la situazione: la selezione resta con il messaggio."
+  },
+  "funzioni": [
+    {
+      "id": "f-router-5g",
+      "nome": "Router 5G",
+      "ambito": "connettivita-rete",
+      "candidati": {"tipi": ["Router e modem 5G"], "esclusi": ["teltonika-trb500"]}
+    },
+    {
+      "id": "f-router-5g-due-sim",
+      "nome": "Router 5G con due SIM",
+      "ambito": "connettivita-rete",
+      "nomeBreve": "Router 5G",
+      "requisiti": "5G, due SIM",
+      "candidati": {"prodotti": ["teltonika-rutx50", "teltonika-rutm50"]}
+    },
+    {
+      "id": "f-router-con-linea",
+      "nome": "Router con linea",
+      "ambito": "connettivita-rete",
+      "candidati": {"prodotti": ["teltonika-rut276", "mikrotik-knot-gateway-lr8"]}
+    },
+    {
+      "id": "f-router-o-gateway",
+      "nome": "Router o gateway",
+      "ambito": "connettivita-rete",
+      "candidati": {"prodotti": ["teltonika-rut276", "mikrotik-knot"]}
+    },
+    {
+      "id": "f-telecamera",
+      "nome": "Telecamera",
+      "ambito": "videosorveglianza-accessi",
+      "candidati": {
+        "prodotti": ["unifi-g6-bullet", "unifi-g6-turret", "unifi-g6-dome", "unifi-g6-instant", "unifi-ai-pro", "unifi-ai-lpr"]
+      }
+    },
+    {
+      "id": "f-registratore",
+      "nome": "Registratore",
+      "ambito": "videosorveglianza-accessi",
+      "candidati": {"prodotti": ["unifi-registratore-unvr"]}
+    },
+    {"id": "f-sensore", "nome": "Sensore", "ambito": "iot", "candidati": {"tipi": ["Sensori"]}},
+    {
+      "id": "f-famiglia-router-e-gateway",
+      "nome": "Router 5G e gateway",
+      "ambito": "connettivita-rete",
+      "candidati": {"tipi": ["Router e modem 5G", "Gateway IoT"], "esclusi": ["teltonika-trb500"]}
+    },
+    {
+      "id": "f-famiglia-telecamere-e-registratori",
+      "nome": "Telecamere e registratori",
+      "ambito": "videosorveglianza-accessi",
+      "candidati": {"tipi": ["Telecamere e videocitofoni"], "prodotti": ["unifi-registratore-unvr"]}
+    },
+    {
+      "id": "f-famiglia-sensori-e-localizzatori",
+      "nome": "Sensori e localizzatori",
+      "ambito": "iot",
+      "candidati": {"tipi": ["Sensori", "Localizzatori"]}
+    },
+    {
+      "id": "f-famiglia-access-point",
+      "nome": "Access point Wi-Fi",
+      "ambito": "wireless",
+      "candidati": {"tipi": ["Access point Wi-Fi"]}
+    }
+  ],
+  "famiglie": [
+    {
+      "id": "router-e-gateway",
+      "nome": "Router 5G e gateway",
+      "testo": "Linea principale o di riserva per sedi e impianti.",
+      "funzione": "f-famiglia-router-e-gateway"
+    },
+    {
+      "id": "telecamere-e-registratori",
+      "nome": "Telecamere e registratori",
+      "testo": "Videosorveglianza per cantieri, sedi e piazzali.",
+      "funzione": "f-famiglia-telecamere-e-registratori"
+    },
+    {
+      "id": "sensori-e-localizzatori",
+      "nome": "Sensori e localizzatori",
+      "testo": "Temperatura, porte, allagamento e posizione dei mezzi.",
+      "funzione": "f-famiglia-sensori-e-localizzatori"
+    },
+    {
+      "id": "lettori-per-accessi",
+      "nome": "Controllo accessi",
+      "testo": "Lettori per porte e varchi.",
+      "prodotto": "unifi-access-g2-reader",
+      "tipo": "Lettore"
+    },
+    {
+      "id": "access-point-wi-fi",
+      "nome": "Access point Wi-Fi",
+      "testo": "Rete wireless per uffici, magazzini e aree esterne.",
+      "funzione": "f-famiglia-access-point"
+    }
+  ],
+  "calcolatore": [
+    {
+      "id": "sensori-e-gateway",
+      "etichetta": "Sensori e gateway (temperatura, porte, allagamento)",
+      "gbAlMese": 0.05,
+      "genere": "ciascuno"
+    },
+    {
+      "id": "contatori-quadri-plc",
+      "etichetta": "Contatori, quadri e PLC in telecontrollo",
+      "gbAlMese": 0.5,
+      "genere": "ciascuno"
+    },
+    {"id": "mezzi-e-gps", "etichetta": "Mezzi e localizzatori GPS", "gbAlMese": 0.1, "genere": "ciascuno"},
+    {"id": "casse-e-pos", "etichetta": "Casse e POS", "gbAlMese": 1, "genere": "ciascuno"},
+    {
+      "id": "telecamere",
+      "etichetta": "Telecamere (registrazione in sede, visione da remoto)",
+      "gbAlMese": 30,
+      "genere": "ciascuna"
+    },
+    {"id": "router-di-backup", "etichetta": "Router di backup per una sede", "gbAlMese": 5, "genere": "ciascuno"},
+    {
+      "id": "persone-in-ufficio",
+      "etichetta": "Persone in ufficio con il 5G come linea principale",
+      "gbAlMese": 40,
+      "genere": "ciascuna"
+    }
+  ],
+  "testiServizi": {
+    "connettivita-iot": {"testo": "Linea dati per router, sensori e mezzi.", "linea": true},
+    "connessione-5g": {"testo": "Linea 5G principale per router e telecamere.", "linea": true},
+    "backup-5g": {"testo": "Linea 5G di riserva se manca la principale.", "linea": true},
+    "ip-statico": {"testo": "Indirizzo fisso per VPN e accessi da remoto.", "linea": false},
+    "dns-protetto": {"testo": "Blocca i domini pericolosi richiesti dagli apparati.", "linea": false},
+    "vpn-gestita": {"testo": "Accesso agli apparati solo dalla rete aziendale.", "linea": false}
+  }
+}

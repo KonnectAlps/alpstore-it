@@ -72,11 +72,13 @@ export default async function Pagina({ params }: { params: Promise<{ nome: strin
         </ul>
       </section>
 
-      <section aria-labelledby="caso-simile" className="mt-section flex flex-col items-start gap-6 tablet:items-center tablet:text-center">
-        <h2 id="caso-simile" className="text-h3">Hai un caso simile?</h2>
-        {/* Il configuratore leggerà «esempio» per mostrare «Si parte da». */}
-        <Link href={`/configuratore/?esempio=${e.slug}`} className="btn btn-primario btn-a-capo">Configura una soluzione simile<Freccia /></Link>
-      </section>
+      {/* Solo se l'esempio porta un caso del configuratore: il pulsante apre da lì. */}
+      {e.configuratore && (
+        <section aria-labelledby="caso-simile" className="mt-section flex flex-col items-start gap-6 tablet:items-center tablet:text-center">
+          <h2 id="caso-simile" className="text-h3">Hai un caso simile?</h2>
+          <Link href={`/configuratore/?esempio=${e.slug}`} className="btn btn-primario btn-a-capo">Configura una soluzione simile<Freccia /></Link>
+        </section>
+      )}
     </article>
   );
 }

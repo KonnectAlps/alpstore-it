@@ -1,6 +1,6 @@
 # Da verificare
 
-Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 3.
+Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 
 ## Decide Ruggi
 
@@ -34,7 +34,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 3.
 | Cavi: confermare le sei lunghezze, fino a 5 m | scheda cavi |
 | Origine dei prezzi: listino aziendale o negozio europeo Ubiquiti | catalogo |
 | Recapiti da pubblicare. Il telefono ha il prefisso 0471 (Bolzano), la sede è a Trento: confermare il numero | piè di pagina, Contatti, documento stampato |
-| Voce satellitare: nome, fornitore, apparato e canone. La riga è pronta nella selezione, ma nessuna pagina la aggiunge ancora: arriva con il configuratore | Selezione, configuratore (fase 4) |
+| Voce satellitare: nome, fornitore, apparato e canone. La aggiunge il configuratore in Cantieri, Macchinari e impianti e Rifugi | configuratore, selezione |
 | Se l'azienda assegna un numero di richiesta, va mostrato. Ora non c'è | Richiesta inviata, documento stampato |
 | «Nei prossimi giorni lavorativi»: confermare i tempi di ricontatto | Selezione, Richiesta inviata, Contatti |
 | Partita IVA come campo del modulo: ancora in sospeso | Selezione, Contatti |
@@ -66,6 +66,25 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 3.
 | Manca la risposta sulla durata del contratto | Servizi, Documenti |
 | I tre vincoli di «Prima della consegna» nella pagina Servizi riassumono le condizioni: confrontarli con il testo integrale | Servizi |
 
+## Configuratore
+
+| Punto | Chi chiude |
+|---|---|
+| **Percorso «da zero»: con i dati di oggi non propone nessun servizio.** Un servizio si offre su una riga generica solo se è compatibile con tutti i modelli possibili. Telecamere, access point e lettore non hanno servizi; fra sensori e localizzatori ne ha uno solo su 8; fra i 16 router e gateway, MikroTik wAP LR8G e UniFi SuperLink Gateway non ne hanno nessuno. Per far comparire servizi: confermare compatibilità mancanti, oppure dividere la famiglia o togliere modelli in `content/configuratore.json` | titolare |
+| **Servizi che il progetto vuole già spuntati restano senza spunta** perché la compatibilità è solo dedotta: Connettività IoT e VPN gestita in Celle frigo e in Macchinari e impianti, IP statico in Cantieri. La Connettività IoT non è confermata per nessun prodotto (15 compatibilità dedotte, 1 da verificare): per questo anche «Usa questa stima» non la spunta mai. Basta cambiare l'esito nei file dei prodotti dopo la conferma | titolare |
+| Zone della pianta: esistono solo per Celle frigo. Il progetto prevede la pianta anche per Cantieri, Punti vendita, Controllo accessi, Parcheggi e Rifugi, ma le zone non sono definite: lì la pianta non compare | titolare, Ruggi |
+| Quante unità per riga: ogni riga ha «una per unità» oppure «una», modificabile. Non ci sono regole di dimensionamento (quante telecamere per registratore, quanti sensori per gateway, quanti router per cantiere). In Rifugi anche i router seguono il numero delle strutture | titolare |
+| Mezzi e furgoni e Chi lavora da solo non compongono una soluzione: entra una sola voce da valutare, senza la quantità indicata. Il commerciale non sa quanti mezzi o persone sono | titolare, Ruggi |
+| Regola «più di un apparato, conviene il pool condiviso» (fino a 1 TB): per due router di backup suggerisce un pool. Il progetto la dà da verificare, il lotto 4 la riporta fra i contenuti confermati. Sta in un solo punto, `convienePool` in `lib/configuratore/calcolatore.ts` | titolare |
+| Traffico oltre soglia: il vecchio sito scriveva «3 € per GB, mai bloccato». Non riportato | titolare |
+| «Monitoraggio della linea incluso nel servizio»: da confermare per tutte le linee | titolare |
+| Casi d'uso, voci non a catalogo per caso e funzioni con una risposta unica a catalogo: da confermare | titolare |
+| Le cinque famiglie del percorso «da zero» non sono nominate nei disegni: nomi dal lotto 3, candidati scelti da me | Ruggi |
+| Punti vendita: il testo del caso dice «con telecamere facoltative», ma la soluzione non le propone: non ci sono né un comando né un testo per aggiungerle | Ruggi, titolare |
+| L'esempio della Famiglia Cooperativa usa Backup 5G e IP statico; il caso Punti vendita, da cui parte il pulsante, spunta Backup 5G e DNS protetto | Ruggi, titolare |
+| Celle frigo propone i sensori UniFi come risposta unica (è l'esempio del progetto), ma lo stesso progetto cita anche i sensori MikroTik fra i candidati e a catalogo ce ne sono. Se vanno bene anche quelli, la risposta non è unica e la riga dovrebbe diventare generica | titolare |
+| Sulle righe generiche restano solo gli avvisi comuni a tutti i modelli. Router o gateway insieme perdono «serve una linea»; sensori e localizzatori perdono l'avviso sui documenti per il personale | titolare, consulente |
+
 ## Controlli tecnici ancora da fare
 
 | Punto | Quando |
@@ -78,8 +97,5 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 3.
 | Codice fiscale: l'etichetta dice «(facoltativo)», ma diventa necessario se la partita IVA è vuota. Il controllo guarda solo la lunghezza (11 cifre o 16 caratteri), non la correttezza. Lo stesso vale per la partita IVA | commerciale, collegamento dell'invio |
 | Il link e il QR del documento puntano all'indirizzo da cui si stampa. Creati in locale (`localhost`) non funzionano da un telefono o da un altro computer | pubblicazione |
 | Vista Cybersecurity: titolo, testo e descrizione non esistono nei contenuti. Oggi non ci sono prodotti, quindi la vista non viene creata | quando arriva il primo prodotto |
-| Regola «più apparati, pool di traffico» (fino a 1 TB) | configuratore, fase 4 |
 | Guida IP statico: le sigle PAP, CHAP e L2TP non sono sciolte. Il lotto 3 lo chiede, ma il suo testo non le scioglie e non ho scritto le definizioni | quando si rivede il testo |
-| Il configuratore deve leggere `?esempio=` e `?caso=` dai pulsanti di esempi e guide | configuratore, fase 4 |
-| Caso «Celle frigo»: decidere se mostrare la riga «da valutare con un tecnico» per l'alimentazione di riserva | configuratore, fase 4 |
 | Prova sul Mac, su Safari e Firefox, con un lettore di schermo, su telefoni veri e con la finestra di stampa di una stampante vera: **non eseguite** | prima della consegna |
