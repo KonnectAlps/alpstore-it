@@ -158,7 +158,7 @@
   .tendina svg { position: absolute; right: 12px; top: 14px; pointer-events: none; }
 }
 
-/* Documento della selezione: non si vede a schermo. Si stampa solo da «Scarica il documento»;
+/* Documento della selezione: non si vede a schermo. Si stampa solo da «Scarica documento»;
    stampando una pagina in altro modo esce la pagina com'è. */
 .documento { display: none; }
 @media print {

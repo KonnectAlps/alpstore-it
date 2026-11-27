@@ -115,7 +115,7 @@ export function ModuloRichiesta({ etichettaNote, alInvio }: { etichettaNote: 'No
         <Errore id="errore-consenso" testo={errori.consenso} />
       </div>
       {/* Finché la pagina non è pronta il pulsante è spento: così il browser non invia niente da solo. */}
-      <button type="submit" className="btn btn-primario mt-6" disabled={!pronto}>Invia la richiesta<Freccia /></button>
+      <button type="submit" className="btn btn-primario mt-6" disabled={!pronto}>Invia richiesta<Freccia /></button>
     </form>
   );
 }

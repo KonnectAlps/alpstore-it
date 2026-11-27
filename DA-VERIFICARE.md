@@ -13,7 +13,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 | Il link «Come ottenere i modelli» è omesso: il disegno non lo prevede e la disponibilità dei modelli non è confermata | schede delle telecamere |
 | «Ordine» come titolo di gruppo e «codice d'ordine» nelle specifiche usano una parola da evitare. Sono dati tecnici, non modificati | schede RUT276 e RUTC50 |
 | Il registro scrive «Zte MC889», mentre il filtro mostra la marca «ZTE» | catalogo, scheda |
-| Nomi dei pulsanti: l'aggiornamento del 26/11 nella mappatura dice «Invia richiesta» e «Stampa il riepilogo»; testi, disegni e regola dell'etichetta unica dicono «Invia la richiesta» e «Scarica il documento». Il sito usa i secondi. «Scarica il documento» però apre la finestra di stampa: non scarica subito un file | Selezione, Richiesta inviata, Contatti |
+| Pulsanti «Invia richiesta» e «Scarica documento» (scelta di Ruggi, 27/11): testi dei contenuti e regole di voce riportano ancora le forme con l'articolo. «Scarica documento» apre la finestra di stampa, da cui si salva il PDF: non scarica un file. Da decidere se cambiare il nome o generare un PDF vero | Selezione, Richiesta inviata, Contatti |
 | «Messaggio» è obbligatorio quando non c'è una selezione? Ora no: si può inviare il modulo di Contatti senza messaggio | Contatti |
 | **Copertine dei tre articoli già pubblicati.** Contengono testo disegnato nell'immagine: i titoli vecchi, la parola «SIM» (una anche «NB-IoT»), il verde menta, il carattere mono e il marchio del vecchio sito. Accanto si legge un titolo diverso. Proposta: rifarle senza testo prima di mostrare il sito al titolare. Ora non sono ritagliate. Le tre guide non hanno copertina: segnaposto, da produrre | Articoli |
 | Il fornitore del filtro DNS (FlashStart) è nominato nell'articolo sulla sede, ma non nel servizio «DNS protetto»: decidere se nominarlo anche lì | articolo, Servizi, schede |
@@ -38,7 +38,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 | Se l'azienda assegna un numero di richiesta, va mostrato. Ora non c'è | Richiesta inviata, documento stampato |
 | «Nei prossimi giorni lavorativi»: confermare i tempi di ricontatto | Selezione, Richiesta inviata, Contatti |
 | Partita IVA come campo del modulo: ancora in sospeso | Selezione, Contatti |
-| Diritti sulle immagini dei prodotti (ora segnaposto) e sull'uso dei marchi (ora solo testo) | tutto il sito |
+| **Diritti sulle immagini dei prodotti: non confermati.** Il 27/11 Ruggi ha scelto di usare lo stesso quelle collegate dal vecchio sito (ora ancora segnaposto, non scaricate). Vanno confermati prima di caricare il progetto su GitHub o pubblicarlo. Da confermare anche l'uso dei marchi (ora solo testo) | tutto il sito |
 | File ufficiale del logo AlpStore: ora è scritto in testo e l'icona della scheda del browser è vuota | testata, piè di pagina |
 | Testo dell'avviso per controllo accessi e localizzatori: ora c'è un segnaposto | tre schede |
 | Titolo breve («ruolo») per il titolo di pagina: presente solo per G6 Bullet e RUT276 | titoli delle schede |
@@ -89,7 +89,7 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 
 | Punto | Quando |
 |---|---|
-| 102 righe di specifiche sono nascoste, in 25 schede: 95 citano la fonte nel testo, 7 hanno un valore da confermare. L'elenco è in `SPECIFICHE-DA-RIVEDERE.csv`. Per 14 righe è già visibile un valore con la stessa voce. Per mostrare una riga: ripulire il valore nel file del prodotto e togliere `nascosta` e `motivoNascosta`. Non ho riscritto né riattivato nessun valore | quando Ruggi o il titolare compilano l'elenco |
+| 102 righe di specifiche restano nascoste, in 25 schede (confermato da Ruggi, 27/11). L'elenco è in `SPECIFICHE-DA-RIVEDERE.csv`. Per mostrarne una: ripulire il valore nel file del prodotto | quando Ruggi o il titolare compilano l'elenco |
 | Alcune specifiche usano unità o sigle in inglese (per esempio «ft», «lb», «MbE» in G6 Bullet). Non è stato fatto un controllo di tutte le 57 schede sulla lingua | prima della consegna |
 | **Le conferme «Abbiamo ricevuto la selezione» e «Abbiamo ricevuto il messaggio» non sono vere nella versione di prova.** Sono i testi approvati, mostrati insieme all'avviso di prova. Valgono solo dopo un invio riuscito | collegamento dell'invio |
 | L'invio vero richiede codice sul server: con `output: "export"` non è possibile. Segnalato, non risolto | prima della consegna |

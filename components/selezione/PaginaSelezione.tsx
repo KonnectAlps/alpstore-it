@@ -164,7 +164,7 @@ export function PaginaSelezione() {
           <p className="font-semibold">Richiesta inviata il {giornoMese(selezione.inviata)}. Ti ricontattiamo.</p>
           <Subtotali riepilogo={r} className="mt-4" />
           <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
-            <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica il documento</button>
+            <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica documento</button>
             <button type="button" className="btn btn-bordo" onClick={nuovaSelezione}>Nuova selezione</button>
           </div>
         </div>
@@ -220,7 +220,7 @@ export function PaginaSelezione() {
             )}
             {r.quanteVoci > 0 && (
               <div className="mt-8">
-                <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica il documento</button>
+                <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica documento</button>
                 <p className="mt-2 text-small text-muted">Il documento contiene le voci e un link per riaprire la selezione.</p>
               </div>
             )}

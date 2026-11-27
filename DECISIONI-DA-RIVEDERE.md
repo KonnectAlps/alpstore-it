@@ -165,3 +165,11 @@ Scelte mie, da confermare:
 - I testi usano «Modello scelto dal tecnico» (lotto 3), non «dal nostro tecnico» (richiesta di avvio); «Si parte da» (lotto 2), non «Parti da» (progetto); «Soluzione per» (lotto 3), non «La soluzione per» (progetto).
 
 **Testi scritti da me:** «Inizia una nuova con questa soluzione», «Che cosa serve · n pezzi», «Inserisci un numero intero tra 1 e 999.», «Inserisci un numero intero tra 0 e 9999.», «Zone segnate», «Pezzi» e gli annunci per i lettori di schermo («Soluzione aggiunta alla selezione.», «Zone … rimosse», «Zone ripristinate.»).
+
+## Decisioni di Ruggi del 27/11
+
+- Pulsanti: «Invia richiesta» e «Scarica documento». I titoli «Invia la richiesta» (blocco del modulo e terzo passo in Home e Servizi) restano come nei contenuti.
+- Specifiche nascoste: restano nascoste.
+- Immagini dei prodotti: scelta B, cioè usare quelle collegate dal vecchio sito sapendo che i diritti non sono confermati. Deroga alla richiesta di avvio, che chiedeva segnaposto. Non ancora scaricate.
+- Eliminato `components/PaginaInPreparazione.tsx`, non più usato.
+
