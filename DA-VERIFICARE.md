@@ -1,19 +1,24 @@
 # Da verificare
 
-Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
+Punti aperti che il sito non può risolvere da solo. Aggiornato al 27/11, dopo la fase 4.
 
 ## Decide Ruggi
 
 | Punto | Dove |
 |---|---|
-| Nero prevalente con pause bianche: approvare o tornare al bianco. Prima va provato con foto vere (fondo bianco e fondo trasparente) | tutto il sito |
+| Nero prevalente con pause bianche: approvare o tornare al bianco. Ora ci sono le foto: **gli apparati neri sul fondo scuro si distinguono poco** (per esempio RUTM50 e G6 Bullet). Possibile rimedio, non applicato: un fondo chiaro neutro dietro le foto | tutto il sito, catalogo e schede |
+| **Foto che possono ingannare:** «Base inclinata per Bullet» e «Scatola di giunzione» mostrano anche una telecamera, che non è compresa. Da sostituire o accompagnare con una didascalia | due schede accessorio |
+| **Foto poco riconoscibili:** Access G2 Reader e G4 Doorbell Pro sono viste di lato | due schede |
+| **Foto Ubiquiti sgranate nella scheda:** i file sono larghi 384 px, la scheda su desktop li disegna fino a 581 px (anche di più su schermi ad alta densità). Esiste forse una versione più grande: sarebbe un file diverso e va autorizzato prima di scaricarlo | schede UniFi |
+| Non ho potuto verificare dalle foto che ogni variante sia quella esatta (per esempio U7 Outdoor e U7 Pro Outdoor sono quasi identici) | catalogo |
+| Sei prodotti senza foto: UniFi SuperLink Gateway, Teltonika RUTC50, Zte MC889, Teltonika FMC130, MikroTik RB5009UG+S+IN, MikroTik hAP be3 Media. Tre non erano nel vecchio sito (RUTC50 e i due MikroTik), due non avevano la foto. Per FMC130 il vecchio sito usava un'immagine su uno spazio di un proprietario non identificato: **non scaricata** | catalogo |
 | Il testo approvato «La selezione non è un carrello…» contiene «carrello», parola vietata dalla guida di voce. Lasciato com'è | Home, passo 2; e sotto il titolo di Selezione e richiesta |
 | Canoni: la mappatura dei wireframe vuole la somma «a partire da», i testi più recenti scrivono solo l'importo. Il sito mostra «da 9 €», perché è una somma di prezzi minimi | pannello della selezione |
 | Avviso documenti per le telecamere: usata la versione lunga. Esiste una versione più breve, senza «dell'Ispettorato del lavoro», non dichiarata come sostitutiva | schede delle telecamere |
 | Il link «Come ottenere i modelli» è omesso: il disegno non lo prevede e la disponibilità dei modelli non è confermata | schede delle telecamere |
 | «Ordine» come titolo di gruppo e «codice d'ordine» nelle specifiche usano una parola da evitare. Sono dati tecnici, non modificati | schede RUT276 e RUTC50 |
 | Il registro scrive «Zte MC889», mentre il filtro mostra la marca «ZTE» | catalogo, scheda |
-| Pulsanti «Invia richiesta» e «Scarica documento» (scelta di Ruggi, 27/11): testi dei contenuti e regole di voce riportano ancora le forme con l'articolo. «Scarica documento» apre la finestra di stampa, da cui si salva il PDF: non scarica un file. Da decidere se cambiare il nome o generare un PDF vero | Selezione, Richiesta inviata, Contatti |
+| Pulsanti «Invia richiesta» e «Scarica documento» (scelta di Ruggi, 27/11): testi dei contenuti e regole di voce riportano ancora le forme con l'articolo. Da allineare nei documenti di partenza | Selezione, Richiesta inviata, Contatti |
 | «Messaggio» è obbligatorio quando non c'è una selezione? Ora no: si può inviare il modulo di Contatti senza messaggio | Contatti |
 | **Copertine dei tre articoli già pubblicati.** Contengono testo disegnato nell'immagine: i titoli vecchi, la parola «SIM» (una anche «NB-IoT»), il verde menta, il carattere mono e il marchio del vecchio sito. Accanto si legge un titolo diverso. Proposta: rifarle senza testo prima di mostrare il sito al titolare. Ora non sono ritagliate. Le tre guide non hanno copertina: segnaposto, da produrre | Articoli |
 | Il fornitore del filtro DNS (FlashStart) è nominato nell'articolo sulla sede, ma non nel servizio «DNS protetto»: decidere se nominarlo anche lì | articolo, Servizi, schede |
@@ -33,12 +38,12 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 | Due prodotti MikroTik (RB5009UG+S+IN e hAP be3 Media) sono senza prezzo | catalogo |
 | Cavi: confermare le sei lunghezze, fino a 5 m | scheda cavi |
 | Origine dei prezzi: listino aziendale o negozio europeo Ubiquiti | catalogo |
-| Recapiti da pubblicare. Il telefono ha il prefisso 0471 (Bolzano), la sede è a Trento: confermare il numero | piè di pagina, Contatti, documento stampato |
+| Recapiti da pubblicare. Il telefono ha il prefisso 0471 (Bolzano), la sede è a Trento: confermare il numero | piè di pagina, Contatti, documento PDF |
 | Voce satellitare: nome, fornitore, apparato e canone. La aggiunge il configuratore in Cantieri, Macchinari e impianti e Rifugi | configuratore, selezione |
-| Se l'azienda assegna un numero di richiesta, va mostrato. Ora non c'è | Richiesta inviata, documento stampato |
+| Se l'azienda assegna un numero di richiesta, va mostrato. Ora non c'è | Richiesta inviata, documento PDF |
 | «Nei prossimi giorni lavorativi»: confermare i tempi di ricontatto | Selezione, Richiesta inviata, Contatti |
 | Partita IVA come campo del modulo: ancora in sospeso | Selezione, Contatti |
-| **Diritti sulle immagini dei prodotti: non confermati.** Il 27/11 Ruggi ha scelto di usare lo stesso quelle collegate dal vecchio sito (ora ancora segnaposto, non scaricate). Vanno confermati prima di caricare il progetto su GitHub o pubblicarlo. Da confermare anche l'uso dei marchi (ora solo testo) | tutto il sito |
+| **Diritti sulle immagini dei prodotti: non confermati.** Il 27/11 Ruggi ha scelto di usare lo stesso quelle collegate dal vecchio sito: 51 foto scaricate, presenti solo sul computer ed escluse da git. Vanno confermati prima di pubblicarle in qualsiasi modo, `out/` compresa. Da confermare anche l'uso dei marchi (ora solo testo) | tutto il sito |
 | File ufficiale del logo AlpStore: ora è scritto in testo e l'icona della scheda del browser è vuota | testata, piè di pagina |
 | Testo dell'avviso per controllo accessi e localizzatori: ora c'è un segnaposto | tre schede |
 | Titolo breve («ruolo») per il titolo di pagina: presente solo per G6 Bullet e RUT276 | titoli delle schede |
@@ -95,7 +100,9 @@ Punti aperti che il sito non può risolvere da solo. Aggiornato alla fase 4.
 | L'invio vero richiede codice sul server: con `output: "export"` non è possibile. Segnalato, non risolto | prima della consegna |
 | Il messaggio «Invio non riuscito. Riprova tra poco: i dati inseriti restano nel modulo.» non è nel sito: senza invio non può comparire. Va aggiunto con l'invio, verificando che i dati restino nel modulo | collegamento dell'invio |
 | Codice fiscale: l'etichetta dice «(facoltativo)», ma diventa necessario se la partita IVA è vuota. Il controllo guarda solo la lunghezza (11 cifre o 16 caratteri), non la correttezza. Lo stesso vale per la partita IVA | commerciale, collegamento dell'invio |
-| Il link e il QR del documento puntano all'indirizzo da cui si stampa. Creati in locale (`localhost`) non funzionano da un telefono o da un altro computer | pubblicazione |
+| Il link e il QR del documento puntano all'indirizzo da cui lo si scarica. Creati in locale (`localhost`) non funzionano da un telefono o da un altro computer | pubblicazione |
 | Vista Cybersecurity: titolo, testo e descrizione non esistono nei contenuti. Oggi non ci sono prodotti, quindi la vista non viene creata | quando arriva il primo prodotto |
 | Guida IP statico: le sigle PAP, CHAP e L2TP non sono sciolte. Il lotto 3 lo chiede, ma il suo testo non le scioglie e non ho scritto le definizioni | quando si rivede il testo |
-| Prova sul Mac, su Safari e Firefox, con un lettore di schermo, su telefoni veri e con la finestra di stampa di una stampante vera: **non eseguite** | prima della consegna |
+| Il PDF non ha la struttura per i lettori di schermo («PDF con tag»): il testo si seleziona, ma titoli e tabella non sono marcati. La stessa selezione resta leggibile nella pagina. Per un PDF accessibile serve un altro strumento | prima della consegna, se il documento va a enti pubblici |
+| Download del PDF provato solo con Chrome headless su Linux. **Non verificato su iPhone, Safari e Firefox** | prima della consegna |
+| Prova sul Mac, su Safari e Firefox, con un lettore di schermo, su telefoni veri e con una stampa su carta: **non eseguite** | prima della consegna |

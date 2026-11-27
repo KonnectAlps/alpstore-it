@@ -8,7 +8,6 @@ import { ContestoCatalogo } from '@/components/ContestoCatalogo';
 import { Testata } from '@/components/Testata';
 import { PiePagina } from '@/components/PiePagina';
 import { Pillola } from '@/components/selezione/Pillola';
-import { Documento } from '@/components/selezione/Documento';
 import { ImportaLink } from '@/components/selezione/ImportaLink';
 
 export const metadata: Metadata = {
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PiePagina />
           <Pillola />
           <ImportaLink />
-          <Documento />
         </ContestoCatalogo>
       </body>
     </html>

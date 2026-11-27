@@ -1,6 +1,6 @@
 # Decisioni da rivedere
 
-Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato alla fase 4.
+Scelte reversibili prese dove le fonti non dicevano nulla, e differenze rispetto ai disegni. Aggiornato al 27/11, dopo la fase 4.
 
 ## Già approvate da Ruggi
 
@@ -22,7 +22,7 @@ Richiesta di Ruggi del 26/11. **Da approvare.** Contraddice due decisioni preced
 - Nei disegni non c'erano sezioni nere da invertire, quindi **le pause bianche le ho scelte io**: «Come funziona» nella Home e «Servizi compatibili» nella scheda. Catalogo e schede senza servizi sono interamente neri.
 - Pannello e pillola della selezione sono grigio scuro, perché sul nero l'ombra non si vede.
 - Il nero è `#111311`, quello del design system, non il nero assoluto.
-- **Rischio non verificabile ora:** non ci sono ancora foto. Le foto con fondo bianco sembreranno rettangoli bianchi; gli apparati neri su sfondo trasparente si vedranno poco. Prima di approvare va provata con 3 o 4 foto vere, con diritti d'uso confermati.
+- **Provata con le foto (27/11):** gli apparati neri sul fondo scuro si distinguono poco. Da decidere se mettere un fondo chiaro neutro dietro le foto, oppure tornare al bianco. Non ho applicato nulla.
 - Se approvata: aggiornare `DESIGN-SYSTEM.md` (non l'ho modificato) e ricontrollare ogni pagina nuova in nero.
 
 ## Pulsanti come KonnectAlps
@@ -61,7 +61,7 @@ Scelte mie, da confermare:
 - Home: mobile e desktop hanno nei disegni due ordini diversi dei riquadri. Da 1024 px il sito riordina anche la pagina, così il tasto Tab segue quello che si vede (corretto in fase 2).
 - Selezione fra 1024 e 1439 px: in ogni riga i comandi vanno sotto il nome, perché la colonna è troppo stretta.
 - «Servizi che si possono aggiungere»: invece della descrizione di esempio («Un indirizzo IP fisso per …») ogni riga ha etichetta dell'ambito, nome, «Per {prodotto} · canone». Le descrizioni per servizio con il nome del prodotto esistono solo per l'esempio.
-- Selezione con richiesta già inviata: non mostra «Prima della consegna», come da stato in sola lettura. Nel documento stampato resta.
+- Selezione con richiesta già inviata: non mostra «Prima della consegna», come da stato in sola lettura. Nel documento PDF resta.
 - La colonna sinistra della scheda non resta fissa durante lo scorrimento: non avrebbe avuto effetto.
 - Il titolo delle card degli esempi usa Roboto 600, 18 px.
 
@@ -90,7 +90,7 @@ Scelte mie, da confermare:
 
 ## Fase 2: proposte mie, da approvare
 
-**Documento da stampare** (non è mai stato disegnato). Un foglio con: «AlpStore», titolo, data dei prezzi, avviso di prova, tabella «Voce» e «Prezzo», subtotali separati, «Prima della consegna», link e QR, recapiti dell'azienda. Senza numero di richiesta. Si apre con «Scarica il documento» e si salva con «Salva come PDF» dalla finestra di stampa. Stampando in altro modo si stampa la pagina com'è. Frasi scritte da me: «Prezzi aggiornati al …», «Riapri la selezione», «Inquadra il codice o apri il collegamento: i prezzi saranno quelli del giorno in cui lo apri.», «Voce», «Prezzo».
+**Documento PDF** (non è mai stato disegnato; stampa sostituita da un download il 27/11). Contiene: «AlpStore», titolo, data dei prezzi (e di invio, se la richiesta è inviata), avviso di prova, tabella «Voce» e «Prezzo», subtotali separati, zone segnate, «Prima della consegna», QR e link cliccabile, recapiti dell'azienda. Senza numero di richiesta e senza i contatti del modulo. Formato A4 su fondo bianco, file `alpstore-selezione-AAAA-MM-GG.pdf`. Se il documento è lungo, l'intestazione della tabella si ripete. Stampando una pagina dal browser si stampa la pagina com'è. Frasi scritte da me: «Prezzi aggiornati al …», «Riapri la selezione», «Inquadra il codice o apri il collegamento: i prezzi saranno quelli del giorno in cui lo apri.», «Voce», «Prezzo». Se la creazione non riesce: «Non è stato possibile creare il documento. Riprova.» (testo mio).
 
 **Link per riaprire la selezione**
 
@@ -102,14 +102,14 @@ Scelte mie, da confermare:
 **Comportamento**
 
 - Il periodo si sceglie con una tendina, «Canone mensile» o «Canone annuale».
-- «Cambia», sui cavi, porta alla scheda: scegliendo un'altra lunghezza si aggiunge una seconda riga e quella vecchia va rimossa a mano. **È un attrito da correggere** se la sostituzione deve essere diretta.
+- Cavi: la lunghezza si cambia nella riga, con una tendina (vedi decisioni del 27/11).
 - Nel pannello «Rivedi e invia» resta sempre visibile in basso, anche con molte voci.
 - La pillola non copre l'elemento raggiunto con il tasto Tab: la pagina scorre un po' di più.
 - Dopo «Aggiungi» su un servizio, il cursore della tastiera passa al comando più vicino invece di tornare all'inizio della pagina.
 - Su mobile i subtotali vengono dopo le voci e dopo «Servizi che si possono aggiungere», come nell'ordine previsto: con molti servizi proposti finiscono lontani.
 - Le viste per ambito hanno un'etichetta con il numero dei prodotti sopra il titolo.
 
-**Testi scritti da me in fase 2:** «Canone mensile», «Canone annuale», «Pezzi», «Per {prodotto}» e gli annunci per i lettori di schermo («Selezione sostituita.», «… rimosso dalla selezione.», «Codice QR che riapre la selezione», «Periodo del canone di … per …», «Voci della richiesta inviata»), oltre alle frasi del documento. I testi dei moduli, degli errori, di Selezione, Richiesta inviata, Contatti, Servizi e viste per ambito vengono dai lotti. Per gli errori valgono le versioni corte del lotto 2, che sostituiscono quelle del lotto 1.
+**Testi scritti da me in fase 2:** «Canone mensile», «Canone annuale», «Pezzi», «Per {prodotto}» e gli annunci per i lettori di schermo («Selezione sostituita.», «… rimosso dalla selezione.», «Codice QR che riapre la selezione», «Periodo del canone di … per …», «Voci della richiesta inviata»), oltre alle frasi del documento PDF. I testi dei moduli, degli errori, di Selezione, Richiesta inviata, Contatti, Servizi e viste per ambito vengono dai lotti. Per gli errori valgono le versioni corte del lotto 2, che sostituiscono quelle del lotto 1.
 
 **Nero:** nella pagina Servizi, in «Prima della consegna», il livello decorativo con il colore tenue della connettività (giallo) risulta molto acceso.
 
@@ -170,6 +170,10 @@ Scelte mie, da confermare:
 
 - Pulsanti: «Invia richiesta» e «Scarica documento». I titoli «Invia la richiesta» (blocco del modulo e terzo passo in Home e Servizi) restano come nei contenuti.
 - Specifiche nascoste: restano nascoste.
-- Immagini dei prodotti: scelta B, cioè usare quelle collegate dal vecchio sito sapendo che i diritti non sono confermati. Deroga alla richiesta di avvio, che chiedeva segnaposto. Non ancora scaricate.
+- Immagini dei prodotti: scelta B, cioè usare quelle collegate dal vecchio sito sapendo che i diritti non sono confermati. Deroga alla richiesta di avvio, che chiedeva segnaposto. **Fatto:** 51 foto scaricate in `immagini/prodotti-provvisorie/`, esclusa da git; 6 segnaposto. Nessun collegamento a server di altri: le foto sono servite dal sito.
+- Le foto si vedono intere, senza ritagli. Il testo alternativo viene dal nome del file.
+- Correzione collegata: il sito non precarica più le foto delle schede collegate. Lo faceva anche in pagine senza immagini, come Selezione.
+- Cavi: sostituzione diretta della lunghezza. Il wireframe prevedeva un collegamento alla scheda. Cambiando, la riga resta al suo posto con pezzi e servizi. Se la nuova lunghezza è già nella selezione, **le due righe si uniscono** sommando i pezzi (massimo 999) e senza «Annulla». Con il puntatore il cambio è immediato; con le frecce della tastiera si conferma con Invio o uscendo dal campo, Esc annulla: così scorrendo le opzioni non si uniscono righe per errore. Testi miei per i lettori di schermo: «Lunghezza cambiata: …», «Righe unite: …».
+- «Scarica documento» ora scarica un PDF vero, creato nel browser.
 - Eliminato `components/PaginaInPreparazione.tsx`, non più usato.
 

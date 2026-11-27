@@ -23,6 +23,8 @@ export interface Prodotto {
   compatibilita: { servizio: string; esito: Esito; motivo?: string }[];
   specifiche: { gruppo: string; righe: RigaSpecifica[] }[];
   immagine: string | null;
+  /** Aggiunto in lettura: file in immagini/prodotti-provvisorie/, solo se il prodotto non ha un'immagine sua. */
+  immagineProvvisoria: string | null;
   testoAlternativo?: string;
   /** Poche parole usate nel titolo della pagina: «Nome: ruolo · AlpStore». */
   ruolo?: string;

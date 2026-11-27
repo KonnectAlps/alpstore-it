@@ -2,7 +2,7 @@
 
 Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non invia richieste e tutte le pagine sono escluse dai motori di ricerca.
 
-**Stato:** fase 4, configuratore. Tutte le pagine ci sono, compresi i due percorsi del configuratore e il calcolatore. Manca la verifica finale.
+**Stato:** fase 4, configuratore, più le correzioni del 27/11 (foto provvisorie, cambio lunghezza dei cavi, documento PDF). Tutte le pagine ci sono, compresi i due percorsi del configuratore e il calcolatore. Manca la verifica finale.
 
 `GUIDA-CONTENUTI.md`, la guida per il titolare, **non è ancora scritta**: arriva prima della verifica finale.
 
@@ -11,7 +11,7 @@ Sito statico (Next.js, esportazione in `out/`). È una versione di prova: non in
 Serve Node 22 (`node -v`; la versione è indicata in `package.json` e `.nvmrc`). Dalla cartella `11-sito/sito/`:
 
 ```bash
-npm install        # la prima volta, e quando cambia package-lock.json
+npm install        # la prima volta, e quando cambia package-lock.json (è cambiato il 27/11)
 npm run dev        # anteprima mentre lavori: http://localhost:3000
 npm run build      # controlla i contenuti e crea il sito in out/
 npm run anteprima  # mostra il sito compilato: http://localhost:4173
@@ -51,6 +51,9 @@ Il repository è la cartella `sito/`: la build non legge nulla al di fuori.
 | `content/documenti.json`, `content/testi-legali/` | elenco dei documenti con i riassunti; testi legali completi in HTML. I testi legali non si riscrivono |
 | `public/documenti/file/` | i PDF scaricabili |
 | `immagini/prodotti/`, `immagini/articoli/` | immagini originali. La build le ridimensiona, le converte in WebP e ricava il testo alternativo dal nome del file |
+| `immagini/prodotti-provvisorie/` | foto con diritti non confermati, **escluse da git** (vedi sotto) |
+| `public/pdf/` | i tre font usati dentro il documento PDF, con la loro licenza |
+| `components/selezione/documentoPdf.ts` | contenuto e impaginazione del documento PDF |
 | `lib/contenuti/` | regole di controllo dei contenuti (`leggi.mjs`, `leggi-articoli.mjs`, `leggi-configuratore.mjs`, `controlla-html.mjs`) |
 | `lib/configuratore/`, `components/configuratore/` | logica e schermate del configuratore. La regola del pool, da verificare, sta solo in `calcolatore.ts` |
 | `scripts/importazione/` | importazione iniziale dei dati e relativo rapporto |
@@ -60,12 +63,28 @@ L'`id` di prodotti e servizi finisce nei link che riaprono una selezione: non va
 
 In `content/impostazioni.json`, `compatibilitaDedotteAttive` accende o spegne in un colpo le compatibilità **dedotte**. Non sono confermate dall'azienda: vanno validate prima dell'uso pubblico.
 
+### Foto provvisorie dei prodotti
+
+Il 27/11 sono state scaricate 51 foto collegate dal vecchio sito. **I diritti d'uso non sono confermati.** Stanno solo in `immagini/prodotti-provvisorie/` sul computer.
+
+- Il nome del file è quello del file del prodotto: `content/prodotti/unifi-g6-bullet.json` → `unifi-g6-bullet.png` (vanno bene `.png`, `.jpg`, `.webp`).
+- La foto vale solo se nel file del prodotto `"immagine"` è `null`. Un'immagine in `immagini/prodotti/` ha sempre la precedenza.
+- Un file con un nome che non corrisponde a nessun prodotto viene ignorato **senza messaggio**.
+- Se cancelli la cartella tornano i segnaposto: non va modificato altro.
+- La cartella è in `.gitignore`: un clone del repository, e quindi una futura build online partita da GitHub, **mostrerebbe i segnaposto**. È voluto.
+- La cartella `out/` creata sul computer **contiene invece le foto**: non va caricata online a mano finché i diritti non sono confermati.
+
+### Documento PDF
+
+«Scarica documento» crea il PDF nel browser con `jspdf` 4.2.1 (licenza MIT). Nessun dato viene inviato e il documento non contiene i contatti del modulo. La libreria e i font si caricano solo quando si preme il pulsante.
+
 ### Importazione iniziale
 
 La build **non** esegue lo script. Serve solo a creare i dati di partenza e, senza `--sovrascrivi`, non riscrive i file già presenti. Con `--sovrascrivi` cancella le modifiche fatte a mano. Legge le fonti in `alpstore/`, fuori dal repository.
 
 ## Scelte tecniche
 
+- **PDF** generato nel browser: funziona con l'esportazione statica, senza server.
 - **Tailwind 4** carica con `@config` il file `tailwind.config.ts` (formato versione 3), copiato senza modifiche. `styles/tokens.css` è una copia identica del file del design system.
 - **Font** con `next/font/local` sui file dei pacchetti `@fontsource`: vengono serviti dal sito, senza richieste a servizi esterni, e la build non ha bisogno di scaricarli.
 - `"type": "module"` in `package.json` evita un avviso di Node quando legge `tailwind.config.ts`.

@@ -66,6 +66,7 @@ export async function prepara() {
   const manifesto = {};
   const gruppi = [
     { cartella: 'prodotti', larghezze: [640, 1280], nomi: dati.prodotti.map((p) => p.immagine) },
+    { cartella: 'prodotti-provvisorie', larghezze: [640, 1280], nomi: dati.prodotti.map((p) => p.immagineProvvisoria) },
     { cartella: 'articoli', larghezze: [640, 1280, 1600], nomi: dati.articoli.map((a) => a.copertina) },
   ];
   for (const gruppo of gruppi) {

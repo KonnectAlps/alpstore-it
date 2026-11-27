@@ -25,7 +25,8 @@ function dalManifesto(chiave: string): Immagine | null {
 }
 
 export function immagineProdotto(p: Prodotto): Immagine | null {
-  const voce = p.immagine ? dalManifesto(`prodotti/${p.immagine}`) : null;
+  const voce = p.immagine ? dalManifesto(`prodotti/${p.immagine}`)
+    : p.immagineProvvisoria ? dalManifesto(`prodotti-provvisorie/${p.immagineProvvisoria}`) : null;
   return voce && { ...voce, alt: p.testoAlternativo ?? voce.alt };
 }
 

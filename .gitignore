@@ -7,3 +7,5 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*
+# Immagini con diritti non confermati: restano solo su questo computer
+immagini/prodotti-provvisorie/

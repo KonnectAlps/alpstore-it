@@ -8,7 +8,7 @@ import { useCatalogo } from '../ContestoCatalogo';
 import { ModuloRichiesta } from '../modulo/ModuloRichiesta';
 import { useAzioneServizio, useBersagli } from '../servizi/AzioneServizio';
 import { useSelezione, modifica, togli, nuovaSelezione, segnaInviata } from '@/lib/selezione/store';
-import { cambiaPezzi, cambiaPeriodo, PEZZI_MASSIMI } from '@/lib/selezione/logica';
+import { cambiaPezzi, cambiaPeriodo, cambiaVariante, chiaveProdotto, PEZZI_MASSIMI } from '@/lib/selezione/logica';
 import { riepiloga, nomeRiga, prezzoRiga, type Riga } from '@/lib/selezione/riepilogo';
 import type { ServizioBrowser } from '@/lib/catalogo-browser';
 import { euro, giornoMese } from '@/lib/formato';
@@ -16,7 +16,7 @@ import { AvvisoRimozione } from './AvvisoRimozione';
 import { ChipRiga, RigheSolaLettura, MODELLO_DAL_TECNICO } from './RigheSolaLettura';
 import { ZoneSegnate } from './ZoneSegnate';
 import { Subtotali } from './Subtotali';
-import { stampaDocumento } from './Documento';
+import { ScaricaDocumento } from './ScaricaDocumento';
 import { useRouter } from 'next/navigation';
 
 function Pezzi({ chiave, nome, valore }: { chiave: string; nome: string; valore: number }) {
@@ -36,7 +36,43 @@ function Pezzi({ chiave, nome, valore }: { chiave: string; nome: string; valore:
   );
 }
 
-function RigaModificabile({ riga }: { riga: Riga }) {
+type RigaProdotto = Extract<Riga, { genere: 'prodotto' }>;
+
+/**
+ * Lunghezza di un prodotto, cambiata direttamente nella riga. Con mouse e tocco vale subito.
+ * Da tastiera, dove le frecce cambiano il valore a menu chiuso (Windows, Linux), vale con Invio o uscendo dal campo:
+ * altrimenti scorrendo le lunghezze si unirebbero righe senza volerlo.
+ */
+function Lunghezza({ riga, nome, cambia }: { riga: RigaProdotto; nome: string; cambia: (variante: string, conFuoco: boolean) => void }) {
+  const [bozza, setBozza] = useState<string | null>(null);
+  const daTastiera = useRef(false);
+  const applica = (variante: string, conFuoco: boolean) => {
+    setBozza(null);
+    if (variante !== riga.voce.variante) cambia(variante, conFuoco);
+  };
+  return (
+    <label className="flex items-center gap-2 text-small">
+      <span>Lunghezza<span className="sr-only"> di {nome}</span></span>
+      <span className="tendina">
+        <select id={`lunghezza-${riga.chiave}`} value={bozza ?? riga.voce.variante}
+          onPointerDown={() => { daTastiera.current = false; }}
+          onKeyDown={(e) => {
+            // Quando conferma una scelta, Invio non deve anche riaprire il menu.
+            if (e.key === 'Enter') { if (bozza !== null) { e.preventDefault(); applica(bozza, true); } }
+            else if (e.key === 'Escape') setBozza(null);
+            else if (e.key !== 'Tab' && e.key !== 'Shift') daTastiera.current = true;
+          }}
+          onChange={(e) => { if (daTastiera.current) setBozza(e.target.value); else applica(e.target.value, true); }}
+          onBlur={() => { if (bozza !== null) applica(bozza, false); }}>
+          {riga.prodotto.varianti.map((v) => <option key={v.id} value={v.id}>{v.etichetta}</option>)}
+        </select>
+        <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+    </label>
+  );
+}
+
+function RigaModificabile({ riga, cambiaLunghezza }: { riga: Riga; cambiaLunghezza: (riga: RigaProdotto, variante: string, conFuoco: boolean) => void }) {
   const nome = nomeRiga(riga);
   return (
     <li className={`filetto border-b py-4 ${riga.genere === 'servizio' ? 'pl-4 tablet:pl-6' : ''}`}>
@@ -49,9 +85,9 @@ function RigaModificabile({ riga }: { riga: Riga }) {
             </p>
             {riga.genere === 'prodotto' && riga.prodotto.funzione && <p className="text-small text-muted">{MODELLO_DAL_TECNICO}</p>}
             {riga.genere === 'prodotto' && riga.variante && (
-              <p className="text-small">
-                {riga.variante} · <Link href={`/prodotti/${riga.prodotto.slug}/`} className="link inline-flex min-h-target items-center">Cambia<span className="sr-only"> lunghezza di {nome}</span></Link>
-              </p>
+              <div className="mt-2">
+                <Lunghezza riga={riga} nome={nome} cambia={(variante, conFuoco) => cambiaLunghezza(riga, variante, conFuoco)} />
+              </div>
             )}
             {riga.genere === 'servizio' && <p className="text-small text-muted">× {riga.pezzi} · {riga.madre.nome}</p>}
             {riga.genere === 'speciale' && <p className="text-small text-muted">{riga.speciale.nota}</p>}
@@ -139,6 +175,25 @@ export function PaginaSelezione() {
 
   useEffect(() => { if (rimossaQui) avviso.current?.querySelector('button')?.focus(); }, [rimossaQui]);
 
+  // Cambiando lunghezza cambia la chiave della voce: la riga a schermo resta la stessa, così non si perde il fuoco.
+  const precedenti = useRef(new Map<string, string>());
+  const presenti = new Set(r.righe.map((x) => x.chiave));
+  const chiaveStabile = (chiave: string) => {
+    const prima = precedenti.current.get(chiave);
+    return prima && !presenti.has(prima) ? prima : chiave;
+  };
+  const cambiaLunghezza = (riga: Extract<Riga, { genere: 'prodotto' }>, variante: string, conFuoco: boolean) => {
+    const nuova = chiaveProdotto(riga.prodotto.id, variante);
+    const unione = presenti.has(nuova);
+    if (!unione) precedenti.current.set(nuova, chiaveStabile(riga.chiave));
+    precedenti.current.delete(riga.chiave);
+    const etichetta = riga.prodotto.varianti.find((v) => v.id === variante)?.etichetta ?? variante;
+    modifica((s) => cambiaVariante(s, riga.chiave, variante),
+      () => `${unione ? 'Righe unite' : 'Lunghezza cambiata'}: ${etichetta}.`,
+      // Se due righe si uniscono, quella da cui si è scelto sparisce: il fuoco va su quella che resta.
+      { dopo: () => { if (unione && conFuoco) requestAnimationFrame(() => document.getElementById(`lunghezza-${nuova}`)?.focus()); } });
+  };
+
   // L'indirizzo con «#prima-della-consegna» punta a un blocco che compare solo dopo aver letto il browser.
   useEffect(() => {
     if (pronta && window.location.hash === '#prima-della-consegna') document.getElementById('prima-della-consegna')?.scrollIntoView();
@@ -164,7 +219,7 @@ export function PaginaSelezione() {
           <p className="font-semibold">Richiesta inviata il {giornoMese(selezione.inviata)}. Ti ricontattiamo.</p>
           <Subtotali riepilogo={r} className="mt-4" />
           <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
-            <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica documento</button>
+            <ScaricaDocumento />
             <button type="button" className="btn btn-bordo" onClick={nuovaSelezione}>Nuova selezione</button>
           </div>
         </div>
@@ -190,9 +245,9 @@ export function PaginaSelezione() {
             <h2 className="sr-only">Voci della selezione</h2>
             <ul className="filetto border-t">
               {r.righe.map((riga, i) => (
-                <Fragment key={riga.chiave}>
+                <Fragment key={chiaveStabile(riga.chiave)}>
                   {i === posto && notaRimozione}
-                  <RigaModificabile riga={riga} />
+                  <RigaModificabile riga={riga} cambiaLunghezza={cambiaLunghezza} />
                 </Fragment>
               ))}
               {posto === r.righe.length && notaRimozione}
@@ -220,7 +275,7 @@ export function PaginaSelezione() {
             )}
             {r.quanteVoci > 0 && (
               <div className="mt-8">
-                <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica documento</button>
+                <ScaricaDocumento />
                 <p className="mt-2 text-small text-muted">Il documento contiene le voci e un link per riaprire la selezione.</p>
               </div>
             )}

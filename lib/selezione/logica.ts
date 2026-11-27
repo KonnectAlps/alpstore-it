@@ -63,6 +63,31 @@ export function cambiaPezzi(s: Selezione, chiave: string, pezzi: number): Selezi
   return { ...s, voci: s.voci.map((v) => (v.tipo === 'prodotto' && chiaveVoce(v) === chiave ? { ...v, pezzi: n } : v)) };
 }
 
+/**
+ * Sostituisce la lunghezza di una riga, nello stesso posto: pezzi e servizi restano.
+ * Se quella lunghezza ha già una riga, le due si uniscono e i pezzi si sommano.
+ */
+export function cambiaVariante(s: Selezione, chiave: string, variante: string): Selezione {
+  const vecchia = s.voci.find((v): v is VoceProdotto => v.tipo === 'prodotto' && chiaveVoce(v) === chiave);
+  if (!vecchia || vecchia.variante === variante) return s;
+  const nuovaChiave = chiaveProdotto(vecchia.id, variante);
+  const gia = s.voci.find((v): v is VoceProdotto => v.tipo === 'prodotto' && chiaveVoce(v) === nuovaChiave);
+  const suo = (v: Voce): v is VoceServizio => v.tipo === 'servizio' && chiaveProdotto(v.prodotto, v.variante) === chiave;
+  if (!gia) return { ...s, voci: s.voci.map((v) => (v === vecchia || suo(v) ? { ...v, variante } : v)) };
+  let unita: Selezione = {
+    ...s,
+    voci: s.voci.filter((v) => v !== vecchia && !suo(v))
+      .map((v) => (v === gia ? { ...gia, pezzi: Math.min(PEZZI_MASSIMI, gia.pezzi + vecchia.pezzi) } : v)),
+  };
+  for (const servizio of s.voci.filter(suo)) {
+    unita = aggiungiServizio(unita, servizio.id, vecchia.id, variante);
+    // Se la riga che resta aveva già quel servizio, vale il suo periodo.
+    if (!s.voci.some((v) => v.tipo === 'servizio' && v.id === servizio.id && chiaveProdotto(v.prodotto, v.variante) === nuovaChiave))
+      unita = cambiaPeriodo(unita, `${nuovaChiave}+${servizio.id}`, servizio.periodo);
+  }
+  return unita;
+}
+
 export function cambiaPeriodo(s: Selezione, chiave: string, periodo: Periodo): Selezione {
   return { ...s, voci: s.voci.map((v) => (v.tipo === 'servizio' && chiaveVoce(v) === chiave ? { ...v, periodo } : v)) };
 }

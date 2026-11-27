@@ -15,7 +15,7 @@ import { giornoMese, vociTesto } from '@/lib/formato';
 import { AvvisoRimozione } from './AvvisoRimozione';
 import { ChipRiga, RigheSolaLettura } from './RigheSolaLettura';
 import { Subtotali } from './Subtotali';
-import { stampaDocumento } from './Documento';
+import { ScaricaDocumento } from './ScaricaDocumento';
 
 const SENZA_PILLOLA = ['/selezione/', '/richiesta-inviata/'];
 
@@ -138,7 +138,7 @@ export function Pillola() {
                 <div {...elenco(r.righe)}><RigheSolaLettura righe={r.righe} /></div>
                 <Subtotali riepilogo={r} className="mt-3" />
                 <div className="mt-6 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
-                  <button type="button" className="btn btn-bordo" onClick={stampaDocumento}>Scarica documento</button>
+                  <ScaricaDocumento />
                   <button type="button" className="btn btn-bordo" onClick={() => { nuovaSelezione(); setAperto(false); }}>Nuova selezione</button>
                 </div>
               </>
