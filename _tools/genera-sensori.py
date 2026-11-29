@@ -121,20 +121,22 @@ def page(slug, title, desc, body, qs):
 
 # ---------------------------------------------------------------- FREDDO
 freddo_qs = [
-    ("Quanto costa?", "Da 39 € al mese a sede, con 3 sensori, gateway con due linee, allarmi, registro e assistenza. Una tantum di 199 € per installazione e configurazione. Gli apparati restano nostri e li sostituiamo noi se si guastano. Sensori in più: 49 € una tantum e 5 € al mese ciascuno. Prezzi IVA esclusa."),
+    ("Quanto costa?", "Il canone parte da 49 € al mese a sede con 3 sensori, gateway a due linee, allarmi, portale, registro e sorveglianza. L'avvio è di 399 € una tantum e comprende installazione, configurazione e i 3 sensori certificati. Ogni sensore in più costa 89 € una tantum e 5 € al mese. Il gateway resta nostro e lo sostituiamo noi se si guasta. Prezzi IVA esclusa."),
     ("I sensori sono certificati per l'HACCP?", f"Usiamo il {EYE}, conforme alla norma EN 12830 sui registratori di temperatura per la conservazione e il trasporto degli alimenti. Il piano di autocontrollo resta tuo o del tuo consulente: noi ti diamo misure affidabili e il registro pronto."),
     ("Serve il Wi-Fi o la linea del negozio?", "No. Il gateway ha due linee Alps IoT di operatori diversi: se una non prende, passa da solo all'altra. Funziona anche dove la rete del negozio non arriva o si spegne di notte."),
     ("Cosa succede se manca la corrente?", "Il gateway segnala subito la mancanza di corrente. I sensori sono a batteria e continuano a misurare; quando la corrente torna i dati arrivano nel portale e il registro resta completo."),
-    ("Ogni quanto misura e chi riceve gli allarmi?", "Ogni sensore manda la temperatura ogni minuto. Gli allarmi arrivano con notifica e email alle persone che indichi tu, con orari diversi per giorno, notte e festivi."),
+    ("Ogni quanto misura e chi riceve gli allarmi?", "Ogni sensore manda la temperatura ogni minuto, non ogni quarto d'ora. Gli allarmi arrivano con notifica e email alle persone che indichi tu, con orari diversi per giorno, notte e festivi; se nessuno conferma, l'avviso passa al responsabile. Ogni mattina arriva il riepilogo della notte."),
     ("Quanto dura la batteria dei sensori?", "Alcuni anni, secondo l'uso. Il portale avvisa con largo anticipo quando la batteria si sta esaurendo e la sostituiamo noi."),
     ("Quanto tempo serve per installarlo?", "Di solito mezza giornata per una sede con tre o quattro celle o banchi. Non servono lavori elettrici: il gateway si alimenta da una presa e i sensori si fissano dentro le celle."),
     ("C'è un vincolo di durata?", "No. Puoi disdire quando vuoi con una comunicazione scritta; gli apparati in noleggio tornano a noi."),
     ("Posso usarlo in più sedi?", "Sì. Ogni sede ha il suo kit e nel portale vedi tutte le sedi insieme, con gli allarmi di ognuna."),
+    ("Le registrazioni si possono modificare?", "No. Le misure dei sensori non si possono cambiare. Puoi aggiungere note, per esempio cosa hai fatto dopo un allarme: ogni nota resta con nome, data e ora."),
+    ("Il manuale HACCP lo fate voi?", "No: il piano di autocontrollo resta del tuo consulente HACCP. Noi gli diamo misure affidabili e il registro pronto; se non hai un consulente, possiamo indicartene uno della zona."),
 ]
 freddo = (
     hero("SETTORI · CELLE FRIGO E ALIMENTARE", "Il registro delle temperature", "si compila da solo.",
          "Sensori certificati EN 12830 in celle, banchi e frigoriferi, un gateway con due linee mobili e allarmi sul telefono. Se di notte una cella si scalda lo sai subito, e a fine mese il registro HACCP è già pronto.",
-         second=("Vedi il prezzo", "#prezzo"))
+         cta_label="Chiedi un sopralluogo &gt;", second=("Quanto costa", "#prezzo"))
     + sec(ov("IL PROBLEMA") + h2("Una cella che si ferma costa la merce, e spesso succede quando nessuno guarda.")
           + p("Il compressore si blocca il sabato sera, la porta resta socchiusa dopo lo scarico, un banco perde il freddo durante la notte. Il lunedì mattina la merce va buttata e il registro delle temperature, compilato a mano, non dice quando è cominciato il problema.")
           + cards([("Guasti di notte e nei festivi", "I problemi seri arrivano quando il negozio è chiuso e nessuno legge il termometro."),
@@ -166,11 +168,21 @@ freddo = (
                    ["Registro per i controlli", "Esportazione dati", "Registro mensile in PDF"]]))
     + sec(ov("SICUREZZA") + h2("Dati tuoi, rete privata.")
           + p("I gateway parlano solo con il nostro server, dentro una rete privata: nessun apparato è raggiungibile da internet. Le linee hanno il roaming bloccato. I dati stanno su server in Italia e sono tuoi: puoi scaricarli quando vuoi."), alt=True)
-    + f'<section id="prezzo" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px;">{ov("PREZZO")}{h2("Un canone, tutto compreso.")}'
-    + price("FREDDO E HACCP · PER SEDE", "da 39 € al mese", "più 199 € una tantum per installazione e configurazione",
-            ["3 sensori certificati EN 12830 (temperatura e porta)", "Gateway con due linee Alps IoT di operatori diversi", "Allarmi, portale, registro mensile in PDF",
-             "Sorveglianza degli apparati e sostituzione in caso di guasto", "Sensore in più: 49 € una tantum + 5 € al mese", "Nessun vincolo di durata"],
-            "Prezzi IVA esclusa. Gli apparati restano di KonnectAlps per tutta la durata del servizio. Per molte sedi o impianti grandi prepariamo un'offerta su misura.")
+    + sec(ov("UNA NOTTE QUALSIASI") + h2("Cosa succede quando la cella si ferma alle 23:40.")
+          + steps([("23:40 · il compressore si blocca", "La temperatura della cella comincia a salire. Il negozio è chiuso."),
+                   ("23:58 · la soglia viene superata", "Il sensore lo misura al minuto. Dopo il ritardo che hai impostato, per evitare falsi allarmi all'apertura della porta, parte l'avviso."),
+                   ("23:59 · arriva l'allarme", "Notifica ed email al reperibile della notte. Se nessuno conferma entro il tempo stabilito, l'avviso passa al responsabile."),
+                   ("00:30 · si interviene", "Il reperibile chiama il frigorista o sposta la merce. Nel portale annota cosa ha fatto: la nota resta nel registro con nome e ora."),
+                   ("07:30 · riepilogo del mattino", "Il responsabile trova nella mail il riassunto della notte: cosa è successo, quanto è durato, chi è intervenuto. La merce è salva.")]))
+    + sec(ov("COME PARTIAMO") + h2("Dalla richiesta alla prima misura in pochi giorni.")
+          + steps([("Ci scrivi", "Dal configuratore o per email: ti rispondiamo entro 48 ore lavorative."),
+                   ("Sopralluogo gratuito", "Contiamo celle, banchi e frigoriferi, scegliamo dove mettere sensori e gateway e verifichiamo il segnale."),
+                   ("Offerta chiara", "Canone, avvio e numero di sensori, senza vincolo di durata."),
+                   ("Installazione", "Di solito mezza giornata, senza lavori elettrici. Impostiamo con te soglie, orari e persone da avvisare."),
+                   ("Da subito nel portale", "Temperature, allarmi e, a fine mese, il primo registro in PDF.")]), alt=True)
+    + f'<section id="prezzo" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px;">{ov("QUANTO COSTA")}{h2("Un canone per sede, senza vincoli.")}'
+    + p("<strong style=\"color:#fff;\">Canone da 49 € al mese a sede</strong>, con gateway a due linee, 3 sensori certificati, allarmi, portale, registro mensile e sorveglianza degli apparati. L'avvio comprende installazione, configurazione e sensori. Il prezzo esatto te lo diamo dopo il sopralluogo gratuito, in base a quante celle e banchi vuoi controllare. Il dettaglio è nelle domande frequenti qui sotto.")
+    + f'<div style="margin-top:8px;"><a href="/configuratore/" style="{CTA}">Chiedi un sopralluogo &gt;</a></div>'
     + "</section>"
     + sec(ov("PER CHI") + h2("Dove c'è freddo da tenere sotto controllo.")
           + cards([("Negozi e supermercati", 'Celle, banchi e magazzini. <a href="/settori/negozi/">Negozi e punti vendita</a>'),
@@ -182,11 +194,11 @@ freddo = (
     + closing(freddo_qs)
 )
 page("freddo", "Monitoraggio temperature HACCP per celle frigo e banchi · AlpStore",
-     "Sensori certificati EN 12830, gateway con due linee mobili, allarmi sul telefono e registro HACCP mensile. Da 39 € al mese a sede, installazione compresa.", freddo, freddo_qs)
+     "Sensori certificati EN 12830, gateway con due linee mobili, allarmi sul telefono e registro HACCP mensile. Canone da 49 € al mese a sede, sopralluogo gratuito.", freddo, freddo_qs)
 
 # ---------------------------------------------------------------- FARMACIE
 farm_qs = [
-    ("Quanto costa?", 'Come il pacchetto <a href="/settori/freddo/">Freddo e HACCP</a>: da 39 € al mese per farmacia con 3 sensori, più 199 € una tantum per installazione e configurazione. Prezzi IVA esclusa.'),
+    ("Quanto costa?", 'Come il pacchetto <a href="/settori/freddo/">Freddo e HACCP</a>: canone da 49 € al mese per farmacia con 3 sensori, avvio di 399 € una tantum con installazione, configurazione e sensori. Prezzi IVA esclusa.'),
     ("Il registro vale per le ispezioni?", "Il registro riporta le temperature misurate da sensori conformi alla norma EN 12830, minuto per minuto. Le regole da rispettare le stabilisce l'autorità sanitaria: prima dell'installazione verifichiamo con te cosa ti chiedono nelle ispezioni e impostiamo il registro di conseguenza."),
     ("Posso avere il certificato di taratura del sensore?", "Sì, si può richiedere sui sensori della farmacia: lo indichiamo nell'offerta."),
     ("Chi riceve l'allarme di notte?", "Le persone che indichi tu, con notifica ed email, con orari diversi per apertura, chiusura e turni."),
@@ -196,7 +208,7 @@ farm_qs = [
 farm = (
     hero("SETTORI · FARMACIE", "Il frigo dei vaccini", "non si guasta mai in orario d'apertura.",
          "Sensori certificati EN 12830 nei frigoriferi e nel magazzino, allarmi sul telefono di notte e nei festivi, registro delle temperature sempre pronto.",
-         second=("Vedi il prezzo", "/settori/freddo/#prezzo"))
+         cta_label="Chiedi un sopralluogo &gt;", second=("Quanto costa", "/settori/freddo/#prezzo"))
     + sec(ov("IL PROBLEMA") + h2("Pochi gradi di troppo, e il farmaco non si può più dare.")
           + p("Vaccini, insuline e molti altri farmaci vanno conservati tra 2 e 8 °C. Se il frigorifero si ferma di notte o durante un ponte, la mattina non si sa da quanto tempo la temperatura era fuori. E il farmaco va buttato.")
           + cards([("Merce di valore", "Un solo frigorifero di vaccini o farmaci biologici può valere migliaia di euro."),
@@ -209,11 +221,11 @@ farm = (
                    ("Allarmi sui turni", "Notifica ed email al titolare e ai collaboratori che indichi, con orari diversi per apertura, chiusura e guardia."),
                    ("Registro e storico", "Storico minuto per minuto per ogni frigorifero e registro mensile in PDF, da conservare con la documentazione della farmacia.")]))
     + sec(ov("PREZZO") + h2("Come il pacchetto Freddo e HACCP.")
-          + p('Da 39 € al mese per farmacia con 3 sensori, più 199 € una tantum per installazione e configurazione; sensore in più 49 € una tantum e 5 € al mese. Tutti i dettagli nella pagina <a href="/settori/freddo/#prezzo">Freddo e HACCP</a>. Prezzi IVA esclusa, nessun vincolo di durata.'), alt=True)
+          + p('Canone da 49 € al mese per farmacia con 3 sensori; avvio di 399 € una tantum con installazione, configurazione e sensori; sensore in più 89 € una tantum e 5 € al mese. Tutti i dettagli nella pagina <a href="/settori/freddo/#prezzo">Freddo e HACCP</a>. Prezzi IVA esclusa, nessun vincolo di durata.'), alt=True)
     + closing(farm_qs)
 )
 page("farmacie", "Monitoraggio temperatura frigo farmaci e vaccini · AlpStore",
-     "Sensori certificati EN 12830 per frigoriferi di farmaci e vaccini, allarmi di notte e nei festivi, registro delle temperature. Per farmacie, da 39 € al mese.", farm, farm_qs)
+     "Sensori certificati EN 12830 per frigoriferi di farmaci e vaccini, allarmi di notte e nei festivi, registro delle temperature. Per farmacie, canone da 49 € al mese.", farm, farm_qs)
 
 # ---------------------------------------------------------------- CANTINE
 cant_qs = [
