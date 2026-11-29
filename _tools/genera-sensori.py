@@ -119,6 +119,31 @@ def page(slug, title, desc, body, qs):
     (d / "index.html").write_text(head + body + FOOT)
 
 
+def lk(t, u): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
+def incentivi(titolo, intro, extra=()):
+    return sec(
+    ov("CONTRIBUTI E INCENTIVI") + h2(titolo)
+    + p(intro)
+    + p("<strong style=\"color:#fff;\">Due modi di partire.</strong> A noleggio, con apparati nostri e un canone che comprende tutto: semplice, ma il noleggio non rientra negli incentivi sugli investimenti. Oppure acquistando gli apparati, anche in leasing, più il canone del solo servizio: così puoi usare iperammortamento e contributi. Per l'acquisto ti diamo dichiarazione di origine europea degli apparati, schede tecniche e descrizione dell'interconnessione per la perizia.")
+    + table(["Misura", "Per chi", "Cosa prevede", "Dove informarsi"],
+            [["Iperammortamento 2026–2028 (nazionale)", "Imprese in tutta Italia",
+              "Maggiorazione del costo dei beni 4.0 interconnessi ai fini degli ammortamenti, per investimenti dal 1° gennaio 2026 al 30 settembre 2028; sostituisce i crediti d'imposta 4.0 e 5.0. Vantaggio fiscale solo se c'è un reddito imponibile.",
+              lk("Decreto attuativo (MIMIT)", "https://www.mimit.gov.it/it/normativa/decreti-interministeriali/decreto-intermimisteriale-7-maggio-2026-modalita-attuative-delliperammortamento-2026") + "<br>" + lk("Guida Assolombarda", "https://www.assolombarda.it/servizi/fisco/guida-agevolazioni-fiscali/sezioni/transizione-5.0/iperammortamento/lagevolazione")],
+             ["Crescita Trentino 2026 (Provincia di Trento)", "Imprese con sede in Trentino",
+              "Contributo annuale per investimenti fissi, transizione energetica e altre misure, fino a 300.000 € di spesa per domanda (regime de minimis). Domande aperte dal 15 settembre 2026.",
+              lk("Provincia autonoma di Trento", "https://www.provincia.tn.it/Servizi/Aiuto-annuale-Crescita-Trentino-L.p.-6-2023")],
+             ["Bando ESG, energia e digitale (Camera di Commercio di Trento)", "Micro e PMI trentine",
+              "70% di consulenza e formazione su digitale ed energia, fino a 9.000 €; hardware e software entro il 30% della spesa. Edizione 2026 chiusa a maggio, si attende la prossima.",
+              lk("Camera di Commercio di Trento", "https://tn.camcom.it/sites/default/files/uploads/documents/ImpresaDigitale/Bandi/Scheda_sintetica%20Bando%20ESG%2C%20ENERGIA%20E%20DIGITALE%202026.pdf")],
+             ["Voucher digitalizzazione I4.0 (Camera di Commercio di Bolzano)", "Micro e PMI altoatesine",
+              "Fino al 40% delle spese per consulenza e tecnologie 4.0, tra cui Internet delle cose e monitoraggio dei dati energetici; contributo massimo 10.000 €, spesa minima 3.000 €. Ultima edizione 2025: verificare la nuova.",
+              lk("Camera di Commercio di Bolzano", "https://www.bz.camcom.it/sites/default/files/uploaded_files/Altri_servizi/Amministrazione_trasparente/Ausschreibung_Bando%20Voucher%20PID%202025.pdf")]] + list(extra))
+    + '<p style="color:#8c8c8c;font-size:13px;margin:14px 0 0;max-width:820px;">Informazioni verificate il 29/11/2026 sulle fonti indicate. Bandi e scadenze cambiano: controlla sempre la pagina ufficiale prima di investire. KonnectAlps non presenta domande di contributo per conto dei clienti.</p>',
+    alt=True)
+
+
+W002 = [["Aiuti investimenti settore vino (Provincia di Trento)", "Cantine trentine", "40% degli investimenti in impianti e strutture di cantina per le PMI, anche per efficienza ed energia; richiesta minima 15.000 €. Conviene se la rete entra in un investimento più grande.", lk("Provincia autonoma di Trento", "https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026")]]
+
 # ---------------------------------------------------------------- FREDDO
 freddo_qs = [
     ("Quanto costa?", "Il canone parte da 49 € al mese a sede con 3 sensori, gateway a due linee, allarmi, portale, registro e sorveglianza. L'avvio è di 399 € una tantum e comprende installazione, configurazione e i 3 sensori certificati. Ogni sensore in più costa 89 € una tantum e 5 € al mese. Il gateway resta nostro e lo sostituiamo noi se si guasta. Prezzi IVA esclusa."),
@@ -191,6 +216,7 @@ freddo = (
                    ("Laboratori e produttori", "Pasticcerie, macellerie, caseifici, cucine centralizzate e mense."),
                    ("Distributori automatici e frigo smart", "Frigoriferi self-service con apertura da app e inventario: su progetto."),
                    ("Frigoristi e rivenditori", 'Vendi il frigo, noi aggiungiamo il monitoraggio. <a href="/#partner">Diventa partner</a>')]), alt=True)
+    + incentivi("Contributi e incentivi.", "Sensori, gateway e connessione possono rientrare negli incentivi nazionali e provinciali per la digitalizzazione. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo e documentazione tecnica.")
     + closing(freddo_qs)
 )
 page("freddo", "Monitoraggio temperature HACCP per celle frigo e banchi · AlpStore",
@@ -222,6 +248,7 @@ farm = (
                    ("Registro e storico", "Storico minuto per minuto per ogni frigorifero e registro mensile in PDF, da conservare con la documentazione della farmacia.")]))
     + sec(ov("PREZZO") + h2("Come il pacchetto Freddo e HACCP.")
           + p('Canone da 49 € al mese per farmacia con 3 sensori; avvio di 399 € una tantum con installazione, configurazione e sensori; sensore in più 89 € una tantum e 5 € al mese. Tutti i dettagli nella pagina <a href="/settori/freddo/#prezzo">Freddo e HACCP</a>. Prezzi IVA esclusa, nessun vincolo di durata.'), alt=True)
+    + incentivi("Contributi e incentivi.", "Sensori, gateway e connessione possono rientrare negli incentivi nazionali e provinciali per la digitalizzazione. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo e documentazione tecnica.")
     + closing(farm_qs)
 )
 page("farmacie", "Monitoraggio temperatura frigo farmaci e vaccini · AlpStore",
@@ -270,31 +297,13 @@ cant = (
                    ("Progetto e offerta", "Linee, router, rete in cantina e accessi per i fornitori, con canone mensile e installazione."),
                    ("Installazione prima della vendemmia", "Lavoriamo con il tuo installatore e i fornitori degli impianti, senza fermare la cantina."),
                    ("Rete sorvegliata", "Da quel momento linee e router li controlliamo noi, anche di notte in vendemmia.")]), alt=True)
+    + incentivi("Contributi e incentivi.", "Sensori, gateway e connessione possono rientrare negli incentivi nazionali e provinciali per la digitalizzazione. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo e documentazione tecnica.", W002)
     + closing(cant_qs, "Chiedi un sopralluogo &gt;")
 )
 page("cantine", "Connettività sicura per cantine e impianti di vinificazione · AlpStore",
      "Rete sicura e sempre accesa per gli impianti di cantina: doppia linea con backup mobile, rete separata, dati cifrati senza cloud intermedio, accessi controllati per i fornitori. In Trentino-Alto Adige.", cant, cant_qs)
 
 # ---------------------------------------------------------------- INDUSTRIA
-def lk(t, u): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
-INCENTIVI = sec(
-    ov("CONTRIBUTI E INCENTIVI") + h2("Un progetto 4.0 può costare meno di quanto pensi.")
-    + p("La raccolta automatica dei dati di macchine e impianti è proprio l'«interconnessione» che chiedono gli incentivi per i beni 4.0. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo, schede tecniche e una descrizione del progetto pronta da allegare.")
-    + table(["Misura", "Per chi", "Cosa prevede", "Dove informarsi"],
-            [["Iperammortamento 2026–2028 (nazionale)", "Imprese in tutta Italia",
-              "Maggiorazione del costo dei beni 4.0 interconnessi ai fini degli ammortamenti, per investimenti dal 1° gennaio 2026 al 30 settembre 2028; sostituisce i crediti d'imposta 4.0 e 5.0. Vantaggio fiscale solo se c'è un reddito imponibile.",
-              lk("Decreto attuativo (MIMIT)", "https://www.mimit.gov.it/it/normativa/decreti-interministeriali/decreto-intermimisteriale-7-maggio-2026-modalita-attuative-delliperammortamento-2026") + "<br>" + lk("Guida Assolombarda", "https://www.assolombarda.it/servizi/fisco/guida-agevolazioni-fiscali/sezioni/transizione-5.0/iperammortamento/lagevolazione")],
-             ["Crescita Trentino 2026 (Provincia di Trento)", "Imprese con sede in Trentino",
-              "Contributo annuale per investimenti fissi, transizione energetica e altre misure, fino a 300.000 € di spesa per domanda (regime de minimis). Domande aperte dal 15 settembre 2026.",
-              lk("Provincia autonoma di Trento", "https://www.provincia.tn.it/Servizi/Aiuto-annuale-Crescita-Trentino-L.p.-6-2023")],
-             ["Bando ESG, energia e digitale (Camera di Commercio di Trento)", "Micro e PMI trentine",
-              "70% di consulenza e formazione su digitale ed energia, fino a 9.000 €; hardware e software entro il 30% della spesa. Edizione 2026 chiusa a maggio, si attende la prossima.",
-              lk("Camera di Commercio di Trento", "https://tn.camcom.it/sites/default/files/uploads/documents/ImpresaDigitale/Bandi/Scheda_sintetica%20Bando%20ESG%2C%20ENERGIA%20E%20DIGITALE%202026.pdf")],
-             ["Voucher digitalizzazione I4.0 (Camera di Commercio di Bolzano)", "Micro e PMI altoatesine",
-              "Fino al 40% delle spese per consulenza e tecnologie 4.0, tra cui Internet delle cose e monitoraggio dei dati energetici; contributo massimo 10.000 €, spesa minima 3.000 €. Ultima edizione 2025: verificare la nuova.",
-              lk("Camera di Commercio di Bolzano", "https://www.bz.camcom.it/sites/default/files/uploaded_files/Altri_servizi/Amministrazione_trasparente/Ausschreibung_Bando%20Voucher%20PID%202025.pdf")]])
-    + '<p style="color:#8c8c8c;font-size:13px;margin:14px 0 0;max-width:820px;">Informazioni verificate il 29/11/2026 sulle fonti indicate. Bandi e scadenze cambiano: controlla sempre la pagina ufficiale prima di investire. KonnectAlps non presenta domande di contributo per conto dei clienti.</p>',
-    alt=True)
 
 ind_qs = [
     ("Quanto costa?", "Dipende da quanti contatori, macchine e sensori vuoi collegare. Il sopralluogo è gratuito; poi ti mandiamo un'offerta con installazione e canone mensile."),
@@ -325,7 +334,7 @@ ind = (
                    ("Installazione", "Lavoriamo sui quadri con il tuo elettricista, senza fermare la produzione dove possibile."),
                    ("Report e allarmi", "Dal primo giorno nel portale; ogni mese il report dei consumi.")])
           + p("Prezzo su progetto, IVA esclusa, senza vincolo di durata."))
-    + INCENTIVI
+    + incentivi("Un progetto 4.0 può costare meno di quanto pensi.", "La raccolta automatica dei dati di macchine e impianti è proprio l'«interconnessione» che chiedono gli incentivi per i beni 4.0. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo, schede tecniche e una descrizione del progetto pronta da allegare.")
     + closing(ind_qs, "Chiedi un sopralluogo &gt;")
 )
 page("industria", "Monitoraggio consumi energetici e stato macchine · AlpStore",
