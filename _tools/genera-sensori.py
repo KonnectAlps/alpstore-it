@@ -233,6 +233,12 @@ cant_qs = [
     ("Ho già un impianto di termoregolazione. Serve cambiarlo?", "No. Se il tuo impianto ha un'uscita Modbus leggiamo direttamente quello; altrimenti mettiamo sonde nostre nei pozzetti delle vasche. Non comandiamo l'impianto: lo sorvegliamo."),
     ("Funziona in cantina interrata?", "Sì. Il gateway sta dove arriva il segnale mobile, anche a qualche decina di metri, e i sensori arrivano via cavo o via radio."),
     ("Quando conviene installarlo?", "Prima della vendemmia: in estate si installa e si prova, a settembre e ottobre lavora quando serve davvero."),
+    ("Quante vasche si possono collegare?", "Da poche a qualche centinaio: ogni gateway regge decine di sonde, e per cantine grandi se ne mettono più di uno. Nel portale le vedi tutte insieme, divise per locale."),
+    ("Le sonde vanno bene per il vino?", "Si montano nel pozzetto portasonda della vasca, senza contatto con il vino. Dove il pozzetto manca, si valuta con il tuo installatore di vasche la soluzione più adatta."),
+    ("Ogni quanto misura?", "Ogni minuto. In fermentazione vedi la curva quasi in tempo reale, e l'allarme parte dopo il ritardo che imposti tu per evitare falsi allarmi."),
+    ("Chi riceve gli allarmi?", "L'enologo, il cantiniere di turno e chi indichi tu, con orari diversi per giorno, notte e festivi. Se nessuno conferma, l'avviso passa al responsabile."),
+    ("Va bene per una cantina sociale con più sedi?", "Sì. Ogni sede ha il suo gateway e nel portale vedi tutte le cantine insieme, con accessi diversi per enologi e responsabili di sede."),
+    ("C'è un vincolo di durata?", "No. Puoi disdire con una comunicazione scritta; gli apparati in noleggio tornano a noi."),
     ("Ci sono contributi?", "Le cantine possono rientrare negli aiuti per gli investimenti del settore vino, quando il monitoraggio fa parte di un investimento in impianti o strutture. In Trentino è l'<a href=\"https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026\" rel=\"noopener\" target=\"_blank\">intervento settoriale Vino Investimenti</a> della Provincia. Ti diamo preventivo e documentazione tecnica per la domanda; la pratica la segue il tuo consulente."),
 ]
 cant = (
@@ -256,6 +262,18 @@ cant = (
                    ("Allarmi di giorno e di notte", "Notifica ed email a chi è di turno in vendemmia."),
                    ("Storico per lotto", "La storia della vasca da allegare alla tracciabilità del vino."),
                    ("Ambienti", "Temperatura e umidità di barricaia e cantine nel tempo.")]), alt=True)
+    + sec(ov("UNA NOTTE DI VENDEMMIA") + h2("Le 2:10 di un martedì di settembre.")
+          + steps([("01:50 · il gruppo frigo va in blocco", "Una valvola si chiude e l'acqua glicolata smette di raffreddare le vasche del reparto B. In cantina non c'è nessuno."),
+                   ("02:05 · la vasca 14 supera la soglia", "La sonda misura al minuto: la fermentazione spinge la temperatura oltre il limite che ha impostato l'enologo."),
+                   ("02:06 · arriva l'allarme", "Notifica ed email al cantiniere reperibile, con la curva della vasca e l'avviso di impianto fermo."),
+                   ("02:40 · si interviene", "Il cantiniere riavvia il gruppo frigo e annota nel portale cosa ha fatto. La nota resta nello storico della vasca."),
+                   ("07:30 · riepilogo del mattino", "L'enologo trova nella mail il riassunto della notte: quali vasche, per quanto tempo, chi è intervenuto. Il vino è salvo.")]), alt=True)
+    + sec(ov("PER CANTINE E CANTINE SOCIALI") + h2("Una vista sola su tutte le vasche.")
+          + p("Una cantina sociale ha spesso più sedi, decine di vasche e turni diversi in vendemmia. Nel portale ogni sede ha i suoi locali e le sue vasche, ognuna con le soglie decise dall'enologo, e i responsabili vedono solo quello che serve loro.")
+          + cards([("Più sedi", "Tutte le cantine in un'unica vista, con gli allarmi di ognuna."),
+                   ("Ruoli diversi", "Enologo, cantiniere, responsabile di sede: ognuno con i suoi accessi."),
+                   ("Fuori dalla rete aziendale", "Il gateway ha linee proprie e non tocca la rete degli uffici e degli impianti."),
+                   ("Dati tuoi", "Storico scaricabile in ogni momento, su server in Italia.")]))
     + sec(ov("COME LAVORIAMO") + h2("Sopralluogo, prova, vendemmia.")
           + steps([("Sopralluogo gratuito", "Vediamo vasche, impianti, dove arriva il segnale e cosa c'è già da leggere."),
                    ("Offerta", "Canone mensile e installazione, con l'elenco preciso di sonde e sensori."),
