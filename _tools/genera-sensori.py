@@ -103,8 +103,8 @@ def closing(qs, cta_label="Progetta la tua soluzione &gt;"):
             f'<div style="margin-top:24px;"><a href="/configuratore/" style="{CTA}">{cta_label}</a></div></section>')
 
 
-def page(slug, title, desc, body, qs):
-    url = f"https://alpstore.it/settori/{slug}/"
+def page(slug, title, desc, body, qs, base="settori"):
+    url = f"https://alpstore.it/{base}/{slug}/" if base else f"https://alpstore.it/{slug}/"
     head = HEAD
     head = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", head, flags=re.S)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc, quote=True), head)
@@ -114,13 +114,13 @@ def page(slug, title, desc, body, qs):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": re.sub("<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in qs]}
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", head, flags=re.S)
-    d = ROOT / "settori" / slug
+    d = (ROOT / base / slug) if base else (ROOT / slug)
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(head + body + FOOT)
 
 
 def lk(t, u): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
-def incentivi(titolo, intro, extra=()):
+def tabella_incentivi(titolo, intro, extra=()):
     return sec(
     ov("CONTRIBUTI E INCENTIVI") + h2(titolo)
     + p(intro)
@@ -140,6 +140,13 @@ def incentivi(titolo, intro, extra=()):
               lk("Camera di Commercio di Bolzano", "https://www.bz.camcom.it/sites/default/files/uploaded_files/Altri_servizi/Amministrazione_trasparente/Ausschreibung_Bando%20Voucher%20PID%202025.pdf")]] + list(extra))
     + '<p style="color:#8c8c8c;font-size:13px;margin:14px 0 0;max-width:820px;">Informazioni verificate il 29/11/2026 sulle fonti indicate. Bandi e scadenze cambiano: controlla sempre la pagina ufficiale prima di investire. KonnectAlps non presenta domande di contributo per conto dei clienti.</p>',
     alt=True)
+
+
+def incentivi(titolo=None, intro=None, extra=()):
+    """Riquadro breve nelle pagine settore: tutti i dettagli stanno in /contributi/."""
+    return sec(ov("CONTRIBUTI E INCENTIVI") + h2("Il progetto può rientrare negli incentivi.")
+               + p("Iperammortamento nazionale, contributi della Provincia di Trento e voucher delle Camere di Commercio di Trento e Bolzano: se compri gli apparati, anche in leasing con la tua società di leasing, il progetto può rientrare negli incentivi per la digitalizzazione. Il noleggio è più semplice ma non rientra. Tutte le misure, come funzionano e i link alle fonti ufficiali sono in un'unica pagina.")
+               + f'<div style="margin-top:8px;"><a href="/contributi/" style="{CTA2}">Contributi e incentivi &gt;</a></div>', alt=True)
 
 
 W002 = [["Aiuti investimenti settore vino (Provincia di Trento)", "Cantine trentine", "40% degli investimenti in impianti e strutture di cantina per le PMI, anche per efficienza ed energia; richiesta minima 15.000 €. Conviene se la rete entra in un investimento più grande.", lk("Provincia autonoma di Trento", "https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026")]]
@@ -340,3 +347,39 @@ ind = (
 page("industria", "Monitoraggio consumi energetici e stato macchine · AlpStore",
      "Contatori di energia, stato delle macchine e sensori ambientali con un gateway a due linee mobili, fuori dalla rete aziendale. Per aziende e industria, su progetto.", ind, ind_qs)
 print("ok")
+
+
+# ---------------------------------------------------------------- CONTRIBUTI
+contr_qs = [
+    ("Il noleggio rientra negli incentivi?", "No. Iperammortamento e contributi sugli investimenti valgono per beni comprati o presi in leasing finanziario. Con il noleggio gli apparati restano nostri: è più semplice, ma niente incentivi."),
+    ("Posso usare la mia società di leasing?", "Sì, quella con cui fai già auto o macchinari. Ti facciamo il preventivo, la tua società di leasing lo approva, noi fatturiamo gli apparati a lei e tu paghi la rata. Il canone del servizio lo fatturiamo a te come sempre. Alcune società hanno un importo minimo: per un solo kit piccolo conviene inserirlo in un leasing più grande."),
+    ("Il canone del servizio rientra?", "Di solito no, perché è un servizio e non un bene. Fa eccezione, nei limiti del bando, il voucher della Camera di Commercio di Bolzano, che ammette anche i costi di connessione durante il progetto."),
+    ("Gli apparati sono prodotti in Europa?", "Gateway e sensori Teltonika sono prodotti nell'Unione europea: per l'iperammortamento ti diamo la dichiarazione di origine del produttore."),
+    ("Chi fa la domanda e la perizia?", "La domanda la fa la tua azienda, di solito con il commercialista o un consulente; la perizia un ingegnere o un perito. Noi forniamo preventivo, schede tecniche, descrizione dell'interconnessione e verbale di consegna e collaudo."),
+    ("Mi garantite che spetta?", "No. Se e quanto spetta lo stabilisce il tuo commercialista in base alla tua situazione e alle regole in vigore. Noi ti diamo tutto quello che serve dal lato tecnico."),
+]
+contr = (
+    hero("CONTRIBUTI E INCENTIVI", "Sensori e connessione,", "con gli incentivi giusti.",
+         "Le misure nazionali e locali per la digitalizzazione delle imprese in Trentino e in Alto Adige, spiegate in modo semplice, con i link alle fonti ufficiali. E come scegliere tra noleggio, acquisto e leasing.",
+         cta_label="Chiedi un sopralluogo &gt;")
+    + sec(ov("DUE STRADE") + h2("Noleggio, oppure acquisto o leasing.")
+          + cards([("Noleggio", "Apparati nostri, un canone che comprende tutto, nessun pensiero. Non rientra negli incentivi sugli investimenti."),
+                   ("Acquisto", "Compri gateway e sensori, paghi a parte il canone del solo servizio. Gli apparati possono rientrare in iperammortamento e contributi."),
+                   ("Leasing", "Con la tua società di leasing: noi fatturiamo a lei, tu paghi la rata. Il bene in leasing può rientrare negli incentivi come l'acquisto.")]), alt=True)
+    + tabella_incentivi("Le misure in vigore o ricorrenti.", "Qui sotto le misure che possono riguardare sensori, gateway e connessione per la tua azienda. Ognuna ha regole sue: leggi sempre la fonte ufficiale e chiedi conferma al tuo commercialista.", W002)
+    + sec(ov("COME FUNZIONA") + h2("Dal preventivo alla perizia.")
+          + steps([("Sopralluogo e progetto", "Vediamo cosa misurare e come collegarlo, e scriviamo la descrizione del progetto."),
+                   ("Preventivo per l'acquisto o il leasing", "Apparati e installazione da una parte, canone del servizio dall'altra."),
+                   ("Domanda e perizia", "Il tuo commercialista o consulente segue la domanda; il perito attesta caratteristiche e interconnessione con i nostri documenti."),
+                   ("Installazione e collaudo", "Installiamo, colleghiamo e firmiamo con te il verbale di consegna e collaudo."),
+                   ("Dati dal primo giorno", "L'interconnessione è attiva: i dati arrivano dove servono e restano documentati.")]))
+    + sec(ov("I NOSTRI DOCUMENTI") + h2("Tutto il lato tecnico lo prepariamo noi.")
+          + cards([("Preventivo dettagliato", "Apparati, installazione e servizio separati, come chiedono bandi e società di leasing."),
+                   ("Schede tecniche", "Di gateway, sensori e linee."),
+                   ("Origine europea", "Dichiarazione del produttore sull'origine degli apparati."),
+                   ("Interconnessione", "Descrizione di come i dati partono, viaggiano e arrivano, utile alla perizia."),
+                   ("Verbale di consegna e collaudo", "Firmato con te alla fine dell'installazione.")]), alt=True)
+    + closing(contr_qs, "Chiedi un sopralluogo &gt;")
+)
+page("contributi", "Contributi e incentivi per sensori IoT e digitalizzazione in Trentino e Alto Adige · AlpStore",
+     "Iperammortamento, Crescita Trentino, voucher delle Camere di Commercio di Trento e Bolzano e aiuti al settore vino: come usarli per sensori, gateway e connessione. Noleggio, acquisto o leasing.", contr, contr_qs, base="")
