@@ -229,61 +229,51 @@ page("farmacie", "Monitoraggio temperatura frigo farmaci e vaccini · AlpStore",
 
 # ---------------------------------------------------------------- CANTINE
 cant_qs = [
-    ("Quanto costa?", "Dipende da quante vasche e locali vuoi sorvegliare e da cosa c'è già in cantina. Facciamo un sopralluogo gratuito e ti mandiamo un'offerta con canone mensile e installazione."),
-    ("Ho già un impianto di termoregolazione. Serve cambiarlo?", "No. Se il tuo impianto ha un'uscita Modbus leggiamo direttamente quello; altrimenti mettiamo sonde nostre nei pozzetti delle vasche. Non comandiamo l'impianto: lo sorvegliamo."),
-    ("Funziona in cantina interrata?", "Sì. Il gateway sta dove arriva il segnale mobile, anche a qualche decina di metri, e i sensori arrivano via cavo o via radio."),
-    ("Quando conviene installarlo?", "Prima della vendemmia: in estate si installa e si prova, a settembre e ottobre lavora quando serve davvero."),
-    ("Quante vasche si possono collegare?", "Da poche a qualche centinaio: ogni gateway regge decine di sonde, e per cantine grandi se ne mettono più di uno. Nel portale le vedi tutte insieme, divise per locale."),
-    ("Le sonde vanno bene per il vino?", "Si montano nel pozzetto portasonda della vasca, senza contatto con il vino. Dove il pozzetto manca, si valuta con il tuo installatore di vasche la soluzione più adatta."),
-    ("Ogni quanto misura?", "Ogni minuto. In fermentazione vedi la curva quasi in tempo reale, e l'allarme parte dopo il ritardo che imposti tu per evitare falsi allarmi."),
-    ("Chi riceve gli allarmi?", "L'enologo, il cantiniere di turno e chi indichi tu, con orari diversi per giorno, notte e festivi. Se nessuno conferma, l'avviso passa al responsabile."),
-    ("Va bene per una cantina sociale con più sedi?", "Sì. Ogni sede ha il suo gateway e nel portale vedi tutte le cantine insieme, con accessi diversi per enologi e responsabili di sede."),
-    ("C'è un vincolo di durata?", "No. Puoi disdire con una comunicazione scritta; gli apparati in noleggio tornano a noi."),
-    ("Ci sono contributi?", "Le cantine possono rientrare negli aiuti per gli investimenti del settore vino, quando il monitoraggio fa parte di un investimento in impianti o strutture. In Trentino è l'<a href=\"https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026\" rel=\"noopener\" target=\"_blank\">intervento settoriale Vino Investimenti</a> della Provincia. Ti diamo preventivo e documentazione tecnica per la domanda; la pratica la segue il tuo consulente."),
+    ("Sostituite il nostro impianto o i nostri sensori?", "No. Impianti di fermentazione, sonde in vasca e gestionale restano quelli che hai, con i loro fornitori. Noi portiamo la connessione sicura che li fa funzionare da remoto."),
+    ("I nostri dati passano dal vostro cloud?", "No. Non raccogliamo e non conserviamo i dati dei tuoi impianti: li portiamo, cifrati e su una rete privata, fino a dove decidi tu, il server dell'ufficio, il gestionale o il portale del fornitore dell'impianto."),
+    ("Cosa succede se cade la linea principale?", "Il router passa da solo sulla linea mobile di riserva, con due SIM di operatori diversi. Gli allarmi degli impianti continuano ad arrivare. Se una linea cade lo vediamo anche noi e interveniamo."),
+    ("Il fornitore dell'impianto può collegarsi per l'assistenza?", "Sì, solo quando lo autorizzi tu, con un accesso dedicato e registrato. Niente porte aperte su internet e niente programmi di accesso remoto lasciati sempre attivi."),
+    ("Arriva il segnale fino in barricaia e in cantina interrata?", "Lo verifichiamo al sopralluogo. Di solito si porta la rete con un cavo o con punti di accesso dedicati agli impianti, separati da quelli degli ospiti."),
+    ("Potete anche misurare la temperatura dove non c'è niente?", "Sì. Dove mancano sistemi di controllo, per esempio in barricaia, nei magazzini o in una piccola cantina, aggiungiamo i nostri sensori con allarmi sul telefono."),
+    ("Quanto costa?", "Dipende dalle linee che servono, da quanta rete portare in cantina e da quanti impianti collegare. Il sopralluogo è gratuito; poi ti mandiamo un'offerta con canone mensile e installazione, senza vincolo di durata."),
+    ("Ci sono contributi?", "Una rete per gli impianti può far parte di un investimento in impianti o strutture di cantina. In Trentino c'è l'<a href=\"https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026\" rel=\"noopener\" target=\"_blank\">intervento settoriale Vino Investimenti</a> della Provincia. Ti diamo preventivo e documentazione tecnica; la pratica la segue il tuo consulente."),
 ]
 cant = (
-    hero("SETTORI · CANTINE", "La fermentazione sotto controllo,", "anche alle tre di notte.",
-         "Sonde nelle vasche, sensori in barricaia e in cantina, allarmi sul telefono se una vasca si scalda o il freddo si ferma. Per cantine e cantine sociali, su progetto.",
+    hero("SETTORI · CANTINE", "La rete che tiene collegati", "i tuoi impianti, dalla vasca all'ufficio.",
+         "Controllo della fermentazione, sonde in vasca, gestionale e allarmi funzionano solo se la connessione regge. Noi portiamo una rete sicura e sempre accesa fino in cantina, senza toccare i tuoi impianti e senza passare dal nostro cloud.",
          cta_label="Chiedi un sopralluogo &gt;")
-    + sec(ov("IL PROBLEMA") + h2("In vendemmia una vasca che si scalda di notte rovina una massa di vino.")
-          + p("Durante la fermentazione la temperatura sale da sola e l'impianto di freddo lavora senza sosta. Se si blocca un gruppo frigo o una valvola, la mattina il danno è fatto. Il resto dell'anno contano umidità e temperatura di barricaia, cantina di affinamento e cataste.")
-          + cards([("Notti di vendemmia", "Le ore più a rischio sono quelle in cui in cantina non c'è nessuno."),
-                   ("Tante vasche, pochi occhi", "Decine di vasche da controllare a mano, più volte al giorno."),
-                   ("Affinamento", "Barricaia e cataste vogliono temperatura e umidità stabili per mesi."),
-                   ("Tracciabilità", "La storia di ogni vasca serve al lotto e al cliente.")]), alt=True)
-    + sec(ov("COSA MISURIAMO") + h2("Vasche, locali e impianti.")
-          + steps([("Temperatura delle vasche", "Sonde a immersione nel pozzetto di ogni vasca in fermentazione o in stoccaggio, oppure lettura del tuo impianto di termoregolazione se ha un'uscita Modbus."),
-                   ("Barricaia e cantine", f"Sensori di temperatura e umidità ({EYE}) negli ambienti di affinamento, nelle cataste e in magazzino."),
-                   ("Impianto di freddo", "Allarme se un gruppo frigo si ferma o se la temperatura dell'acqua glicolata sale."),
-                   ("Porte e accessi", "Apertura di locali e magazzini, se serve.")])
-          + schema_svg([("Sonde e sensori", "vasche e locali"), ("Gateway", f"RUT956, due linee"), ("Nostro server", "dati in Italia"), ("Enologo", "allarmi e curve")]))
-    + sec(ov("COSA VEDI") + h2("La curva di ogni vasca, dall'inizio alla fine.")
-          + cards([("Curva di fermentazione", "Temperatura di ogni vasca minuto per minuto, con le soglie impostate dall'enologo."),
-                   ("Allarmi di giorno e di notte", "Notifica ed email a chi è di turno in vendemmia."),
-                   ("Storico per lotto", "La storia della vasca da allegare alla tracciabilità del vino."),
-                   ("Ambienti", "Temperatura e umidità di barricaia e cantine nel tempo.")]), alt=True)
-    + sec(ov("UNA NOTTE DI VENDEMMIA") + h2("Le 2:10 di un martedì di settembre.")
-          + steps([("01:50 · il gruppo frigo va in blocco", "Una valvola si chiude e l'acqua glicolata smette di raffreddare le vasche del reparto B. In cantina non c'è nessuno."),
-                   ("02:05 · la vasca 14 supera la soglia", "La sonda misura al minuto: la fermentazione spinge la temperatura oltre il limite che ha impostato l'enologo."),
-                   ("02:06 · arriva l'allarme", "Notifica ed email al cantiniere reperibile, con la curva della vasca e l'avviso di impianto fermo."),
-                   ("02:40 · si interviene", "Il cantiniere riavvia il gruppo frigo e annota nel portale cosa ha fatto. La nota resta nello storico della vasca."),
-                   ("07:30 · riepilogo del mattino", "L'enologo trova nella mail il riassunto della notte: quali vasche, per quanto tempo, chi è intervenuto. Il vino è salvo.")]), alt=True)
-    + sec(ov("PER CANTINE E CANTINE SOCIALI") + h2("Una vista sola su tutte le vasche.")
-          + p("Una cantina sociale ha spesso più sedi, decine di vasche e turni diversi in vendemmia. Nel portale ogni sede ha i suoi locali e le sue vasche, ognuna con le soglie decise dall'enologo, e i responsabili vedono solo quello che serve loro.")
-          + cards([("Più sedi", "Tutte le cantine in un'unica vista, con gli allarmi di ognuna."),
-                   ("Ruoli diversi", "Enologo, cantiniere, responsabile di sede: ognuno con i suoi accessi."),
-                   ("Fuori dalla rete aziendale", "Il gateway ha linee proprie e non tocca la rete degli uffici e degli impianti."),
-                   ("Dati tuoi", "Storico scaricabile in ogni momento, su server in Italia.")]))
-    + sec(ov("COME LAVORIAMO") + h2("Sopralluogo, prova, vendemmia.")
-          + steps([("Sopralluogo gratuito", "Vediamo vasche, impianti, dove arriva il segnale e cosa c'è già da leggere."),
-                   ("Offerta", "Canone mensile e installazione, con l'elenco preciso di sonde e sensori."),
-                   ("Installazione in estate", "Montiamo e proviamo prima della vendemmia."),
-                   ("Vendemmia sorvegliata", "A settembre e ottobre il sistema lavora; noi sorvegliamo sonde, gateway e linee.")])
-          + p(f"Gateway {RUT956} con porta RS485 per le sonde Modbus e due linee Alps IoT di operatori diversi, dentro la nostra rete privata. Prezzo su progetto, IVA esclusa, senza vincolo di durata."))
+    + sec(ov("IL PROBLEMA") + h2("Gli impianti sono moderni. La connessione spesso no.")
+          + p("Molte cantine hanno già sistemi di controllo della fermentazione, sonde in vasca che mandano i dati in tempo reale e un gestionale collegato agli impianti. Ma la cantina è in campagna, la linea è debole, il Wi-Fi non arriva in barricaia e il fornitore entra da remoto con programmi lasciati sempre accesi. Quando la linea cade di notte in vendemmia, gli allarmi non arrivano a nessuno.")
+          + cards([("Linea unica e debole", "Se cade, impianti, allarmi e gestionale restano isolati."),
+                   ("Segnale che non arriva", "Barricaia, cantine interrate e locali tecnici sono schermati."),
+                   ("Accessi remoti aperti", "Programmi di assistenza sempre attivi e porte aperte sono la prima via d'ingresso per un attacco."),
+                   ("Rete mescolata", "Impianti, uffici e Wi-Fi degli ospiti sulla stessa rete.")]), alt=True)
+    + sec(ov("COSA FACCIAMO") + h2("Solo la connessione, fatta bene.")
+          + p("Non vendiamo impianti né sonde per il vino e non sostituiamo i tuoi fornitori. Facciamo il pezzo che nessuno di loro fa: la rete sicura su cui viaggiano i loro dati.")
+          + steps([("Due linee, sempre accese", "Linea principale più linea mobile di riserva con due SIM di operatori diversi. Se una cade, il router passa da solo sull'altra."),
+                   ("Rete separata per gli impianti", "Impianti di cantina, uffici e Wi-Fi degli ospiti su reti separate: un problema su una non tocca le altre."),
+                   ("Dati dritti a destinazione", "I dati degli impianti viaggiano cifrati su una rete privata fino a dove decidi tu: server dell'ufficio, gestionale o portale del fornitore. Non passano dal nostro cloud e non li conserviamo."),
+                   ("Accesso per l'assistenza, solo su richiesta", "Il fornitore dell'impianto entra quando lo autorizzi tu, con un accesso dedicato e registrato. Nessuna porta aperta su internet."),
+                   ("Sorveglianza", "Il nostro centro di controllo vede linee e router ogni giorno e ti avvisa se qualcosa non va, prima che te ne accorga dagli impianti.")])
+          + schema_svg([("Impianti", "vasche, freddo, sonde"), ("Router sicuro", "due linee, rete separata"), ("Rete privata", "cifrata, senza cloud"), ("Destinazione", "ufficio, gestionale, fornitore")]))
+    + sec(ov("CON CHI FUNZIONA") + h2("Con gli impianti che hai già.")
+          + p("Sistemi di controllo della fermentazione, sonde in vasca collegate a una centralina, gestionali di cantina collegati agli impianti, gruppi frigo con telecontrollo: se hanno bisogno di internet o di una rete, li colleghiamo noi. Lavoriamo insieme al tuo installatore e al tuo fornitore dell'impianto.")
+          + cards([("Controllo fermentazione", "Il sistema di supervisione raggiungibile da remoto e i suoi allarmi sul telefono."),
+                   ("Sonde in vasca", "La centralina delle sonde sempre collegata, anche se la linea principale cade."),
+                   ("Gestionale di cantina", "Il collegamento tra impianti e gestionale per tracciabilità e requisiti 4.0."),
+                   ("Enoturismo", "Wi-Fi per gli ospiti, pagamenti e telecamere, separati dalla rete degli impianti.")]), alt=True)
+    + sec(ov("DOVE MANCA TUTTO") + h2("Sensori nostri, solo dove servono.")
+          + p(f"In barricaia, nei magazzini o in una piccola cantina senza sistemi di controllo possiamo aggiungere i nostri sensori di temperatura e umidità ({EYE}) con allarmi sul telefono, sulla stessa connessione. È un'aggiunta, non l'obbligo.")
+          + p(f"Router {RUT956} o {RUTX11} gestiti da noi, linee Alps IoT di operatori diversi, rete privata. Prezzo su progetto, IVA esclusa, senza vincolo di durata."))
+    + sec(ov("COME LAVORIAMO") + h2("Sopralluogo, rete, vendemmia.")
+          + steps([("Sopralluogo gratuito", "Vediamo linee, segnale, impianti da collegare e chi li segue."),
+                   ("Progetto e offerta", "Linee, router, rete in cantina e accessi per i fornitori, con canone mensile e installazione."),
+                   ("Installazione prima della vendemmia", "Lavoriamo con il tuo installatore e i fornitori degli impianti, senza fermare la cantina."),
+                   ("Rete sorvegliata", "Da quel momento linee e router li controlliamo noi, anche di notte in vendemmia.")]), alt=True)
     + closing(cant_qs, "Chiedi un sopralluogo &gt;")
 )
-page("cantine", "Monitoraggio temperatura vasche e cantine per il vino · AlpStore",
-     "Sonde nelle vasche di fermentazione, sensori in barricaia, allarmi sul telefono e storico per lotto. Monitoraggio per cantine e cantine sociali in Trentino-Alto Adige.", cant, cant_qs)
+page("cantine", "Connettività sicura per cantine e impianti di vinificazione · AlpStore",
+     "Rete sicura e sempre accesa per gli impianti di cantina: doppia linea con backup mobile, rete separata, dati cifrati senza cloud intermedio, accessi controllati per i fornitori. In Trentino-Alto Adige.", cant, cant_qs)
 
 # ---------------------------------------------------------------- INDUSTRIA
 def lk(t, u): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
