@@ -221,7 +221,7 @@ cant_qs = [
     ("Ho già un impianto di termoregolazione. Serve cambiarlo?", "No. Se il tuo impianto ha un'uscita Modbus leggiamo direttamente quello; altrimenti mettiamo sonde nostre nei pozzetti delle vasche. Non comandiamo l'impianto: lo sorvegliamo."),
     ("Funziona in cantina interrata?", "Sì. Il gateway sta dove arriva il segnale mobile, anche a qualche decina di metri, e i sensori arrivano via cavo o via radio."),
     ("Quando conviene installarlo?", "Prima della vendemmia: in estate si installa e si prova, a settembre e ottobre lavora quando serve davvero."),
-    ("Ci sono contributi?", "Le cantine possono rientrare negli aiuti per gli investimenti del settore vino, quando il monitoraggio fa parte di un investimento in impianti o strutture. Ti diamo preventivo e documentazione tecnica per la domanda; la pratica la segue il tuo consulente."),
+    ("Ci sono contributi?", "Le cantine possono rientrare negli aiuti per gli investimenti del settore vino, quando il monitoraggio fa parte di un investimento in impianti o strutture. In Trentino è l'<a href=\"https://www.provincia.tn.it/Servizi/Intervento-settoriale-Vino-Investimenti-W002-campagna-2025-2026\" rel=\"noopener\" target=\"_blank\">intervento settoriale Vino Investimenti</a> della Provincia. Ti diamo preventivo e documentazione tecnica per la domanda; la pratica la segue il tuo consulente."),
 ]
 cant = (
     hero("SETTORI · CANTINE", "La fermentazione sotto controllo,", "anche alle tre di notte.",
@@ -256,6 +256,26 @@ page("cantine", "Monitoraggio temperatura vasche e cantine per il vino · AlpSto
      "Sonde nelle vasche di fermentazione, sensori in barricaia, allarmi sul telefono e storico per lotto. Monitoraggio per cantine e cantine sociali in Trentino-Alto Adige.", cant, cant_qs)
 
 # ---------------------------------------------------------------- INDUSTRIA
+def lk(t, u): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
+INCENTIVI = sec(
+    ov("CONTRIBUTI E INCENTIVI") + h2("Un progetto 4.0 può costare meno di quanto pensi.")
+    + p("La raccolta automatica dei dati di macchine e impianti è proprio l'«interconnessione» che chiedono gli incentivi per i beni 4.0. Qui sotto le misure in vigore o ricorrenti, con i link alle fonti ufficiali. Se e quanto spettano lo decide il tuo commercialista o consulente: noi ti diamo preventivo, schede tecniche e una descrizione del progetto pronta da allegare.")
+    + table(["Misura", "Per chi", "Cosa prevede", "Dove informarsi"],
+            [["Iperammortamento 2026–2028 (nazionale)", "Imprese in tutta Italia",
+              "Maggiorazione del costo dei beni 4.0 interconnessi ai fini degli ammortamenti, per investimenti dal 1° gennaio 2026 al 30 settembre 2028; sostituisce i crediti d'imposta 4.0 e 5.0. Vantaggio fiscale solo se c'è un reddito imponibile.",
+              lk("Decreto attuativo (MIMIT)", "https://www.mimit.gov.it/it/normativa/decreti-interministeriali/decreto-intermimisteriale-7-maggio-2026-modalita-attuative-delliperammortamento-2026") + "<br>" + lk("Guida Assolombarda", "https://www.assolombarda.it/servizi/fisco/guida-agevolazioni-fiscali/sezioni/transizione-5.0/iperammortamento/lagevolazione")],
+             ["Crescita Trentino 2026 (Provincia di Trento)", "Imprese con sede in Trentino",
+              "Contributo annuale per investimenti fissi, transizione energetica e altre misure, fino a 300.000 € di spesa per domanda (regime de minimis). Domande aperte dal 15 settembre 2026.",
+              lk("Provincia autonoma di Trento", "https://www.provincia.tn.it/Servizi/Aiuto-annuale-Crescita-Trentino-L.p.-6-2023")],
+             ["Bando ESG, energia e digitale (Camera di Commercio di Trento)", "Micro e PMI trentine",
+              "70% di consulenza e formazione su digitale ed energia, fino a 9.000 €; hardware e software entro il 30% della spesa. Edizione 2026 chiusa a maggio, si attende la prossima.",
+              lk("Camera di Commercio di Trento", "https://tn.camcom.it/sites/default/files/uploads/documents/ImpresaDigitale/Bandi/Scheda_sintetica%20Bando%20ESG%2C%20ENERGIA%20E%20DIGITALE%202026.pdf")],
+             ["Voucher digitalizzazione I4.0 (Camera di Commercio di Bolzano)", "Micro e PMI altoatesine",
+              "Fino al 40% delle spese per consulenza e tecnologie 4.0, tra cui Internet delle cose e monitoraggio dei dati energetici; contributo massimo 10.000 €, spesa minima 3.000 €. Ultima edizione 2025: verificare la nuova.",
+              lk("Camera di Commercio di Bolzano", "https://www.bz.camcom.it/sites/default/files/uploaded_files/Altri_servizi/Amministrazione_trasparente/Ausschreibung_Bando%20Voucher%20PID%202025.pdf")]])
+    + '<p style="color:#8c8c8c;font-size:13px;margin:14px 0 0;max-width:820px;">Informazioni verificate il 29/11/2026 sulle fonti indicate. Bandi e scadenze cambiano: controlla sempre la pagina ufficiale prima di investire. KonnectAlps non presenta domande di contributo per conto dei clienti.</p>',
+    alt=True)
+
 ind_qs = [
     ("Quanto costa?", "Dipende da quanti contatori, macchine e sensori vuoi collegare. Il sopralluogo è gratuito; poi ti mandiamo un'offerta con installazione e canone mensile."),
     ("Dovete collegarvi alla nostra rete o ai PLC?", "No. Il gateway usa le sue linee mobili e legge contatori e contatti con cavi propri. Non entra nella rete aziendale e non comanda le macchine: le osserva."),
@@ -285,6 +305,7 @@ ind = (
                    ("Installazione", "Lavoriamo sui quadri con il tuo elettricista, senza fermare la produzione dove possibile."),
                    ("Report e allarmi", "Dal primo giorno nel portale; ogni mese il report dei consumi.")])
           + p("Prezzo su progetto, IVA esclusa, senza vincolo di durata."))
+    + INCENTIVI
     + closing(ind_qs, "Chiedi un sopralluogo &gt;")
 )
 page("industria", "Monitoraggio consumi energetici e stato macchine · AlpStore",
