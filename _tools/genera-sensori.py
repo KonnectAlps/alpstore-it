@@ -20,7 +20,7 @@ RUT956 = '<a href="https://teltonika-networks.com/products/routers/rut956" rel="
 
 SETTORI = [("energia", "Energia e impianti"), ("freddo", "Celle frigo e alimentare"), ("farmacie", "Farmacie"),
            ("cantine", "Cantine"), ("industria", "Industria: energia e macchine"), ("cantieri", "Cantieri"),
-           ("flotte", "Flotte e mezzi"), ("hotel", "Hotel e strutture ricettive"), ("negozi", "Negozi e punti vendita")]
+           ("flotte", "Flotte e mezzi"), ("hotel", "Hotel e strutture ricettive"), ("negozi", "Negozi e punti vendita"), ("telecamere", "Telecamere intelligenti")]
 ALTRI = '<p style="margin:28px 0 0;color:#8c8c8c;">Altri settori: ' + " · ".join(
     f'<a href="/settori/{s}/">{n}</a>' for s, n in SETTORI) + "</p>"
 
@@ -347,6 +347,54 @@ ind = (
 page("industria", "Monitoraggio consumi energetici e stato macchine · AlpStore",
      "Contatori di energia, stato delle macchine e sensori ambientali con un gateway a due linee mobili, fuori dalla rete aziendale. Per aziende e industria, su progetto.", ind, ind_qs)
 print("ok")
+
+
+# ---------------------------------------------------------------- TELECAMERE
+UNIFI = lk("telecamere UniFi con funzioni AI", "https://ui.com/physical-security/special-devices/ai-enhancements")
+tele_qs = [
+    ("Le immagini vanno nel cloud?", "No. Video, registrazioni e conteggi restano in azienda, sul videoregistratore e sul nostro piccolo server installato da te. Fuori escono solo i numeri e gli avvisi che decidi tu, attraverso un collegamento cifrato."),
+    ("Il conteggio è preciso?", "Dipende da luce, inquadratura e da quanto gli animali o le persone si sovrappongono. Per questo partiamo sempre da una prova sul posto: confrontiamo il conteggio della telecamera con il tuo e ti diciamo con onestà quanto è affidabile prima di andare avanti."),
+    ("Posso mettere telecamere dove lavorano i dipendenti?", "Sì, ma con le regole giuste. Le telecamere che possono riprendere i lavoratori richiedono un accordo sindacale o l'autorizzazione dell'Ispettorato del lavoro (articolo 4 dello Statuto dei lavoratori), oltre a cartelli e informativa privacy. Le usiamo per sicurezza, processi e beni, non per controllare le persone, e ti aiutiamo a impostarle in questo modo."),
+    ("Funziona in una stalla o in un alpeggio senza fibra?", "Sì. Colleghiamo telecamere e sensori con un router a due linee mobili; dove non c'è corrente si valuta un impianto con pannello solare e batteria. È il nostro lavoro di tutti i giorni: portare la connessione dove gli altri non arrivano."),
+    ("Che telecamere usate?", f"Usiamo {UNIFI}, che riconoscono persone, veicoli e animali, con videoregistratore in sede. Il conteggio e le regole su misura sono un nostro lavoro sui flussi video, fatto in locale."),
+    ("Si collega ai sensori di temperatura e agli altri allarmi?", "Sì. Telecamere, sensori di temperatura, consumi e porte finiscono in un unico portale: per esempio, se la cella frigo si scalda vedi anche la porta rimasta aperta."),
+    ("Quanto costa?", "Dipende dal numero di telecamere, dal luogo e da cosa vuoi contare o controllare. Facciamo un sopralluogo e ti diamo un preventivo, a noleggio o in acquisto."),
+]
+tele = (
+    hero("TELECAMERE INTELLIGENTI", "Telecamere che lavorano,", "non solo che registrano.",
+         "Contare gli animali che rientrano in stalla, le persone che entrano in negozio, i mezzi che escono dal cantiere. Telecamere con intelligenza artificiale usata per il lavoro: contare, controllare, avvisare. Con i dati che restano in azienda.",
+         cta_label="Chiedi un sopralluogo &gt;")
+    + sec(ov("PERCHÉ") + h2("L'intelligenza artificiale serve a questo.")
+          + p("Una telecamera tradizionale registra e basta: qualcuno deve guardare le immagini. Una telecamera con l'AI riconosce cosa succede e lo trasforma in un numero o in un avviso: quanti capi sono rientrati, quante persone in coda alla cassa, un mezzo in una zona vietata, un furgone in cantiere di notte.")
+          + p("Noi aggiungiamo quello che di solito manca: la connessione sicura anche dove non c'è la fibra, l'elaborazione in locale senza mandare i video nel cloud e un unico portale con telecamere e sensori insieme."), alt=True)
+    + sec(ov("STALLE E ALLEVAMENTI") + h2("Sai quanti capi ci sono, senza contarli a mano.")
+          + cards([("Conteggio dei capi", "La telecamera sul passaggio conta gli animali che entrano ed escono e la sera ti dice se manca qualcuno."),
+                   ("Ambiente della stalla", "Temperatura e umidità con i sensori, con avvisi se si esce dai valori."),
+                   ("Allarmi notturni", "Movimenti fuori orario, persone o veicoli dove non devono esserci: ricevi un avviso con l'immagine."),
+                   ("Alpeggi e malghe", "Telecamere e sensori anche in quota, collegati in 4G/5G con due operatori; dove serve, con pannello solare e batteria.")]))
+    + sec(ov("ALTRI USI") + h2("Lo stesso sistema, per lavori diversi.")
+          + cards([("Negozi e supermercati", "Ingressi per fascia oraria, code alle casse, e nello stesso portale le temperature di celle e banchi."),
+                   ("Cantieri", "Mezzi e persone che entrano ed escono, presenze fuori orario, protezione del materiale."),
+                   ("Magazzini e industria", "Muletti in zone vietate, porte e portoni lasciati aperti, insieme ai consumi delle macchine."),
+                   ("Hotel, camping e parcheggi", "Posti liberi, accessi dei veicoli, aree comuni sotto controllo.")]), alt=True)
+    + sec(ov("COME FUNZIONA") + h2("Dal sopralluogo ai numeri.")
+          + schema_svg([("Telecamere", "con AI a bordo"), ("Elaborazione", "in sede, senza cloud"), ("Connessione", "cifrata, 2 operatori"), ("Portale", "numeri e avvisi")])
+          + steps([("Sopralluogo", "Guardiamo cosa vuoi contare o controllare, la luce, i punti di passaggio e la connessione disponibile."),
+                   ("Prova sul posto", "Montiamo una telecamera e confrontiamo i suoi conteggi con i tuoi, per sapere quanto sono affidabili."),
+                   ("Installazione", "Telecamere, videoregistratore, rete e connessione, tutto configurato da noi."),
+                   ("Regole e avvisi", "Decidi tu cosa contare, quando avvisare e chi riceve gli avvisi."),
+                   ("Assistenza", "Monitoriamo apparati e connessione e interveniamo se qualcosa smette di funzionare.")]))
+    + sec(ov("SICUREZZA E PRIVACY") + h2("Immagini in azienda, regole rispettate.")
+          + cards([("Niente video nel cloud", "Le registrazioni restano sul videoregistratore in sede; fuori escono solo numeri e avvisi."),
+                   ("Rete separata", "Le telecamere stanno su una rete separata da quella dei computer, protetta dal nostro router."),
+                   ("Accessi controllati", "Ogni utente vede solo ciò che gli serve, con accesso cifrato."),
+                   ("Regole per i lavoratori", "Dove le telecamere possono riprendere i dipendenti servono accordo sindacale o autorizzazione dell'Ispettorato: lo impostiamo con te dall'inizio.")]), alt=True)
+    + incentivi()
+    + closing(tele_qs, "Chiedi un sopralluogo &gt;")
+)
+page("telecamere", "Telecamere intelligenti con AI per contare bestiame, persone e mezzi · AlpStore",
+     "Telecamere con intelligenza artificiale per il lavoro: conteggio del bestiame in stalla e in alpeggio, ingressi nei negozi, mezzi in cantiere. Dati in azienda, connessione 4G/5G sicura, in Trentino e Alto Adige.", tele, tele_qs)
+print("ok tele")
 
 
 # ---------------------------------------------------------------- CONTRIBUTI
