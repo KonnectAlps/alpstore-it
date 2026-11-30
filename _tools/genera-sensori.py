@@ -390,7 +390,7 @@ tele = (
                    ("Accessi controllati", "Ogni utente vede solo ciò che gli serve, con accesso cifrato."),
                    ("Regole per i lavoratori", "Dove le telecamere possono riprendere i dipendenti servono accordo sindacale o autorizzazione dell'Ispettorato: lo impostiamo con te dall'inizio.")]), alt=True)
     + sec(ov("CONTRIBUTI E INCENTIVI") + h2("Incentivi: cosa può rientrare.")
-          + p("Le telecamere UniFi sono prodotte in Asia, quindi non rientrano nell'iperammortamento nazionale, che dal 2026 richiede beni di origine europea. Router e sensori Teltonika invece sono prodotti nell'Unione europea. Per un progetto completo di digitalizzazione si possono valutare anche i voucher delle Camere di Commercio di Trento e di Bolzano: le regole cambiano da bando a bando, quindi la conferma va sempre chiesta al tuo commercialista.")
+          + p("Le telecamere UniFi sono prodotte soprattutto in Vietnam e in Cina, quindi di norma non rientrano nell'iperammortamento nazionale, che dal 2026 richiede beni prodotti nell'Unione europea o nello Spazio economico europeo (fa fede l'etichetta di ogni apparato). Router e sensori Teltonika invece sono prodotti nell'Unione europea. Per un progetto completo di digitalizzazione si possono valutare anche i voucher delle Camere di Commercio di Trento e di Bolzano: le regole cambiano da bando a bando, quindi la conferma va sempre chiesta al tuo commercialista.")
           + f'<div style="margin-top:8px;"><a href="/contributi/" style="{CTA2}">Contributi e incentivi &gt;</a></div>', alt=True)
     + closing(tele_qs, "Chiedi un sopralluogo &gt;")
 )
