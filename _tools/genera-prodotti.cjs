@@ -17,6 +17,14 @@ const CATS = Object.fromEntries(pick('CATS'));
 // Vendita solo ad aziende e PA: nessun reso (Ezio, 16/11/2026). Le spese di spedizione dipendono dall'ordine: niente tariffa fissa nei dati.
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'IT', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' };
 const BRAND = { UNIFI: 'UniFi', TELTONIKA: 'Teltonika', MIKROTIK: 'MikroTik', ZTE: 'ZTE', 'GL.INET': 'GL.iNet' };
+const fitDesc = (s, suffix, max = 155) => {
+  if ((s + suffix).length <= max) return s + suffix;
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  if (end > max * 0.6) return cut.slice(0, end + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (p) => `${BRAND[p.brand] || p.brand} ${p.n}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const img = (u, w) => (u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : u);
@@ -33,7 +41,8 @@ function page(p) {
   const name = `${brand} ${p.n}`;
   const url = `https://alpstore.it/prodotti/${slug(p)}/`;
   const title = `${name}${p.price ? ' · prezzo' : ''} · AlpStore`;
-  const desc = `${name}: ${p.d} Arriva configurato e monitorato da KonnectAlps.`.slice(0, 300);
+  // Google taglia le descrizioni oltre ~155 caratteri (04/12/2026): si accorcia a fine frase o a parola intera.
+  const desc = fitDesc(`${name}: ${p.d}`, ' Arriva configurato e monitorato da KonnectAlps.');
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
