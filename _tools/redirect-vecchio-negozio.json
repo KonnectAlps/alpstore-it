@@ -1,0 +1,23 @@
+{
+  "_nota": "Indirizzi del vecchio negozio (www.alpstore.it/product, /shop) ancora noti a Google. Solo quelli con una pagina nuova equivalente ricevono il reindirizzamento; gli altri restano 404 (prodotti non più venduti da AlpStore: fibre, eSIM viaggio, carrello, login). Genera: node _tools/genera-redirect.cjs",
+  "product/35584092/gl.inet-gl-x3000-spitz-ax-gateway-router-4g-5g-wi-fi-6-": "/prodotti/gl-inet-spitz-ax-gl-x3000/",
+  "product/35584092/gl-inet-gl-x3000-spitz-ax-gateway-router-4g-5g-wi-fi-6-": "/prodotti/gl-inet-spitz-ax-gl-x3000/",
+  "product/35586748/gl.inet-gl-x2000-routert-spiz-plus-wi-fi-6-4g-lte-cat-12": "/prodotti/gl-inet-spitz-ax-gl-x3000/",
+  "product/35583037/gl.inet-flint-2-gl-mt6000-wi-fi-6-ad-alte-prestazioni": "/prodotti/gl-inet-flint-2-gl-mt6000/",
+  "product/35582979/gl.inet-flint-3-gl-be9300-wi-fi-7-alte-presatazioni": "/prodotti/gl-inet-flint-3-gl-be9300/",
+  "product/35586851/gl.inet-gl-mt3000-beryl-ax-router-da-viaggio-wi-fi-6-ax3000-tascabile": "/prodotti/gl-inet-beryl-ax-gl-mt3000/",
+  "shop/brand/35582113/gl.inet": "/prodotti/",
+  "shop/complex/category/35582162/brand/35582113": "/prodotti/",
+  "product/39810399/sim-alps-5g-illimitata-denat": "/5g/",
+  "product/35602161/sim-alps-5g-illimitata-denat": "/5g/",
+  "product/39810403/sim-alps-5g-": "/5g/",
+  "shop/category/35602159/sim-": "/5g/",
+  "shop/tags/sim-dent": "/5g/",
+  "shop/tags/5g": "/5g/",
+  "product/39808230/fibra-alps-static-fino-a-1gbps": "/ip-statico/",
+  "shop/tags/balancing": "/sd-wan/",
+  "shop/tags/internet-sicuro": "/sicurezza/",
+  "shop/category/39808772/soluzioni": "/settori/",
+  "page/page-privacy": "/privacy/",
+  "page/cookies-law": "/privacy/"
+}
