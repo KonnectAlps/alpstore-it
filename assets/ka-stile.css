@@ -550,3 +550,4 @@
 .ks figure.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .ks figure.gal.pr img{object-fit:contain;padding:10%;background:#f3f3ee}
 .ks figure.gal figcaption{padding:14px 18px;font-size:14px;color:#a5aaa6}
+.ks .allarga img[src*="installazione-telecamera"],.ks .succ img[src*="installazione-telecamera"]{object-position:50% 62%}
