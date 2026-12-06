@@ -124,3 +124,32 @@
   }, { threshold: .6 });
   el.forEach(function (e) { io.observe(e); });
 })();
+// Foto della home che cambiano: una casella alla volta, in dissolvenza, solo se la sezione è sullo schermo.
+(function () {
+  var ul = document.querySelector('.ks .eroe[data-giro]');
+  if (!ul || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var pool = JSON.parse(ul.querySelector('script').textContent), li = ul.querySelectorAll('li'), k = 0, visibile = false;
+  var mostrati = function () { return [].map.call(li, function (l) { return l.querySelector('img').getAttribute('src'); }); };
+  new IntersectionObserver(function (v) { visibile = v[0].isIntersecting; }).observe(ul);
+  setInterval(function () {
+    if (!visibile || document.hidden) return;
+    var ora = mostrati(), cand = pool.filter(function (p) { return ora.indexOf(p.i) < 0; });
+    if (!cand.length) return;
+    var p = cand[Math.floor(Math.random() * cand.length)], l = li[k], img = l.querySelector('img');
+    k = (k + 1) % li.length;
+    var pre = new Image();
+    pre.onload = function () {
+      img.style.transition = 'opacity .5s'; img.style.opacity = 0;
+      setTimeout(function () {
+        img.src = p.i; img.alt = p.n;
+        l.querySelector('.did').textContent = p.n;
+        l.querySelector('a.copri').href = '/prodotti/' + p.u + '/'; l.querySelector('a.copri').setAttribute('aria-label', p.n);
+        var b = l.querySelector('.bollo');
+        if (p.ai && !b) { b = document.createElement('span'); b.className = 'bollo'; b.textContent = 'Λ AI'; l.insertBefore(b, l.children[1]); }
+        if (!p.ai && b) b.remove();
+        img.style.opacity = 1;
+      }, 500);
+    };
+    pre.src = p.i;
+  }, 2600);
+})();
