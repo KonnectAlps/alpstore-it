@@ -80,7 +80,7 @@ def palco(x):
 
 def kit(x):
     # «Il nostro armadio tipo»: gli apparati che montiamo di solito, uno sotto l'altro come in un armadio
-    r = ''.join(f'<a class="ku" href="/prodotti/{u}/" data-su="{i % 4 + 1}"><span class="un">{z[0] if z else f"{i + 1}U"}</span><img src="/img/prodotti/{u}-ritaglio.webp" alt="{e(n)}" loading="lazy"><span class="kt"><b>{n}</b><span>{d}</span></span><span class="go" aria-hidden="true">↗</span></a>' for i, (u, n, d, *z) in enumerate(x['pezzi']))
+    r = ''.join(f'<a class="ku" href="/prodotti/{u}/" data-su="{i % 4 + 1}"><span class="un">{z[0] if z else f"{i + 1}U"}</span><img src="{z[1] if len(z) > 1 else f"/img/prodotti/{u}-ritaglio.webp"}" alt="{e(n)}" loading="lazy"><span class="kt"><b>{n}</b><span>{d}</span></span><span class="go" aria-hidden="true">↗</span></a>' for i, (u, n, d, *z) in enumerate(x['pezzi']))
     return f'''<section class="sez"><div class="w"><div style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end"><div>{testa(x["chip"], x["tit"])}</div><p class="mu" data-su>{x["sotto"]}</p></div>
 <div class="kit" style="margin-top:36px"><div class="rk">{r}</div><div class="cavi" data-su="2"><img class="fc" src="/img/foto/unifi-udm-switch.webp" alt="Dream Machine Pro e switch Pro Max con i cavi Etherlighting" loading="lazy"><p><b>Cavi corti e ordinati</b><span>Etherlighting, con il connettore che si illumina insieme alla porta dello switch, oppure cavi neri da 0,25 e 0,50 m. L’armadio resta ordinato e si legge a colpo d’occhio.</span></p><a class="btn btn-m" href="/prodotti/unifi-cavi-di-rete-etherlighting/">Vedi i cavi<i aria-hidden="true">↗</i></a></div></div></div></section>'''
 

@@ -22,6 +22,11 @@ COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
 # foto della scheda nella pagina generale, se diversa da quella del caso
 CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/installazione-telecamera.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
+# foto in più nella pagina del caso (dopo «cosa abbiamo fatto»): (immagine, didascalia, prodotto ritagliato?)
+GAL = {'negozio-montagna-5g-videosorveglianza': [
+    ('/img/foto/unifi-udm-switch.webp', 'Dream Machine e switch UniFi, cavi corti e ordinati', 0),
+    ('/img/prodotti/unifi-g6-turret.webp', 'Telecamere UniFi da esterno', 1),
+    ('/img/prodotti/unifi-ai-pro.webp', 'Telecamere UniFi AI', 1)]}
 media = lambda f: (f'<video src="{f}" poster="{f[:-4]}.webp" autoplay muted loop playsinline aria-hidden="true"></video>' if f.endswith('.mp4') else f'<img src="{f}" alt="" loading="lazy">')
 
 
@@ -91,6 +96,9 @@ def caso(slug, prossimo):
             continue
         if n == 1:  # cosa abbiamo fatto: blocco colorato a righe
             out.append(G['righe']({'chip': cx, 'tit': tit, 'righe': vv, 'fin': 'Vuoi lo stesso schema?', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/'}))
+            if slug in GAL:
+                t = ''.join(f'<figure class="t gal{" pr" if c else ""}" data-su="{i % 3 + 1}"><img src="{f}" alt="{e(d)}" loading="lazy"><figcaption>{e(d)}</figcaption></figure>' for i, (f, d, c) in enumerate(GAL[slug]))
+                out.append(f'<section class="sez"><div class="w"><div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">{t}</div></div></section>')
         else:  # problema e risultato: schede numerate
             c = ''.join(f'<div class="t pad nm" data-su="{i % 3 + 1}"><span class="ic">{i + 1:02d}</span><h3 style="margin-top:14px;font-size:1.7rem">{t}</h3><p class="mu" style="margin-top:8px">{d}</p></div>' for i, (t, d) in enumerate(vv))
             out.append(f'<section class="sez"{" data-buio" if n == 2 else ""}><div class="w">{G["testa"](cx, tit)}<div class="gr" style="margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">{c}</div>{nota}</div></section>')
