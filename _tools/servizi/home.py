@@ -10,7 +10,7 @@ PAGINA = {
           (P('teltonika-rutx50'), 'teltonika-rutx50', 'Router 5G Teltonika RUTX50', 0),
           (P('unifi-g6-turret'), 'unifi-g6-turret', 'Telecamera UniFi G6 Turret', 0),
           (P('unifi-ai-pro'), 'unifi-ai-pro', 'Telecamera AI UniFi AI Pro', 1),
-          ('/img/zte-mc889-pro.jpg', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0),
+          ('/img/prodotti/zte-mc889-pro.webp', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0),
           (P('mikrotik-knot'), 'mikrotik-knot', 'Gateway IoT MikroTik KNOT', 0)],
  'giro': [(P(k), k, n, ai) for k, n, ai in [
    ('unifi-access-point-u7-pro', 'Access point UniFi U7 Pro', 0), ('teltonika-rutx50', 'Router 5G Teltonika RUTX50', 0), ('unifi-g6-turret', 'Telecamera UniFi G6 Turret', 0),
@@ -20,7 +20,7 @@ PAGINA = {
    ('unifi-access-point-u7-pro-xg-nero', 'Access point UniFi U7 Pro XG nero', 0), ('unifi-registratore-unvr', 'Registratore UniFi UNVR', 0), ('mikrotik-atl-5g-r16', 'MikroTik ATL 5G R16', 0),
    ('unifi-g4-doorbell-pro', 'Videocitofono UniFi G4 Doorbell Pro', 0), ('unifi-superlink-environmental', 'Sensore ambientale UniFi SuperLink', 0), ('teltonika-rutm30', 'Router Teltonika RUTM30', 0),
    ('unifi-access-g2-reader', 'Lettore accessi UniFi G2', 0), ('mikrotik-claire', 'MikroTik Claire', 0), ('unifi-cloud-gateway-ultra', 'UniFi Cloud Gateway Ultra', 0),
-   ('unifi-g6-instant', 'Telecamera UniFi G6 Instant', 0), ('mikrotik-tg-bt5-out', 'Localizzatore MikroTik TG-BT5', 0)]] + [('/img/zte-mc889-pro.jpg', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0)],
+   ('unifi-g6-instant', 'Telecamera UniFi G6 Instant', 0), ('mikrotik-tg-bt5-out', 'Localizzatore MikroTik TG-BT5', 0)]] + [('/img/prodotti/zte-mc889-pro.webp', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0)],
  'marq': ['Alps IoT', 'Connessione 5G', 'Videosorveglianza', 'Sensori', 'Controllo accessi', 'DNS protetto', 'Teltonika · MikroTik · UniFi · ZTE'],
  'lista': {'tit': 'Tutto quello che serve a un impianto connesso.', 'sotto': 'Gestito da noi, dalla linea all’apparato. Tu lo vedi nel portale.',
   'voci': [('Alps IoT', 'Linee per sensori, router e macchine, sul nostro APN dedicato. <a href="/iot/">La pagina IoT</a>.'),
@@ -58,7 +58,7 @@ PAGINA = {
   'term': ['<span class="c">$ controllo sede</span> <span class="g"># esempio</span>', 'apparati esposti su internet ... 0', 'DNS protetto .................. attivo', 'password e firmware ........... gestiti da noi', 'allarmi ....................... 0', '<span class="c">→ È tutto a posto.</span>']},
  'coppia': [
   {'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore con la linea in montagna', 'pos': '88% 50%', 't': 'Anche dove non arriva nessuno', 'd': 'Rifugi e strutture isolate: connessione, temperatura, allagamenti e telecamere sotto controllo.'},
-  {'img': '/img/zte-mc889-pro.jpg', 'alt': 'Router 5G ZTE MC889 Pro', 'ct': 1, 'c': '#faffa1', 't': 'Caso studio: casse sempre aperte', 'd': 'Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G. <a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'}],
+  {'img': '/img/prodotti/zte-mc889-pro.webp', 'alt': 'Router 5G ZTE MC889 Pro', 'ct': 1, 'c': '#faffa1', 't': 'Caso studio: casse sempre aperte', 'd': 'Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G. <a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'}],
  'metodo': {'chip': 'Come funziona', 'tit': 'Quattro passi, poi ci pensiamo noi.', 'passi': [
   ('1', 'Ci racconti', 'Scegli il caso d’uso, quanti mezzi o sedi, cosa vuoi vedere.'),
   ('2', 'Prepariamo', 'Connettività, router, telecamere e sensori configurati e protetti da noi.'),

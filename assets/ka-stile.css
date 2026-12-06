@@ -455,3 +455,5 @@
  .ks .palco>.bg img{filter:none;transform:scale(1.35)}
  .ks .palco>.bg::after{background:linear-gradient(180deg,rgb(0 0 0/.75),rgb(0 0 0/.35) 55%,rgb(0 0 0/.7))}
 }
+/* Foto prodotto nella cornice colorata: fondo bianco suo, senza fondersi col colore (l'antenna resta bianca) */
+.ks .coppia .cr img.ct{mix-blend-mode:normal;background:#fff}
