@@ -256,3 +256,148 @@
  .ks .conf th,.ks .conf td{padding:10px 8px!important}
  .ks .conf th:first-child,.ks .conf td:first-child{width:42%}
 }
+/* ===== Pagine servizio sul modello di konnectalps.it (Monitoraggio, VoIP, Connettività) — 06/12 =====
+   Colore della pagina in --acc (chip, blocco a righe, dettagli); il menta resta il colore dei pulsanti. */
+.ks{--acc:var(--menta)}
+.ks .chipa{display:inline-block;background:var(--acc);color:#111311;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.ks .chipa.sc{background:#111311;color:var(--acc)}
+/* seta: sfondo astratto animato in menta (al posto delle foto astratte arancioni) */
+.ks .seta{position:absolute;inset:0;overflow:hidden;background:#0d1211;z-index:0}
+.ks .seta::before,.ks .seta::after{content:"";position:absolute;inset:-40%;background:radial-gradient(40% 30% at 30% 40%,rgb(196 223 216/.55),transparent 70%),radial-gradient(35% 25% at 70% 65%,rgb(var(--seta2,255 131 54)/.35),transparent 70%),conic-gradient(from 200deg at 50% 50%,transparent,rgb(196 223 216/.25),transparent 40%);filter:blur(40px);animation:ks-seta 18s linear infinite}
+.ks .seta::after{animation-duration:26s;animation-direction:reverse;opacity:.6;mix-blend-mode:screen}
+@keyframes ks-seta{to{transform:rotate(360deg)}}
+/* fisarmonica con sfondo seta: testo sopra */
+.ks .fisa.foto-f .fi{background:none;border-color:#253230}
+.ks .fisa.foto-f .fi>*:not(.seta){position:relative;z-index:1}
+.ks .fisa.foto-f .fi .seta{opacity:.45;transition:opacity .5s}
+.ks .fisa.foto-f .fi.aperta .seta{opacity:1}
+.ks .fisa.foto-f .fi img{z-index:1}
+/* marchi che scorrono */
+.ks .loghi{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ks .loghi>div{display:flex;gap:16px;width:max-content;animation:ks-marq 40s linear infinite}
+.ks .loghi span{flex:none;width:170px;height:96px;border-radius:14px;background:#f3f3ee;color:#3c403d;display:flex;align-items:center;justify-content:center;font:700 1.35rem "Big Shoulders Display",system-ui;letter-spacing:.04em}
+/* titolo a sinistra, voci che si aprono a destra */
+.ks .lista2{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.ks .lista2 details{border-bottom:1px solid #2c2f2d;padding:18px 0}
+.ks .chiaro .lista2 details{border-color:#dcdcd5}
+.ks .lista2 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font:700 1.5rem/1.15 "Big Shoulders Display",system-ui}
+.ks .lista2 summary::-webkit-details-marker{display:none}
+.ks .lista2 summary::after{content:"+";font:400 1.6rem Roboto,system-ui;transition:transform .3s var(--ease)}
+.ks .lista2 details[open] summary::after{transform:rotate(45deg)}
+.ks .lista2 details p{margin-top:10px}
+/* palco: sfondo a tutta larghezza, pannello con tre passi a destra */
+.ks .palco{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.ks .palco>.bg{position:absolute;inset:0;z-index:-1}
+.ks .palco>.bg img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - var(--p,0)*.15));transition:opacity .6s}
+.ks .palco>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.85),rgb(0 0 0/.55) 55%,rgb(0 0 0/.35))}
+.ks .palco .w{width:100%;display:grid;gap:32px;grid-template-columns:minmax(0,1fr) 190px;align-items:center}
+.ks .passi{background:rgb(17 19 17/.9);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ks .passi button{all:unset;cursor:pointer;position:relative;height:120px;border-radius:12px;overflow:hidden;outline:2px solid transparent;transition:outline-color .25s}
+.ks .passi button img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.ks .passi button span{position:absolute;left:12px;bottom:10px;font-weight:700;font-size:15px}
+.ks .passi button[aria-pressed=true]{outline-color:#fff}.ks .passi button[aria-pressed=true] img{filter:none}
+.ks .passi button:focus-visible{outline-color:var(--menta)}
+.ks .palco .txt-p{max-width:620px}
+.ks .palco .txt-p>*{transition:opacity .35s}
+/* blocco colorato a righe */
+.ks .righe-c{border-radius:var(--r-tile);overflow:hidden;background:var(--acc);color:#111311}
+.ks .righe-c .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:clamp(1.4rem,1rem + 1.6vw,2.6rem) clamp(1.2rem,.5rem + 5vw,5rem);border-bottom:2px solid #fffffa}
+.ks .righe-c .r h3{font-size:clamp(1.5rem,1.3rem + .8vw,2.1rem)}
+.ks .righe-c .r p{font-size:15px}
+.ks .righe-c .fin{background:#111311;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(1.2rem,.5rem + 5vw,5rem)}
+/* fondo animato a grafico (barre e linea in menta) */
+.ks .grafico{position:relative;overflow:hidden;isolation:isolate;padding:var(--sez) 0}
+.ks .grafico svg.bgg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ks .grafico .bar{fill:url(#ks-gb);transform-box:fill-box;transform-origin:bottom;animation:ks-sale 3.2s var(--ease) infinite alternate}
+.ks .grafico .lin{fill:none;stroke:#c4dfd8;stroke-width:3;filter:drop-shadow(0 0 8px #c4dfd8);stroke-dasharray:2400;stroke-dashoffset:2400;animation:ks-traccia 6s linear infinite}
+.ks .grafico::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.92),rgb(0 0 0/.55) 60%,rgb(0 0 0/.3))}
+@keyframes ks-sale{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes ks-traccia{to{stroke-dashoffset:0}}
+/* giostra di numeri con frecce */
+.ks .giostra-n{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.ks .giostra-n::-webkit-scrollbar{display:none}
+.ks .gn{flex:0 0 min(86%,440px);scroll-snap-align:start;border-radius:var(--r-tile);padding:28px;min-height:480px;display:flex;flex-direction:column;color:#fff;background:var(--c)}
+.ks .gn.sc{color:#111311}
+.ks .gn .tit{font-size:1.3rem;font-weight:500}
+.ks .gn .num{font:700 clamp(5rem,4rem + 3vw,7.5rem)/1 Roboto,system-ui;margin-top:28px;letter-spacing:-.02em}
+.ks .gn .gfx2{margin-top:auto;padding-top:24px;display:flex;justify-content:center}
+.ks .frecce{display:flex;gap:10px}
+.ks .frecce button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:#111311;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.ks .frecce button:hover{transform:scale(1.08)}.ks .frecce button:disabled{opacity:.3;cursor:default}
+.ks .scuro-t .frecce button{background:#fff;color:#111311}
+/* infografiche delle schede numero */
+.ks .orologio{width:130px;height:130px;position:relative}
+.ks .orologio i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:rgb(255 255 255/.55);transform:rotate(calc(var(--k)*15deg)) translateY(-58px)}
+.ks .orologio b{position:absolute;inset:30px;border-radius:50%;background:#fff}
+.ks .orologio em{position:absolute;left:50%;top:50%;width:46px;height:12px;margin-top:-6px;border-radius:6px;background:var(--conn);transform-origin:0 50%;animation:ks-giro 6s linear infinite}
+@keyframes ks-giro{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+.ks .due-l{width:100%;display:grid;gap:14px}
+.ks .due-l div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:13px}
+.ks .due-l b{height:46px;border-radius:12px;background:#fff;animation:ks-lin 4s ease-in-out infinite}
+.ks .due-l div+div b{background:var(--conn);animation-delay:2s}
+@keyframes ks-lin{0%,45%{opacity:1}50%,95%{opacity:.25}}
+/* due foto in cornice colorata che si spostano scorrendo */
+.ks .coppia{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ks .coppia .cr{background:var(--acc);border-radius:var(--r-tile);padding:28px 28px 0 0;overflow:hidden}
+.ks .coppia .cr img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:0 18px 0 0;background:var(--foto);transform:translateY(calc(var(--p,0)*28px))}
+.ks .coppia .cr img.ct{object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.ks .coppia h3{margin-top:22px}
+/* confronto a due colonne */
+.ks .cfr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
+.ks .cfr>div{padding:18px 22px;border-bottom:1px solid #2c2f2d;display:flex;align-items:center;gap:12px}
+.ks .cfr .h{font:700 1.8rem "Big Shoulders Display",system-ui;padding:26px 22px}
+.ks .cfr .k{background:rgb(196 223 216/.08)}.ks .cfr .x{background:rgb(232 169 169/.07)}
+.ks .cfr .h.k{border-top:3px solid var(--menta);border-radius:18px 0 0 0}.ks .cfr .h.x{border-top:3px solid #e8a9a9;border-radius:0 18px 0 0}
+.ks .cfr .v{font-weight:600}
+.ks .cfr i{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:700}
+.ks .cfr .k i{background:var(--menta);color:#000}.ks .cfr .x i{background:#e8a9a9;color:#000}
+/* schede a linguette: scheda colorata + foto con riquadro bianco */
+.ks .ling{display:flex;flex-wrap:wrap;gap:10px}
+.ks .ling button{all:unset;cursor:pointer;border:1px solid currentColor;border-radius:12px;padding:10px 18px;font-weight:700;font-size:14px;transition:background-color .2s,color .2s}
+.ks .ling button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111311}
+.ks .ling button:focus-visible{outline:2px solid var(--menta)}
+.ks .tabc{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:28px}
+.ks .tabc .col{background:var(--acc);color:#111311;border-radius:var(--r-tile);padding:28px;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px}
+.ks .tabc .fo{position:relative;border-radius:var(--r-tile);overflow:hidden;background:var(--foto);min-height:460px}
+.ks .tabc .fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8% 40% 8% 6%;mix-blend-mode:multiply;transition:opacity .35s}
+.ks .tabc .fo .bx{position:absolute;right:20px;bottom:20px;width:min(360px,80%);background:#fffffa;color:#111311;border-radius:18px;padding:22px}
+.ks .tabc [data-t]{transition:opacity .35s}
+/* il nostro metodo: quattro schede, quella attiva si colora */
+.ks .metodo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ks .metodo>div{background:#2b302e;border-radius:18px;padding:22px;min-height:300px;display:flex;flex-direction:column;transition:background-color .35s,color .35s}
+.ks .metodo>div .ic{width:40px;height:40px;border-radius:10px;background:var(--acc);color:#111311;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ks .metodo>div h3{margin-top:auto;font-size:1.9rem}
+.ks .metodo>div p{margin-top:10px;font-size:14px;color:#b8bdb9}
+.ks .metodo>div:hover,.ks .metodo>div.on{background:var(--acc);color:#111311}
+.ks .metodo>div:hover p,.ks .metodo>div.on p{color:#2e322f}
+.ks .metodo>div:hover .ic,.ks .metodo>div.on .ic{background:#111311;color:var(--acc)}
+/* prodotto in vetrina con lista a fianco */
+.ks .vprod{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.ks .vprod .fo{background:#f3f3ee;border-radius:var(--r-tile);min-height:480px;display:flex;align-items:center;justify-content:center;padding:40px;overflow:hidden}
+.ks .vprod .fo img{max-width:80%;max-height:380px;object-fit:contain;mix-blend-mode:multiply;transition:transform .8s var(--ease)}
+.ks .vprod .fo:hover img{transform:scale(1.06) rotate(-2deg)}
+.ks .vprod .la{background:var(--acc);color:#111311;border-radius:var(--r-tile);padding:28px;display:flex;flex-direction:column}
+.ks .vprod ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ks .vprod li{display:flex;gap:10px;align-items:center;font-weight:500}
+.ks .vprod li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#111311;color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+/* due riquadri finali */
+.ks .finali{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ks .finali>div{border-radius:var(--r-tile);padding:clamp(1.6rem,1rem + 2vw,2.6rem);min-height:420px;display:flex;flex-direction:column;color:#111311}
+.ks .finali>div p.btns{margin-top:auto;padding-top:28px}
+/* sfondo che passa da chiaro a scuro mentre si scorre */
+.ks .chiaro{transition:background-color .7s var(--ease),color .7s var(--ease)}
+.ks .chiaro.buio{background:#111311;color:#fff}
+.ks .chiaro.buio .mu{color:#a5aaa6}
+@media(max-width:860px){
+ .ks .palco .w{grid-template-columns:1fr}.ks .passi{flex-direction:row}.ks .passi button{flex:1;height:84px}
+ .ks .righe-c .r{grid-template-columns:1fr;gap:8px}
+ .ks .tabc,.ks .vprod{grid-template-columns:1fr}.ks .tabc .col,.ks .tabc .fo{min-height:300px}
+ .ks .tabc .fo img{padding:8% 8% 40%}
+ .ks .cfr{grid-template-columns:1.1fr 1fr 1fr;font-size:13px}.ks .cfr>div{padding:12px 8px}.ks .cfr .h{font-size:1.25rem;padding:16px 8px}.ks .cfr i{width:20px;height:20px;font-size:11px}
+ .ks .gn{min-height:400px}
+ .ks .vprod .fo{min-height:300px}
+ .ks .loghi span{width:130px;height:76px;font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){.ks .seta::before,.ks .seta::after,.ks .loghi>div,.ks .grafico .bar,.ks .grafico .lin,.ks .orologio em,.ks .due-l b{animation:none}.ks .grafico .lin{stroke-dashoffset:0}}
+@keyframes ks-marq{to{transform:translateX(-50%)}}
+@media(max-width:760px){.ks .fisa .fi .ver{white-space:normal}.ks .metodo>div{min-height:170px}}
