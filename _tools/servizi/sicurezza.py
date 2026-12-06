@@ -6,10 +6,10 @@ PAGINA = {
  'h1': 'Sensori che proteggono le cose. <span class="me">E le persone.</span>',
  'lead': 'La stessa connettività IoT gestita che tiene d’occhio celle frigo e impianti può dare l’allarme quando chi lavora da solo cade, si ferma o chiede aiuto.',
  'fisa': [
-  {'t': 'Nessun sensore aperto su internet', 'd': 'IoT in rete privata o in VPN gestita da noi, con DNS protetto su ogni apparato.', 'img': P('teltonika-rutx50'), 'rgb': '201 215 255'},
+  {'t': 'Mai aperto su internet', 'd': 'IoT in rete privata o in VPN gestita da noi, con DNS protetto su ogni apparato.', 'img': P('teltonika-rutx50'), 'rgb': '201 215 255'},
   {'t': 'Pulsante SOS', 'd': 'Un localizzatore piccolo come un badge, per chi lavora isolato.', 'img': P('teltonika-gh5200'), 'rgb': '255 151 153'},
   {'t': 'Uomo a terra', 'd': 'Rileva caduta e immobilità, e invia la posizione con l’allarme.', 'img': P('teltonika-gh5200')},
-  {'t': 'Tutto nel portale', 'd': 'Chi ha il dispositivo acceso, la batteria, l’ultimo allarme e i consumi di ogni linea.', 'img': P('unifi-superlink-environmental'), 'rgb': '243 255 20'}],
+  {'t': 'Tutto nel portale', 'd': 'Chi ha il dispositivo acceso, la batteria, l’ultimo allarme e i consumi di ogni linea.', 'img': '/img/portale/portale-linee.webp', 'rgb': '243 255 20'}],
  'loghi': ['IOT SICURO', 'VPN GESTITA', 'DNS PROTETTO', 'SOS', 'UOMO A TERRA', 'D.LGS. 81/08'],
  'lista': {'tit': 'Nessun sensore aperto su internet.', 'sotto': 'Gli attacchi di ottobre e novembre 2026 alle celle frigo dei supermercati sono passati da controller raggiungibili da internet. Noi facciamo il contrario.',
   'voci': [('IoT in rete privata', 'O in VPN gestita da noi: da internet non si raggiunge.'),

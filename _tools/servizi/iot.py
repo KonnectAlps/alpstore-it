@@ -8,7 +8,7 @@ PAGINA = {
  'fisa': [
   {'t': 'Configurata da noi', 'd': 'Arriva dentro il router o il sensore giusto, già pronta da accendere.', 'img': P('teltonika-rutm50')},
   {'t': 'Sicura', 'd': 'Ogni linea Alps IoT passa dal nostro APN dedicato, non dall’ingresso pubblico. Poi scegli: IP pubblico statico (3 € al mese), VPN gestita da noi (2 € al mese), o senza IP fisso.', 'img': P('mikrotik-knot'), 'rgb': '201 215 255'},
-  {'t': 'Tutte in un portale', 'd': 'Vedi quali sono attive, dove sono e quanto consumano. Avviso all’80% del piano.', 'img': P('unifi-superlink-environmental'), 'rgb': '243 255 20'},
+  {'t': 'Tutte in un portale', 'd': 'Vedi quali sono attive, dove sono e quanto consumano. Avviso all’80% del piano.', 'img': '/img/portale/portale-linee.webp', 'rgb': '243 255 20'},
   {'t': 'Non si ferma', 'd': 'Superato il volume la linea non si blocca: un impianto non resta mai senza dati.', 'img': P('teltonika-trb500'), 'rgb': '248 56 255'},
  ],
  'loghi': ['TELTONIKA', 'MIKROTIK', 'UNIFI', 'ZTE', 'GL.iNet', '4G', 'NB-IoT', '5G'],

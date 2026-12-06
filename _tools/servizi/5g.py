@@ -10,7 +10,7 @@ PAGINA = {
   {'t': 'Linea principale', 'd': 'Dove la fibra non arriva: 300 GB, 500 GB o 1 TB al mese, e la linea non si blocca mai.', 'img': ZTE, 'rgb': '243 255 20'},
   {'t': 'Backup automatico', 'd': 'Se la fibra si ferma, la sede passa sul 5G da sola e torna indietro quando la fibra riparte.', 'img': P('teltonika-rutx50')},
   {'t': 'Con o senza IP fisso', 'd': 'Senza IP fisso è la scelta più protetta: da fuori non si vede niente. Con IP statico pubblico per VPN, PLC o centralini.', 'img': P('teltonika-rutm50'), 'rgb': '201 215 255'},
-  {'t': 'Nel portale', 'd': 'Monitoraggio della linea e avvisi, con lo stato di ogni linea nel portale.', 'img': P('mikrotik-atl-5g-r16'), 'rgb': '248 56 255'}],
+  {'t': 'Nel portale', 'd': 'Monitoraggio della linea e avvisi, con lo stato di ogni linea nel portale.', 'img': '/img/portale/portale-linee.webp', 'rgb': '248 56 255'}],
  'loghi': ['TELTONIKA', 'ZTE', 'GL.iNet', 'MIKROTIK', '5G', 'BACKUP', 'IP STATICO'],
  'lista': {'tit': 'Due modi di usare la linea.', 'sotto': 'Scegli in base a cosa devi raggiungere da fuori.',
   'voci': [('Senza IP fisso', 'La linea naviga come quella di casa: l’indirizzo è condiviso dall’operatore (CGNAT) e la sede non si raggiunge da internet. È la scelta giusta per il backup, per la navigazione e per gli apparati che si collegano da soli al cloud, come le telecamere UniFi. Ed è anche la più protetta. Incluso nella linea.'),
