@@ -53,3 +53,60 @@
     });
   }
 })();
+// Pagine servizio sul modello konnectalps.it: passi del palco, linguette, giostra con frecce, metodo, parallasse, chiaro→scuro.
+(function () {
+  var piano = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // gruppi a scelta: [data-scelta] con bottoni e un JSON di contenuti; [data-t="campo"] riceve il testo, img[data-t="img"] la foto
+  document.querySelectorAll('.ks [data-scelta]').forEach(function (g) {
+    var D = JSON.parse(g.querySelector('script[type="application/json"]').textContent);
+    var bs = g.querySelectorAll('[data-scelta-b] button'), cur = 0, timer;
+    var mostra = function (i) {
+      cur = i;
+      bs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+      var el = g.querySelectorAll('[data-t]');
+      el.forEach(function (x) { x.style.opacity = 0; });
+      setTimeout(function () {
+        el.forEach(function (x) {
+          var k = x.dataset.t, v = D[i][k]; if (v == null) return;
+          if (x.tagName === 'IMG') { x.src = v; x.alt = D[i].alt || ''; } else x.innerHTML = v;
+          x.style.opacity = 1;
+        });
+      }, piano ? 0 : 300);
+    };
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(timer); mostra(i); }); });
+    if (g.hasAttribute('data-auto') && !piano) {
+      timer = setInterval(function () { mostra((cur + 1) % bs.length); }, 5000);
+      g.addEventListener('pointerenter', function () { clearInterval(timer); });
+    }
+  });
+  // giostra con frecce
+  document.querySelectorAll('.ks [data-giostra]').forEach(function (w) {
+    var tr = w.querySelector('.giostra-n'), p = w.querySelector('.frecce button:first-child'), n = w.querySelector('.frecce button:last-child');
+    var passo = function () { var c = tr.querySelector('.gn'); return c ? c.offsetWidth + 16 : 300; };
+    var agg = function () { p.disabled = tr.scrollLeft < 8; n.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8; };
+    p.addEventListener('click', function () { tr.scrollBy({ left: -passo(), behavior: piano ? 'auto' : 'smooth' }); });
+    n.addEventListener('click', function () { tr.scrollBy({ left: passo(), behavior: piano ? 'auto' : 'smooth' }); });
+    tr.addEventListener('scroll', agg, { passive: true }); agg();
+  });
+  // metodo: la scheda attiva cambia da sola finché non ci passi sopra
+  document.querySelectorAll('.ks .metodo').forEach(function (m) {
+    var c = m.children, i = 0, t; if (!c.length || piano) return;
+    c[0].classList.add('on');
+    t = setInterval(function () { c[i].classList.remove('on'); i = (i + 1) % c.length; c[i].classList.add('on'); }, 2600);
+    m.addEventListener('pointerenter', function () { clearInterval(t); [].forEach.call(c, function (x) { x.classList.remove('on'); }); });
+  });
+  if (piano) return;
+  // parallasse leggera: --p da 0 a 1 mentre l'elemento attraversa lo schermo
+  var par = document.querySelectorAll('.ks .palco, .ks .coppia .cr');
+  var chiari = document.querySelectorAll('.ks .chiaro'), bui = document.querySelectorAll('.ks [data-buio]');
+  var giro = function () {
+    var h = innerHeight;
+    par.forEach(function (e) { var r = e.getBoundingClientRect(); var v = Math.min(1, Math.max(0, (h - r.top) / (h + r.height))); e.style.setProperty('--p', v.toFixed(3)); });
+    var dentro = false;
+    bui.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top < h * .55 && r.bottom > h * .45) dentro = true; });
+    chiari.forEach(function (c) { c.classList.toggle('buio', dentro); });
+  };
+  var att = false;
+  addEventListener('scroll', function () { if (!att) { att = true; requestAnimationFrame(function () { giro(); att = false; }); } }, { passive: true });
+  giro();
+})();
