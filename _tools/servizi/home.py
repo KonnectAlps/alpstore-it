@@ -20,7 +20,7 @@ PAGINA = {
    ('unifi-access-point-u7-pro-xg-nero', 'Access point UniFi U7 Pro XG nero', 0), ('unifi-registratore-unvr', 'Registratore UniFi UNVR', 0), ('mikrotik-atl-5g-r16', 'MikroTik ATL 5G R16', 0),
    ('unifi-g4-doorbell-pro', 'Videocitofono UniFi G4 Doorbell Pro', 0), ('unifi-superlink-environmental', 'Sensore ambientale UniFi SuperLink', 0), ('teltonika-rutm30', 'Router Teltonika RUTM30', 0),
    ('unifi-access-g2-reader', 'Lettore accessi UniFi G2', 0), ('mikrotik-claire', 'MikroTik Claire', 0), ('unifi-cloud-gateway-ultra', 'UniFi Cloud Gateway Ultra', 0),
-   ('unifi-g6-instant', 'Telecamera UniFi G6 Instant', 0), ('mikrotik-tg-bt5-out', 'Localizzatore MikroTik TG-BT5', 0)]] + [('/img/prodotti/zte-mc889-pro.webp', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0)],
+   ('unifi-g6-instant', 'Telecamera UniFi G6 Instant', 0), ('mikrotik-tg-bt5-out', 'Sensore Bluetooth MikroTik TG-BT5', 0), ('teltonika-gh5200', 'Localizzatore personale Teltonika GH5200', 0)]] + [('/img/prodotti/zte-mc889-pro.webp', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0)],
  'marq': ['Alps IoT', 'Connessione 5G', 'Videosorveglianza', 'Sensori', 'Controllo accessi', 'DNS protetto', 'Teltonika · MikroTik · UniFi · ZTE'],
  'lista': {'tit': 'Tutto quello che serve a un impianto connesso.', 'sotto': 'Gestito da noi, dalla linea all’apparato. Tu lo vedi nel portale.',
   'voci': [('Alps IoT', 'Linee per sensori, router e macchine, sul nostro APN dedicato. <a href="/iot/">La pagina IoT</a>.'),
