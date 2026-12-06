@@ -28,6 +28,7 @@ def link_interni(s):
     return re.sub(r'href=(["\'])(/[^"\']*)', r, s)
 
 def sistema(s, pelle):
+    s = s.replace('href="/#partner"', 'href="/partner/"')  # la voce Partner del menu porta alla pagina nuova
     s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
     s = s.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
     s = re.sub(r'<title>', '<title>ANTEPRIMA · ', s, count=1)
@@ -59,7 +60,7 @@ def main():
             open(dst, 'w', encoding='utf-8').write(sistema(s, pelle=True))
             n += 1
     # home e pianta nuove dal ramo restyle-menta
-    NUOVE = ['index.html', 'pianta/index.html', 'iot/index.html', '5g/index.html', 'videosorveglianza/index.html', 'sicurezza/index.html', 'sd-wan/index.html'] + [f'settori/{x}/index.html' for x in ['freddo','hotel','energia','cantieri','flotte','negozi','cantine','farmacie','industria','telecamere']] + ['settori/index.html', 'casi-studio/index.html'] + [f'casi-studio/{x}/index.html' for x in ['famiglie-cooperative-backup-5g','negozio-montagna-5g-videosorveglianza','impianti-energia-zona-di-confine','iot-impianti-remoti-accesso','pa-accessi-parcheggi']]  # pagine già rifatte nel ramo restyle-menta
+    NUOVE = ['index.html', 'pianta/index.html', 'iot/index.html', '5g/index.html', 'videosorveglianza/index.html', 'sicurezza/index.html', 'sd-wan/index.html', 'partner/index.html'] + [f'settori/{x}/index.html' for x in ['freddo','hotel','energia','cantieri','flotte','negozi','cantine','farmacie','industria','telecamere']] + ['settori/index.html', 'casi-studio/index.html'] + [f'casi-studio/{x}/index.html' for x in ['famiglie-cooperative-backup-5g','negozio-montagna-5g-videosorveglianza','impianti-energia-zona-di-confine','iot-impianti-remoti-accesso','pa-accessi-parcheggi']]  # pagine già rifatte nel ramo restyle-menta
     # schede prodotto rifatte nel ramo restyle-menta (SCHEDE_PRODOTTO)
     ls = subprocess.run(['git', 'ls-tree', '-d', '--name-only', 'restyle-menta:prodotti/'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     NUOVE = NUOVE + [f'prodotti/{d}/index.html' for d in ls]
