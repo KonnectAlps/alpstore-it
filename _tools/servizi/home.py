@@ -1,0 +1,68 @@
+# Home AlpStore sul modello delle pagine servizio. Più corta: casi d'uso e domande ridotti, il resto nelle pagine.
+P = lambda k: f'/img/prodotti/{k}.webp'
+PAGINA = {
+ 'acc': '#c4dfd8', 'net': 1,
+ 'chip': 'AlpStore by KonnectAlps · solo aziende e PA',
+ 'h1': 'Configurato da noi.<br><span class="me">Controllato da te.</span>',
+ 'lead': 'Alps IoT e 5G, telecamere e sensori per la tua azienda. Li prepariamo, li proteggiamo e li monitoriamo noi. Tu li vedi tutti in un unico portale.',
+ 'cta2': ('Guarda i casi d’uso', '#casi'),
+ 'foto': [(P('unifi-access-point-u7-pro'), 'unifi-access-point-u7-pro', 'Access point UniFi U7 Pro', 0),
+          (P('teltonika-rutx50'), 'teltonika-rutx50', 'Router 5G Teltonika RUTX50', 0),
+          (P('unifi-g6-turret'), 'unifi-g6-turret', 'Telecamera UniFi G6 Turret', 0),
+          (P('unifi-ai-pro'), 'unifi-ai-pro', 'Telecamera AI UniFi AI Pro', 1),
+          ('/img/zte-mc889-pro.jpg', 'zte-mc889-pro', 'Router 5G ZTE MC889 Pro', 0),
+          (P('mikrotik-knot'), 'mikrotik-knot', 'Gateway IoT MikroTik KNOT', 0)],
+ 'marq': ['Alps IoT', 'Connessione 5G', 'Videosorveglianza', 'Sensori', 'Controllo accessi', 'DNS protetto', 'Teltonika · MikroTik · UniFi · ZTE'],
+ 'lista': {'tit': 'Tutto quello che serve a un impianto connesso.', 'sotto': 'Gestito da noi, dalla linea all’apparato. Tu lo vedi nel portale.',
+  'voci': [('Alps IoT', 'Linee per sensori, router e macchine, sul nostro APN dedicato. <a href="/iot/">La pagina IoT</a>.'),
+           ('Connessione 5G', 'Linea principale o di riserva, dentro un router che configuriamo noi. <a href="/5g/">La pagina 5G</a>.'),
+           ('Videosorveglianza e sensori', 'Telecamere, controllo accessi e sensori UniFi, in rete privata e seguiti da noi. <a href="/videosorveglianza/">Videosorveglianza</a>.'),
+           ('DNS protetto e sicurezza', 'Malware e phishing bloccati, per linea o dispositivo. <a href="/sicurezza/">Sicurezza</a>.'),
+           ('SD-WAN e bonding', 'Più linee insieme, una sede che non si ferma. <a href="/sd-wan/">SD-WAN</a>.')]},
+ 'palco': {'aria': 'Il portale AlpStore', 'pos': '80% 40%', 'passi': [
+  {'nome': 'Vedi', 'min': '/img/portale/portale-linee.webp', 'img': '/img/portale/portale-linee.webp', 'alt': 'Il portale AlpStore con l’elenco delle linee', 'chip': 'Il portale', 'h': 'Tutto in una schermata.', 'p': 'Connettività, router, telecamere e sensori, sede per sede. Il portale è incluso in ogni linea e apparato.'},
+  {'nome': 'Ti avvisiamo', 'min': '/img/portale/portale-linea.webp', 'img': '/img/portale/portale-linea.webp', 'alt': 'Il dettaglio di una linea nel portale', 'chip': 'Avvisi', 'h': 'Lo sai prima tu.', 'p': 'Consumi e soglie: avviso all’80% del piano, prima che sia tardi. Se un apparato va offline lo vediamo noi.'},
+  {'nome': 'Ci pensiamo noi', 'min': '/img/alpstore-router-5g-sim-montagna.jpg', 'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore installato in montagna', 'chip': 'Gestito', 'h': 'Password e aggiornamenti li gestiamo noi.', 'p': 'Ogni apparato arriva configurato e protetto, e ogni connettività è testata sui nostri apparati prima della consegna.'}]},
+ 'righe': {'chip': 'Perché AlpStore', 'tit': 'Non vendiamo pezzi. Consegniamo soluzioni che funzionano.', 'fin': 'Raccontaci il tuo progetto', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
+  'righe': [('Configurato da noi', 'Connettività, router, telecamere e sensori arrivano pronti da accendere, oppure veniamo noi a installarli.'),
+            ('Protetto', 'Ogni apparato vive in una rete privata: niente esposto su internet senza motivo.'),
+            ('Monitorato', 'Monitoraggio, avvisi e aggiornamenti sempre inclusi. Molti problemi li vediamo prima noi.'),
+            ('Nessuna durata minima', 'Solo un costo di attivazione e uno di disattivazione; per recedere basta un preavviso di 30 giorni.')]},
+ 'prezzi': {'chip': 'Prezzi', 'tit': 'Quanto costa, detto chiaro.', 'sotto': 'Senza vincolo di durata. Tutti i listini nelle pagine dei servizi.', 'voci': [
+  ('Linee 5G', '19,90 €', 'al mese', '300 GB 19,90 € · 500 GB 22,90 € · 1 TB 26,90 €. Linea principale o backup. Configurazione 19 €.'),
+  ('Alps IoT', '3,90 €', 'al mese', '500 MB 3,90 € · 1 GB 4,90 € per linea, con volume comune tra le linee. Monitoraggio incluso. Configurazione 10 €.'),
+  ('DNS protetto', '2 €', 'al mese', 'Per linea o dispositivo: malware e phishing bloccati. Si aggiunge in un clic, prova gratis 15 giorni.')]},
+ 'giostra': {'chip': 'In numeri', 'tit': 'Il servizio, misurato nei dettagli.', 'schede': [
+  {'w': 60, 'c': '#1d6fc4', 'tit': 'Offerta', 'num': '48 h', 'd': 'Mandi la richiesta e ricevi l’offerta entro 48 ore lavorative.', 'gfx': '<div class="orologio">' + ''.join(f'<i style="--k:{k}"></i>' for k in range(24)) + '<b></b><em></em></div>'},
+  {'w': 100, 'c': '#e85d0c', 'tit': 'Blocchi a fine traffico', 'num': '0', 'd': 'Sulle linee 5G: oltre il taglio si aggiungono 100 GB a 5 €, e ti avvisiamo prima.', 'gfx': '<div class="due-l" style="max-width:320px"><div>Linea principale<b></b></div><div>Linea di riserva<b></b></div></div>'},
+  {'w': 60, 'c': '#6a42c9', 'tit': 'Consegna', 'num': '30 gg', 'd': 'Fino a 50 linee; entro 90 giorni oltre le 50. Già configurate e pronte da usare.', 'gfx': '<div class="k-bar"><i></i><i></i><i></i><i></i></div>'},
+  {'w': 50, 'c': '#c4dfd8', 'scuro_testo': 1, 'tit': 'DNS protetto', 'num': '15 gg', 'd': 'Di prova gratis, poi 2 € al mese per linea o dispositivo.', 'gfx': '<div class="k-scu"><i></i></div>'}]},
+ 'linguette': {'id': 'casi', 'chip': 'Casi d’uso', 'tit': 'Parti da quello che ti serve.', 'sotto': 'Non serve sapere cos’è un APN. Scegli il caso più vicino al tuo: il resto lo progettiamo insieme.', 'voci': [
+  {'nome': 'Freddo', 'chip': 'Celle frigo e magazzini', 'h': 'Temperatura sempre sotto controllo.', 'p': 'Avviso subito se sale o se una porta resta aperta.', 'img': P('unifi-superlink-environmental'), 'bh': 'Soluzione per il freddo', 'bp': 'Sensori, linea e portale: <a href="/settori/freddo/">vedi il settore</a>.'},
+  {'nome': 'Negozi', 'chip': 'Punti vendita', 'h': 'Casse e pagamenti sempre connessi.', 'p': 'Telecamere, casse e pagamenti online anche quando la linea si ferma, con il backup 5G.', 'img': P('unifi-g6-dome'), 'bh': 'Soluzione per negozi', 'bp': '<a href="/settori/negozi/">Vedi il settore</a>.'},
+  {'nome': 'Cantieri', 'chip': 'Telecamere in cantiere', 'h': 'Videosorveglianza dove non c’è una linea.', 'p': 'Con la connessione 5G, telecamere e accessi anche in sedi temporanee.', 'img': P('unifi-g6-bullet'), 'bh': 'Soluzione per cantieri', 'bp': '<a href="/settori/cantieri/">Vedi il settore</a>.'},
+  {'nome': 'Flotte', 'chip': 'Mezzi e furgoni', 'h': 'Ogni mezzo in una mappa.', 'p': 'Posizione, connessione a bordo e consumi di ogni mezzo.', 'img': P('teltonika-rutm50'), 'bh': 'Soluzione per flotte', 'bp': '<a href="/settori/flotte/">Vedi il settore</a>.'},
+  {'nome': 'Impianti', 'chip': 'Energia e impianti', 'h': 'Teleassistenza sicura.', 'p': 'PLC, quadri e impianti remoti raggiungibili solo dalla tua rete, con la VPN gestita da noi.', 'img': P('teltonika-trb500'), 'bh': 'Soluzione per impianti', 'bp': '<a href="/settori/energia/">Vedi il settore</a>.'},
+  {'nome': 'Hotel', 'chip': 'Hotel', 'h': 'Wi-Fi, telecamere e accessi.', 'p': 'Rete per ospiti e staff, telecamere e controllo accessi, tutto seguito da noi.', 'img': P('unifi-access-point-u7-pro'), 'bh': 'Soluzione per hotel', 'bp': '<a href="/settori/hotel/">Vedi il settore</a>.'},
+  {'nome': 'Telecamere AI', 'chip': 'Parcheggi e piazzali', 'h': 'Telecamere che leggono le targhe.', 'p': 'Riconoscono persone e veicoli e leggono le targhe, per aprire una sbarra. Il riconoscimento del volto non lo usiamo.', 'img': P('unifi-ai-lpr'), 'bh': 'Telecamere con AI', 'bp': '<a href="/settori/telecamere/">Vedi il settore</a>.'}]},
+ 'grafico': {'chip': 'Sicurezza', 'tit': 'Un IoT non controllato è una <span class="me">porta aperta.</span>', 'p': 'A ottobre 2026, in Francia, i controller delle celle frigorifere di centinaia di supermercati sono stati manomessi da internet. Il 2 novembre una seconda ondata ha colpito anche l’Italia. Da noi questo non succede, perché ogni apparato vive in una rete privata e lo seguiamo noi, ogni giorno. <span style="font-size:13px;color:#8c8c8c">Fonti: CERT-FR, ICT Security Magazine, Il Post (ottobre e novembre 2026).</span>', 'cta': 'Sicurezza IoT', 'href': '/sicurezza/',
+  'term': ['<span class="c">$ controllo sede</span> <span class="g"># esempio</span>', 'apparati esposti su internet ... 0', 'DNS protetto .................. attivo', 'password e firmware ........... gestiti da noi', 'allarmi ....................... 0', '<span class="c">→ È tutto a posto.</span>']},
+ 'coppia': [
+  {'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore con la linea in montagna', 'pos': '88% 50%', 't': 'Anche dove non arriva nessuno', 'd': 'Rifugi e strutture isolate: connessione, temperatura, allagamenti e telecamere sotto controllo.'},
+  {'img': '/img/zte-mc889-pro.jpg', 'alt': 'Router 5G ZTE MC889 Pro', 'ct': 1, 'c': '#faffa1', 't': 'Caso studio: casse sempre aperte', 'd': 'Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G. <a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'}],
+ 'metodo': {'chip': 'Come funziona', 'tit': 'Quattro passi, poi ci pensiamo noi.', 'passi': [
+  ('1', 'Ci racconti', 'Scegli il caso d’uso, quanti mezzi o sedi, cosa vuoi vedere.'),
+  ('2', 'Prepariamo', 'Connettività, router, telecamere e sensori configurati e protetti da noi.'),
+  ('3', 'Spediamo o installiamo', 'Arriva pronto da accendere, oppure veniamo noi in sede.'),
+  ('4', 'Lo seguiamo noi', 'Monitoraggio, avvisi e aggiornamenti. Tu controlli dal portale.')]},
+ 'domande': {'tit': 'Le domande di chi parte.', 'voci': [
+  ('Chi può acquistare da AlpStore?', 'Solo aziende con partita IVA e pubbliche amministrazioni. Non vendiamo a privati.'),
+  ('Posso ordinare online?', 'Per ora no: scegli quello che ti serve, mandi la richiesta e ricevi l’offerta entro 48 ore lavorative.'),
+  ('Cosa è incluso?', 'Su ogni apparato e linea: configurazione, password e aggiornamenti gestiti da noi, monitoraggio e accesso al portale.'),
+  ('C’è una durata minima?', 'No, salvo i casi indicati nell’offerta. Ci sono un costo di attivazione e uno di disattivazione, e per recedere basta un preavviso di 30 giorni.'),
+  ('Che apparati usate?', 'UniFi per telecamere, sensori e rete, Teltonika e MikroTik per router e gateway IoT, ZTE per il 5G in sede.'),
+  ('Chi mi aiuta se qualcosa non va?', 'Il Supporto clienti KonnectAlps. Molti problemi li vediamo prima noi dal monitoraggio.')]},
+ 'finali': [
+  {'chip': 'La tua pianta', 'h': 'Carica la pianta e mettici gli apparati.', 'p': 'Prepari il progetto in pochi minuti: lo scarichi in PDF per l’ufficio o ce lo mandi con la richiesta.', 'cta': 'Prova la pianta', 'href': '/pianta/'},
+  {'chip': 'Per integratori e partner', 'h': 'Noi lo gestiamo. Tu lo vedi per il tuo cliente.', 'p': 'Configuriamo e monitoriamo connettività IoT, telecamere e sensori dei tuoi clienti. Tu hai il tuo accesso al portale e segui ogni impianto.', 'cta': 'Scrivici', 'href': '/configuratore/'}],
+}

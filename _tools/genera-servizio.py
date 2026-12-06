@@ -22,24 +22,40 @@ def testa(chip, tit, sotto=None, id_=None, chipcls='chipa'):
             + (f'<p class="lead mu" style="margin-top:16px;max-width:60ch" data-su>{sotto}</p>' if sotto else ''))
 
 
+def eroe(foto):
+    li = ''.join(
+        f'<li class="t" data-su="{i%3+1}"><a class="copri" href="/prodotti/{u}/" aria-label="{e(al)}"></a>'
+        + ('<span class="bollo">Λ AI</span>' if ai else '')
+        + f'<div class="foto" style="height:220px"><img src="{im}" alt="{e(al)}" loading="lazy"></div><p class="did">{al}</p></li>'
+        for i, (im, u, al, ai) in enumerate(foto))
+    return f'<ul class="gr eroe" style="list-style:none;padding:0;margin:clamp(2.5rem,2rem + 3vw,4.5rem) 0 0">{li}</ul>'
+
+
 def apertura(p):
     fi = ''.join(
         f'<button type="button" class="fi{" aperta" if i == 0 else ""}" aria-expanded="{"true" if i == 0 else "false"}">'
         f'<span class="seta" aria-hidden="true" style="--seta2:{x.get("rgb", "255 131 54")}"></span><span class="num">{i+1:02d}</span><span class="ver">{x["t"]}</span>'
         + (f'<img src="{x["img"]}" alt="" loading="lazy">' if x.get('img') else '')
         + f'<span class="cnt"><span class="disp" style="font-size:2rem;display:block">{x["t"]}</span><span style="display:block;margin-top:8px;color:#d7dcd9">{x["d"]}</span></span></button>'
-        for i, x in enumerate(p['fisa']))
-    return f'''<section id="top" style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem)">
+        for i, x in enumerate(p.get('fisa', [])))
+    sotto = eroe(p['foto']) if p.get('foto') else f'<div class="fisa foto-f" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)" data-su="3">{fi}</div>'
+    b2 = btn(p['cta2'][0], p['cta2'][1], 'btn-b') if p.get('cta2') else ''
+    return f'''<section id="top"{' data-net="top"' if p.get('net') else ''} style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem)">
 <span class="chipa" data-su>{p["chip"]}</span>
 <div style="display:grid;gap:28px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
 <h1 data-su>{p["h1"]}</h1>
-<div data-su="2"><p class="lead" style="max-width:48ch">{p["lead"]}</p><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">{btn("Progetta la tua soluzione", "/configuratore/")}</p></div></div>
-<div class="fisa foto-f" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)" data-su="3">{fi}</div></div></section>'''
+<div data-su="2"><p class="lead" style="max-width:48ch">{p["lead"]}</p><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">{btn("Progetta la tua soluzione", "/configuratore/")}{b2}</p></div></div>
+{sotto}</div></section>'''
 
 
 def loghi(nomi):
     s = ''.join(f'<span>{n}</span>' for n in nomi)
     return f'<div class="loghi" style="margin-top:clamp(3rem,2rem + 3vw,4.5rem)" aria-label="Marchi che usiamo"><div>{s}{s}</div></div>'
+
+
+def marq(voci):
+    v = ''.join(f'<span>{t}</span><span><b>Λ</b></span>' for t in voci)
+    return f'<div class="marq" style="margin-top:clamp(3rem,2rem + 4vw,5rem)" aria-hidden="true"><div>{v}{v}</div></div>'
 
 
 def lista2(x, chiaro=False):
@@ -70,17 +86,22 @@ def prezzi(x):
 
 
 def giostra(x):
-    c = ''.join(f'<div class="gn{" sc" if g.get("scuro_testo") else ""}" style="--c:{g["c"]}"><span class="tit">{g["tit"]}</span><span class="num">{g["num"]}</span><span style="margin-top:14px;font-size:1.1rem;max-width:30ch">{g["d"]}</span><div class="gfx2" aria-hidden="true">{g.get("gfx", "")}</div></div>' for g in x['schede'])
-    return f'''<section class="sez" data-giostra><div class="w">{testa(x["chip"], x["tit"])}
-<div class="frecce" style="margin-top:32px"><button type="button" aria-label="Indietro">↙</button><button type="button" aria-label="Avanti">↗</button></div>
-<div class="giostra-n" style="margin-top:20px" aria-label="I numeri">{c}</div></div></section>'''
+    # Pannello «cifre»: come un riquadro del portale. Etichetta, numero che sale, riga sottile animata, spiegazione.
+    import re
+    def cella(g, i):
+        m = re.match(r'^([0-9]+)(.*)$', g['num'])
+        n = f'<span class="n" data-conta="{m.group(1)}">{m.group(1)}</span><span class="u">{m.group(2).strip()}</span>' if m else f'<span class="n">{g["num"]}</span>'
+        return f'<div class="cf" data-su="{i%4+1}"><span class="ov">{g["tit"]}</span><p class="v">{n}</p><span class="riga" aria-hidden="true"><b style="--w:{g.get("w", 70)}%"></b></span><p class="d">{g["d"]}</p></div>'
+    c = ''.join(cella(g, i) for i, g in enumerate(x['schede']))
+    return f'''<section class="sez"><div class="w">{testa(x["chip"], x["tit"])}
+<div class="cifre" style="margin-top:clamp(2rem,1.5rem + 2vw,3.5rem)"><div class="cf-h"><span><b class="me">Λ</b> AlpStore · i numeri del servizio</span><span class="live"><i></i>dati dal listino e dalle condizioni</span></div><div class="cf-g">{c}</div></div></div></section>'''
 
 
 def linguette(x):
     D = [{'chip': v['chip'], 'h': v['h'], 'p': v['p'], 'img': v['img'], 'alt': v['h'], 'bh': v['bh'], 'bp': v['bp']} for v in x['voci']]
     v0 = x['voci'][0]
     b = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{v["nome"]}</button>' for i, v in enumerate(x['voci']))
-    return f'''<section class="sez" data-buio data-scelta><script type="application/json">{json.dumps(D, ensure_ascii=False)}</script><div class="w">{testa(x["chip"], x["tit"], x.get("sotto"))}
+    return f'''<section class="sez" data-buio data-scelta{f' id="{x["id"]}"' if x.get('id') else ''}><script type="application/json">{json.dumps(D, ensure_ascii=False)}</script><div class="w">{testa(x["chip"], x["tit"], x.get("sotto"))}
 <div class="ling" style="margin-top:32px" data-scelta-b>{b}</div>
 <div class="tabc"><div class="col"><span class="chipa sc" data-t="chip" style="align-self:flex-start">{v0["chip"]}</span><h3 style="margin-top:auto;font-size:clamp(1.8rem,1.5rem + 1vw,2.6rem)" data-t="h">{v0["h"]}</h3><p style="margin-top:12px" data-t="p">{v0["p"]}</p><p style="margin-top:20px">{btn("Configura", "/configuratore/", "btn-b", "border-color:#111311;color:#111311")}</p></div>
 <div class="fo"><img data-t="img" src="{v0["img"]}" alt="{e(v0["h"])}" loading="lazy"><div class="bx"><h3 style="font-size:1.7rem" data-t="bh">{v0["bh"]}</h3><p style="margin-top:8px;font-size:14px;color:#4a4f4b" data-t="bp">{v0["bp"]}</p></div></div></div></div></section>'''
@@ -131,7 +152,7 @@ def finali(x):
 
 
 def costruisci(p):
-    q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{p["acc"]}">', apertura(p), loghi(p['loghi'])]
+    q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{p["acc"]}">', apertura(p), marq(p['marq']) if p.get('marq') else loghi(p['loghi'])]
     q.append(lista2(p['lista'])) if p.get('lista') else None
     q.append(palco(p['palco'])) if p.get('palco') else None
     q.append('<div class="chiaro">')
@@ -145,10 +166,11 @@ def costruisci(p):
 def main():
     nome = sys.argv[1]
     p = runpy.run_path(os.path.join(ROOT, '_tools', 'servizi', f'{nome}.py'))['PAGINA']
-    base = subprocess.run(['git', 'show', f'main:{nome}/index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    rel = 'index.html' if nome == 'home' else f'{nome}/index.html'
+    base = subprocess.run(['git', 'show', f'main:{rel}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     a = base.index('<main'); b = base.index('</main>') + 7
     out = base[:a] + costruisci(p) + base[b:]
-    open(os.path.join(ROOT, nome, 'index.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(out)
     print('ok', nome, len(out))
 
 
