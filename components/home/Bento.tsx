@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { contenuti } from '@/lib/contenuti';
-import { Chip } from '../ui/ChipAmbito';
 import { Freccia } from '../ui/Freccia';
 import { GrigliaOrdinata } from './GrigliaOrdinata';
 
@@ -10,14 +9,12 @@ const riquadro = 'su-grigio area-link relative flex min-h-[200px] flex-col round
 /* Due ordini, come nei wireframe. Mobile e tablet: Catalogo, ambiti, Servizi.
    Desktop: IoT, Servizi, Connettività / Catalogo, Wireless, Video. */
 export function Bento() {
-  const { ambiti, prodotti } = contenuti();
+  const { ambiti } = contenuti();
   const tessera = (id: string, posizione: string) => {
     const a = ambiti.find((x) => x.id === id);
     if (!a) return null;
-    const quanti = prodotti.filter((p) => p.ambito === id).length;
     return (
       <li className={`${riquadro} tablet:min-h-[240px] desktop:min-h-[328px] ${posizione}`}>
-        <p className="self-start"><Chip colore={a.colore}>{quanti}<span className="sr-only"> prodotti</span></Chip></p>
         <h2 className="mt-auto pt-6 text-h5">
           <Link href={`/prodotti/ambito/${a.id}/`} className="copri">{a.nome}</Link>
         </h2>
@@ -44,7 +41,6 @@ export function Bento() {
     { chiave: 'videosorveglianza-accessi', nodo: tessera('videosorveglianza-accessi', 'desktop:col-start-4 desktop:row-start-2') },
     { chiave: 'servizi', nodo: (
       <li className={`${riquadro} tablet:col-span-2 desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:min-h-[328px]`}>
-        <p className="etichetta">Servizi</p>
         <h2 className="mt-auto pt-6 text-h5"><Link href="/servizi/" className="copri">Servizi</Link></h2>
         <div className="mt-2 flex items-end justify-between gap-3">
           <p>Servizi a canone per i prodotti</p>

@@ -2,7 +2,6 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { Check } from 'lucide-react';
-import { AvvisoDiProva } from '../modulo/ModuloRichiesta';
 import { ScaricaDocumento } from '../selezione/ScaricaDocumento';
 import { Freccia } from '../ui/Freccia';
 import { useSelezione, nuovaSelezione } from '@/lib/selezione/store';
@@ -32,7 +31,6 @@ export function Inviata() {
       <div className="max-w-[760px]">
         <span className="flex size-14 items-center justify-center rounded-pill bg-primary text-[#111311]"><Check size={28} strokeWidth={2} aria-hidden="true" /></span>
         <h1 ref={titolo} tabIndex={-1} className="mt-6 text-h1 outline-none">Richiesta inviata: ti ricontattiamo</h1>
-        <AvvisoDiProva className="mt-6" />
         <p className="mt-6 text-lead">Abbiamo ricevuto la selezione. Il nostro team ti ricontatta nei prossimi giorni lavorativi per confermare disponibilità e condizioni. Intanto scarica il documento con il riepilogo.</p>
         <div className="mt-8 flex flex-col items-start gap-3 tablet:flex-row tablet:flex-wrap">
           <ScaricaDocumento primario />

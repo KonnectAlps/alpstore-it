@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Freccia } from '../ui/Freccia';
 import { useCatalogo } from '../ContestoCatalogo';
-import { ModuloRichiesta, AvvisoDiProva } from '../modulo/ModuloRichiesta';
+import { ModuloRichiesta } from '../modulo/ModuloRichiesta';
 import { ChipRiga, MODELLO_DAL_TECNICO } from '../selezione/RigheSolaLettura';
 import { ZoneSegnate } from '../selezione/ZoneSegnate';
 import { useSelezione, segnaInviata } from '@/lib/selezione/store';
@@ -77,7 +77,6 @@ export function PaginaContatti({ recapiti }: { recapiti: { telefono: string; ema
       <div className={contenitore}>
         <div className="max-w-[760px]">
           <h1 ref={titolo} tabIndex={-1} className="text-h1 outline-none">Messaggio inviato: ti ricontattiamo</h1>
-          <AvvisoDiProva className="mt-6" />
           <p className="mt-6 text-lead">Abbiamo ricevuto il messaggio e ti ricontattiamo nei prossimi giorni lavorativi. Intanto puoi guardare i prodotti o comporre una selezione con il configuratore.</p>
           <div className="mt-8 flex flex-col items-start gap-3 tablet:flex-row">
             <Link href="/prodotti/" className="btn btn-bordo">Sfoglia i prodotti<Freccia /></Link>

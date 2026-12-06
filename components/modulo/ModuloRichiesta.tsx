@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Freccia } from '../ui/Freccia';
-import { Info, CircleAlert } from 'lucide-react';
+import { CircleAlert } from 'lucide-react';
 
 type Campo = 'azienda' | 'piva' | 'cf' | 'email' | 'telefono' | 'consenso';
 const ORDINE: Campo[] = ['azienda', 'piva', 'cf', 'email', 'telefono', 'consenso'];
@@ -27,15 +27,6 @@ export function controlla(v: Valori): Partial<Record<Campo, string>> {
   if (telefono && !(/^\+?[\d\s./()-]+$/.test(telefono) && /^\d{6,15}$/.test(telefono.replace(/\D/g, '')))) e.telefono = 'Inserisci un numero valido: 0461 123456.';
   if (!v.consenso) e.consenso = 'Serve il consenso per inviare la richiesta.';
   return e;
-}
-
-export function AvvisoDiProva({ className = '' }: { className?: string }) {
-  return (
-    <p className={`su-grigio flex gap-3 rounded-field bg-surface-light p-3 ${className}`}>
-      <Info size={20} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 flex-none" />
-      <span>Versione di prova: nessuna richiesta viene inviata</span>
-    </p>
-  );
 }
 
 function Errore({ id, testo }: { id: string; testo?: string }) {
@@ -84,9 +75,8 @@ export function ModuloRichiesta({ etichettaNote, alInvio }: { etichettaNote: 'No
 
   return (
     <form ref={modulo} onSubmit={invia} noValidate method="post">
-      <AvvisoDiProva />
       <p className="sr-only" role="alert">{annuncio}</p>
-      <div className="mt-6 grid gap-5 tablet:grid-cols-2">
+      <div className="grid gap-5 tablet:grid-cols-2">
         <div className="tablet:col-span-2">{testo('azienda', 'Azienda o ente', false, { autoComplete: 'organization' })}</div>
         {testo('piva', 'Partita IVA', false, { inputMode: 'numeric', autoComplete: 'off' })}
         {testo('cf', 'Codice fiscale', true, { autoComplete: 'off', autoCapitalize: 'characters', spellCheck: false })}

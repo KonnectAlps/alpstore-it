@@ -2,7 +2,6 @@
 // Prezzo, lunghezza (se serve), pezzi e «Aggiungi alla selezione».
 import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
-import { Freccia } from '../ui/Freccia';
 import { useCatalogo } from '../ContestoCatalogo';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
 import { useSelezione, modifica, togli } from '@/lib/selezione/store';
@@ -77,7 +76,6 @@ export function BloccoSelezione({ id }: { id: string }) {
         <button type="submit" className="btn btn-primario" disabled={daScegliere}
           aria-describedby={daScegliere ? 'scegli-lunghezza' : undefined}>
           Aggiungi alla selezione
-          <Freccia />
         </button>
       </div>
       {daScegliere && <p id="scegli-lunghezza" className="mt-2 text-small text-muted tablet:pl-[114px]">Scegli la lunghezza</p>}

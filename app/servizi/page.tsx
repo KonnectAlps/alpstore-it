@@ -15,16 +15,9 @@ const PASSI = [
 ];
 
 const CONSEGNA = [
-  ['La linea è di KonnectAlps e viene concessa in uso.', 'Non si cede e non si rivende a terzi senza un accordo scritto.'],
-  ['Funziona solo su apparati forniti o approvati da noi.', 'Su altri apparati serve un progetto concordato con noi.'],
-  ["Prima dell'attivazione servono i dati dell'azienda.", 'Per legge si identifica il rappresentante con un documento.'],
-];
-
-// Tre livelli decorativi, come nel disegno: quello di mezzo ha il colore tenue della connettività.
-const LIVELLI = [
-  'desktop:ml-0 desktop:mr-16 bg-surface-light',
-  'desktop:mx-8 bg-[var(--svc-conn-soft)]',
-  'desktop:ml-16 desktop:mr-0 bg-surface-light',
+  ['Linea in uso', 'La linea è di KonnectAlps e viene concessa in uso. Non si cede e non si rivende a terzi senza un accordo scritto.'],
+  ['Apparati approvati', 'Funziona solo su apparati forniti o approvati da noi. Su altri apparati serve un progetto concordato con noi.'],
+  ['Dati e documenti', "Prima dell'attivazione servono i dati dell'azienda. Per legge si identifica il rappresentante con un documento."],
 ];
 
 export default function Pagina() {
@@ -51,21 +44,28 @@ export default function Pagina() {
 
       <section id="prima-della-consegna" className="mt-section scroll-mt-24" aria-labelledby="titolo-consegna">
         <h2 id="titolo-consegna" className="text-h3">Prima della consegna</h2>
-        <ul className="mt-8 grid gap-3 desktop:gap-0">
-          {CONSEGNA.map(([a, b], i) => (
-            <li key={a} className="su-grigio rounded-tile bg-surface-light p-5 desktop:grid desktop:grid-cols-12 desktop:items-center desktop:gap-gutter desktop:rounded-none desktop:bg-transparent desktop:p-0">
-              <p className="font-semibold desktop:col-span-3 desktop:font-normal">{a}</p>
-              <div aria-hidden="true" className={`relative hidden desktop:col-span-6 desktop:block ${i ? 'desktop:-mt-3' : ''}`}>
-                <span className="filetto absolute inset-x-0 top-1/2 border-t" />
-                <div className={`relative h-24 rounded-field ${LIVELLI[i]}`} />
+        <ol className="mt-8 grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-3">
+          {CONSEGNA.map(([titolo, testo], i) => (
+            <li key={titolo} className="su-grigio flex flex-col rounded-tile bg-surface-light p-6 tablet:last:col-span-2 desktop:last:col-span-1">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="tabular flex size-8 flex-none items-center justify-center rounded-pill bg-ink text-small font-semibold text-paper">
+                  {i + 1}
+                </span>
+                <span className="etichetta text-muted">Fase {i + 1}</span>
               </div>
-              <p className="mt-2 desktop:col-span-3 desktop:mt-0">{b}</p>
+              <h3 className="mt-4 text-h5">{titolo}</h3>
+              <p className="mt-3 text-muted">{testo}</p>
             </li>
           ))}
-        </ul>
-        <div className="mt-8 desktop:ml-[25%] desktop:w-1/2">
-          <p>Le regole complete sono nelle condizioni di servizio: leggile prima di inviare la richiesta.</p>
-          <Link href="/documenti/#condizioni-connettivita" className="btn btn-bordo mt-4">Condizioni di connettività<Freccia /></Link>
+        </ol>
+        <div className="su-grigio mt-gutter flex flex-col gap-4 rounded-tile bg-surface-light p-6 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-gutter">
+          <div className="min-w-0">
+            <h3 className="nome-prodotto">Condizioni complete del servizio</h3>
+            <p className="mt-1 max-w-[62ch] text-muted">Consulta le regole su concessione della linea, apparati ammessi e documenti richiesti prima di inviare la richiesta.</p>
+          </div>
+          <Link href="/documenti/#condizioni-connettivita" className="btn btn-bordo btn-a-capo w-full flex-none tablet:w-auto">
+            Condizioni di connettività<Freccia />
+          </Link>
         </div>
       </section>
     </div>

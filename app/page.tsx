@@ -18,13 +18,8 @@ const PASSI = [
   ['Prima della consegna', 'Per alcuni prodotti servono documenti o apparati approvati: te lo diciamo prima, nella scheda e nel riepilogo.'],
 ];
 
-// Ordine di visualizzazione dei marchi; quelli nuovi si aggiungono in coda da soli.
-const ORDINE_MARCHI = ['UniFi', 'Teltonika', 'MikroTik', 'ZTE'];
-
 export default function Home() {
-  const { esempi, ambiti, prodotti } = contenuti();
-  const posto = (m: string) => { const i = ORDINE_MARCHI.indexOf(m); return i < 0 ? ORDINE_MARCHI.length : i; };
-  const marchi = [...new Set(prodotti.map((p) => p.marca))].sort((a, b) => posto(a) - posto(b) || a.localeCompare(b, 'it'));
+  const { esempi, ambiti } = contenuti();
 
   return (
     <div className="contenitore">
@@ -58,7 +53,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section aria-labelledby="esempi" className="pt-section">
+      <section aria-labelledby="esempi" className="py-section">
         <h2 id="esempi" className="text-h2">Esempi di soluzione</h2>
         <ul className="mt-12 grid gap-tile tablet:grid-cols-2 desktop:grid-cols-4 desktop:gap-gutter">
           {esempi.filter((e) => e.inHome).map((e) => {
@@ -76,13 +71,6 @@ export default function Home() {
             <h3 className="nome-prodotto"><Link href="/esempi/" className="copri">Tutti gli esempi</Link></h3>
             <ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" className="freccia self-end" />
           </li>
-        </ul>
-      </section>
-
-      {/* Marchi in testo: i diritti d'uso dei loghi non sono confermati. */}
-      <section aria-label={`Marchi presenti nel catalogo: ${marchi.join(', ')}`} className="py-section">
-        <ul className="grid grid-cols-2 gap-gutter tablet:flex tablet:flex-wrap tablet:gap-x-12">
-          {marchi.map((m) => <li key={m} className="min-w-[120px] font-semibold text-muted">{m}</li>)}
         </ul>
       </section>
     </div>

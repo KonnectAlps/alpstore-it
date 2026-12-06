@@ -16,6 +16,9 @@
   }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
   .su-scuro :focus-visible { outline: var(--focus-ring-dark); }
+  button:not(:disabled, [aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]),
+  summary { cursor: pointer; }
 }
 
 @layer components {
@@ -66,6 +69,7 @@
   }
 
   /* Frecce dei riquadri interi cliccabili (non sono pulsanti) */
+  .area-link { cursor: pointer; }
   .freccia { transition: transform var(--dur-fast) var(--ease-out); flex: none; }
   .area-link:hover .freccia { transform: translateX(4px); }
 

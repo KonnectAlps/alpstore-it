@@ -3,7 +3,6 @@
 // La soluzione entra intera nella selezione; le voci si tolgono là.
 import { useEffect, useRef } from 'react';
 import { Calculator, ChevronDown, CircleHelp, MapPin } from 'lucide-react';
-import { Freccia } from '../ui/Freccia';
 import { Chip } from '../ui/ChipAmbito';
 import { useCatalogo } from '../ContestoCatalogo';
 import type { CasoDati, DatiConfiguratore } from '@/lib/configuratore/tipi';
@@ -246,7 +245,7 @@ export function Soluzione({ dati, soluzione, titolo, caso, oltre, stato, aggiorn
             <ul className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1" tabIndex={0} aria-label="Voci della soluzione"><Righe riepilogo={riepilogo} /></ul>
             <div className="mt-3 text-small text-muted">{note}</div>
             <div className="mt-4 flex flex-col items-start gap-3">
-              <button type="button" className="btn btn-primario" onClick={aggiungi}>Aggiungi alla selezione<Freccia /></button>
+              <button type="button" className="btn btn-primario" onClick={aggiungi}>Aggiungi alla selezione</button>
               <button type="button" className="btn btn-bordo btn-sm" onClick={modificaCaso}>Indietro</button>
             </div>
           </div>
@@ -256,7 +255,7 @@ export function Soluzione({ dati, soluzione, titolo, caso, oltre, stato, aggiorn
       <div ref={barra} className="barra-riepilogo flottante z-20 -mx-[var(--grid-margin)] mt-8 bg-paper px-[var(--grid-margin)] py-3 shadow-float desktop:hidden">
         <p className="font-semibold">Riepilogo · {vociTesto(riepilogo.quanteVoci)}</p>
         <div className="mt-1 text-small text-muted">{note}</div>
-        <button type="button" className="btn btn-primario mt-3 !flex w-full" onClick={aggiungi}>Aggiungi alla selezione<Freccia /></button>
+        <button type="button" className="btn btn-primario mt-3 !flex w-full" onClick={aggiungi}>Aggiungi alla selezione</button>
       </div>
     </div>
   );

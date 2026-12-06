@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
-import { Freccia } from '../ui/Freccia';
 import { Chip } from '../ui/ChipAmbito';
 import { useCatalogo } from '../ContestoCatalogo';
 import { AvvisoRimozione } from '../selezione/AvvisoRimozione';
@@ -92,7 +91,6 @@ export function useAzioneServizio(servizio: { id: string; nome: string }, soloAg
           aria-controls={!unoSolo && bersagli.length > 0 ? idElenco : undefined}
           onClick={(e) => { if (unoSolo) { rimettiFocus(e.currentTarget); aggiungi(mancanti[0]); } else if (bersagli.length) setEspanso((x) => !x); }}>
           Aggiungi<span className="sr-only"> {servizio.nome}</span>
-          <Freccia />
         </button>
       )}
       {bersagli.length === 0 && (
@@ -120,7 +118,6 @@ export function useAzioneServizio(servizio: { id: string; nome: string }, soloAg
                 ) : (
                   <button type="button" className="btn btn-bordo btn-sm" onClick={(e) => { rimettiFocus(e.currentTarget); aggiungi(b); }}>
                     Aggiungi a questo prodotto<span className="sr-only">: {nome}</span>
-                    <Freccia />
                   </button>
                 )}
               </li>
