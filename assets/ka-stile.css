@@ -442,3 +442,16 @@
  .ks .palco .w{padding-top:clamp(3rem,2rem + 6vw,5rem)!important;padding-bottom:clamp(3rem,2rem + 6vw,5rem)!important}
  .ks .passi button span{font-size:13px}
 }
+/* Palco con schermata del portale in cornice */
+.ks .palco .w{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 190px}
+.ks .palco .schermo{display:flex;justify-content:center}
+.ks .palco .schermo img{width:100%;max-width:720px;border-radius:14px;border:1px solid rgb(196 223 216/.35);box-shadow:0 30px 80px rgb(0 0 0/.6),0 0 0 6px rgb(17 19 17/.7);transform:perspective(1400px) rotateY(-8deg) rotateX(3deg);transition:opacity .35s,transform .8s var(--ease)}
+.ks .palco .schermo img:hover{transform:none}
+.ks .palco>.seta{opacity:.9}
+@media(max-width:860px){.ks .palco .w{grid-template-columns:1fr}.ks .palco .schermo img{transform:none}}
+/* Palco: la foto si vede nitida (ingrandita verso destra così il marchio stampato nell'angolo resta fuori) */
+.ks .palco>.bg img{filter:none;transform-origin:78% 30%;transform:scale(calc(1.35 - var(--p,0)*.1))}
+@media(max-width:860px){
+ .ks .palco>.bg img{filter:none;transform:scale(1.35)}
+ .ks .palco>.bg::after{background:linear-gradient(180deg,rgb(0 0 0/.75),rgb(0 0 0/.35) 55%,rgb(0 0 0/.7))}
+}
