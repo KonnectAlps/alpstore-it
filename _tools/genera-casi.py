@@ -13,7 +13,7 @@ pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).
 # ordine, foto (vere dove le abbiamo) e colore di ogni caso
 CASI = [
  ('famiglie-cooperative-backup-5g', '/img/foto/armadio-coop.mp4', '#ff9799'),
- ('negozio-montagna-5g-videosorveglianza', '/img/foto/val-badia.webp', '#faffa1'),
+ ('negozio-montagna-5g-videosorveglianza', '/img/foto/installazione-telecamera.webp', '#faffa1'),
  ('impianti-energia-zona-di-confine', FOTO('energia'), '#90fd94'),
  ('iot-impianti-remoti-accesso', FOTO('impianti'), '#ffcdaf'),
  ('pa-accessi-parcheggi', FOTO('parcheggi'), '#c9d7ff'),
@@ -21,7 +21,7 @@ CASI = [
 COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
 # foto della scheda nella pagina generale, se diversa da quella del caso
-CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/installazione-telecamera.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
+CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/val-badia.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
 # foto in più nella pagina del caso (dopo «cosa abbiamo fatto»): (immagine, didascalia, prodotto ritagliato?)
 GAL = {'negozio-montagna-5g-videosorveglianza': [
     ('/img/foto/unifi-udm-switch.webp', 'Dream Machine e switch UniFi, cavi corti e ordinati', 0),
