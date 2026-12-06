@@ -22,13 +22,14 @@ def testa(chip, tit, sotto=None, id_=None, chipcls='chipa'):
             + (f'<p class="lead mu" style="margin-top:16px;max-width:60ch" data-su>{sotto}</p>' if sotto else ''))
 
 
-def eroe(foto):
+def eroe(foto, giro=None):
     li = ''.join(
         f'<li class="t" data-su="{i%3+1}"><a class="copri" href="/prodotti/{u}/" aria-label="{e(al)}"></a>'
         + ('<span class="bollo">Λ AI</span>' if ai else '')
         + f'<div class="foto" style="height:220px"><img src="{im}" alt="{e(al)}" loading="lazy"></div><p class="did">{al}</p></li>'
         for i, (im, u, al, ai) in enumerate(foto))
-    return f'<ul class="gr eroe" style="list-style:none;padding:0;margin:clamp(2.5rem,2rem + 3vw,4.5rem) 0 0">{li}</ul>'
+    g = (f' data-giro><script type="application/json">{json.dumps([dict(i=a, u=b, n=c, ai=d) for a, b, c, d in giro], ensure_ascii=False)}</script' if giro else '')
+    return f'<ul class="gr eroe" style="list-style:none;padding:0;margin:clamp(2.5rem,2rem + 3vw,4.5rem) 0 0"{g}>{li}</ul>'
 
 
 def apertura(p):
@@ -38,7 +39,7 @@ def apertura(p):
         + (f'<img src="{x["img"]}" alt="" loading="lazy">' if x.get('img') else '')
         + f'<span class="cnt"><span class="disp" style="font-size:2rem;display:block">{x["t"]}</span><span style="display:block;margin-top:8px;color:#d7dcd9">{x["d"]}</span></span></button>'
         for i, x in enumerate(p.get('fisa', [])))
-    sotto = eroe(p['foto']) if p.get('foto') else f'<div class="fisa foto-f" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)" data-su="3">{fi}</div>'
+    sotto = eroe(p['foto'], p.get('giro')) if p.get('foto') else f'<div class="fisa foto-f" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)" data-su="3">{fi}</div>'
     b2 = btn(p['cta2'][0], p['cta2'][1], 'btn-b') if p.get('cta2') else ''
     return f'''<section id="top"{' data-net="top"' if p.get('net') else ''} style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem)">
 <span class="chipa" data-su>{p["chip"]}</span>
