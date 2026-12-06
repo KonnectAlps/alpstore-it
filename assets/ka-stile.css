@@ -457,3 +457,6 @@
 }
 /* Foto prodotto nella cornice colorata: fondo bianco suo, senza fondersi col colore (l'antenna resta bianca) */
 .ks .coppia .cr img.ct{mix-blend-mode:normal;background:#fff}
+/* Schermata del portale dentro la scheda d'apertura */
+.ks .fisa .fi img[src*="/portale/"]{object-fit:cover;object-position:left top;border-radius:10px;border:1px solid rgb(196 223 216/.35);box-shadow:0 14px 40px rgb(0 0 0/.5)}
+@media(max-width:760px){.ks .fisa.foto-f .fi img[src*="/portale/"]{height:70px}}
