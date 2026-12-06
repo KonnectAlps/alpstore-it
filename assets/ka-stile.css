@@ -155,3 +155,69 @@
 /* Filetti colorati dei prezzi anche sul chiaro */
 .ks .chiaro .t.b-iot{border-top:3px solid var(--iot)}.ks .chiaro .t.b-conn{border-top:3px solid #d6e000}.ks .chiaro .t.b-wifi{border-top:3px solid var(--wifi)}.ks .chiaro .t.b-cyber{border-top:3px solid #8ea6f0}
 .ks .chiaro .anim .nodo{stroke:#111311}.ks .chiaro .anim.k-conn .goccia{fill:#c2cc00}
+
+/* ===== Mattoncini delle pagine interne (effetti di konnectalps.it) ===== */
+.ks .chipo{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.75rem;font-weight:700;background:var(--menta);color:#000}
+.ks .chiaro .chipo{background:#111311;color:var(--menta)}
+/* Fisarmonica orizzontale: una scheda aperta, le altre strette con la scritta in verticale */
+.ks .fisa{display:flex;gap:12px;height:360px}
+.ks .fisa .fi{position:relative;flex:1;min-width:0;border-radius:var(--r-tile);overflow:hidden;cursor:pointer;background:#141414;border:1px solid #232323;transition:flex .6s var(--ease),background-color .4s;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:inherit;font:inherit}
+.ks .fisa .fi.aperta{flex:4;background:linear-gradient(160deg,#1b2422,#0d0d0d)}
+.ks .fisa .fi .ver{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:"Big Shoulders Display",system-ui;font-weight:700;font-size:1.6rem;color:#5f6b68;transition:opacity .3s}
+.ks .fisa .fi.aperta .ver{opacity:0}
+.ks .fisa .fi .cnt{opacity:0;transform:translateY(12px);transition:opacity .4s .15s,transform .4s .15s;max-width:46ch}
+.ks .fisa .fi.aperta .cnt{opacity:1;transform:none}
+.ks .fisa .fi .num{position:absolute;top:18px;left:22px;font-family:"Big Shoulders Display",system-ui;font-size:2.6rem;color:var(--menta);opacity:.9}
+.ks .fisa .fi img{position:absolute;right:-20px;top:20px;width:46%;max-height:70%;object-fit:contain;opacity:0;transition:opacity .5s .2s}
+.ks .fisa .fi.aperta img{opacity:.95}
+@media(max-width:760px){.ks .fisa{flex-direction:column;height:auto}.ks .fisa .fi{min-height:76px}.ks .fisa .fi.aperta{min-height:300px}.ks .fisa .fi .ver{transform:translate(-50%,-50%);left:50%}}
+/* Pannello grande con miniature: si clicca la miniatura, cambiano foto e testo */
+.ks .vetr{position:relative;border-radius:var(--r-tile);overflow:hidden;background:var(--foto);min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) 150px}
+.ks .vetr .gr-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px 220px 40px 46%}
+.ks .vetr .gr-f img{max-width:100%;max-height:420px;object-fit:contain;mix-blend-mode:multiply;transition:opacity .4s,transform .6s var(--ease)}
+.ks .vetr .txt{position:relative;z-index:1;align-self:center;padding:40px;max-width:44ch;color:#111311}
+.ks .vetr .txt h3{font-size:clamp(2rem,1.6rem + 1.4vw,3rem)}
+.ks .vetr .min{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:16px;align-self:center;background:rgb(17 19 17/.85);border-radius:16px;margin-right:16px}
+.ks .vetr .min button{all:unset;cursor:pointer;width:118px;height:78px;border-radius:10px;background:#dcdedc;position:relative;overflow:hidden;outline:2px solid transparent;transition:outline-color .2s}
+.ks .vetr .min button img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:6px}
+.ks .vetr .min button span{position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:700;color:#111311}
+.ks .vetr .min button[aria-pressed=true]{outline-color:var(--menta)}
+.ks .vetr .min button:focus-visible{outline-color:#fff}
+@media(max-width:860px){.ks .vetr{grid-template-columns:1fr;min-height:0}.ks .vetr .gr-f{position:relative;padding:24px;height:260px}.ks .vetr .min{flex-direction:row;overflow-x:auto;margin:0 16px 16px}.ks .vetr .min button{flex:none;width:96px;height:66px}}
+/* Pulsanti-filtro */
+.ks .filtri{display:flex;flex-wrap:wrap;gap:8px}
+.ks .filtri button{all:unset;cursor:pointer;border:1px solid currentColor;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;transition:background-color .2s,color .2s}
+.ks .filtri button[aria-pressed=true]{background:#ffcdaf;border-color:#ffcdaf;color:#111311}
+.ks .filtri button:focus-visible{outline:2px solid var(--menta);outline-offset:2px}
+/* Riga di schede-numero che scorre di lato */
+.ks .striscia{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.ks .striscia .sn{flex:0 0 270px;scroll-snap-align:start;height:300px;border-radius:var(--r-tile);background:#2b302d;color:#fffffa;padding:22px;display:flex;flex-direction:column;transition:background-color .4s var(--ease),color .4s}
+.ks .striscia .sn:hover,.ks .striscia .sn.vista{background:var(--sn,#ff8336);color:#111311}
+.ks .striscia .sn .big{font-family:"Big Shoulders Display",system-ui;font-weight:700;font-size:4rem;line-height:1;margin-top:10px}
+.ks .striscia .sn .gfx{margin-top:auto}
+.ks .batt{display:flex;gap:6px;border:3px solid currentColor;border-radius:12px;padding:6px;width:150px;position:relative}
+.ks .batt::after{content:"";position:absolute;right:-9px;top:30%;width:6px;height:40%;background:currentColor;border-radius:0 3px 3px 0}
+.ks .batt i{flex:1;height:34px;border-radius:5px;background:currentColor;opacity:.15;animation:ks-carica 2.5s steps(1) infinite}
+.ks .batt i:nth-child(2){animation-delay:.4s}.ks .batt i:nth-child(3){animation-delay:.8s}.ks .batt i:nth-child(4){animation-delay:1.2s}
+@keyframes ks-carica{0%{opacity:.15}20%,100%{opacity:1}}
+.ks .barra{height:14px;border-radius:7px;background:rgb(0 0 0/.15);overflow:hidden}.ks .barra b{display:block;height:100%;width:0;background:currentColor;border-radius:7px;transition:width 1.6s var(--ease)}
+.ks .sn.vista .barra b{width:var(--w,80%)}
+/* Terminale che scrive */
+.ks .term{background:#0b0d0c;border:1px solid #1f2a27;border-radius:16px;padding:20px 22px;font:14px/1.7 "KA Mono",ui-monospace,monospace;color:#cfd8d5;white-space:pre-wrap;min-height:220px}
+.ks .term .c{color:var(--menta)}.ks .term .g{color:#6b7774}
+/* Domande che si aprono */
+.ks details.faq{border-top:1px solid rgb(17 19 17/.14);padding:18px 0}
+.ks details.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:1.1rem}
+.ks details.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:#111311;color:var(--menta);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease)}
+.ks details.faq[open] summary::after{transform:rotate(45deg)}
+.ks details.faq summary::-webkit-details-marker{display:none}
+/* Tabella a confronto */
+.ks .conf{width:100%;border-collapse:collapse;font-size:15px}
+.ks .conf th,.ks .conf td{padding:14px 12px;border-bottom:1px solid #2a2a2a;text-align:left}
+.ks .conf th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muto);font-weight:500}
+.ks .conf td.si{color:var(--menta);font-weight:700}
+@media(prefers-reduced-motion:reduce){.ks .fisa .fi,.ks .batt i{transition:none;animation:none}.ks .batt i{opacity:1}}
+.ks .chiaro .scuro .me{color:var(--menta)}
+.ks .vetr .gr-f{padding:36px 200px 36px 42%}
+.ks .vetr .gr-f img{width:100%;height:100%;max-height:440px}
+@media(max-width:860px){.ks .vetr .gr-f{padding:20px}}
