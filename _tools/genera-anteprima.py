@@ -34,7 +34,8 @@ def sistema(s, pelle):
     s = link_interni(s)
     if pelle:
         s = s.replace('</head>', '<link rel="stylesheet" href="/assets/ka-pelle.css"></head>', 1)
-        s = s.replace('</body>', '<script src="/assets/ka-pelle.js" defer></script></body>', 1)
+        i = s.rfind('</body>')  # l'ultimo: dentro gli script ci possono essere stringhe con '</body>'
+        s = s[:i] + '<script src="/assets/ka-pelle.js" defer></script>' + s[i:]
     s = re.sub(r'(<main\b)', BANNER + r'\1', s, count=1)
     return s
 

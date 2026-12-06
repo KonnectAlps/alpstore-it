@@ -1363,7 +1363,7 @@ class Component extends DCLogic {
         '<div class="ft"><div class="mu">0471 840048 · commerciale@konnectalps.it · alpstore.it</div><div class="mu">KonnectAlps S.r.l. · Via Praga 5, 38121 Trento · P.IVA 02805640220</div></div>' +
         '<p class="mu" style="margin-top:10px">Questo documento è un riepilogo, non un’offerta né un contratto. I prezzi possono variare con i listini dei produttori (per esempio per i rincari di memorie e componenti): valgono prezzi e condizioni dell’offerta che riceverai.</p>' +
         '<div class="np"><button type="button" onclick="window.print()">Stampa o salva PDF</button></div>' +
-        '<script>window.onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)}<\/script><script src="/assets/ka-pelle.js" defer></script></body></html>');
+        '<script>window.onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)}<\/script></body></html>');
       const H = w.document.h;
       const css = H.slice(H.indexOf('<style>') + 7, H.indexOf('</style>'));
       const body = H.slice(H.indexOf('<body>') + 6, H.lastIndexOf('<div class="np">'));
@@ -1511,4 +1511,4 @@ return Component})();mount(Component,"app","tp");</script><script type="applicat
 <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; border-top: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: #8c8c8c; font-size: 13px;">
 <span>© 2026 AlpStore è un marchio di KonnectAlps S.r.l. · Via Praga 5, 38121 Trento (TN) · P.IVA 02805640220 · REA TN-251228</span><span>Servizi riservati alle imprese con partita IVA e alla pubblica amministrazione</span></div>
 <script src="/assets/docs.js" defer></script>
-</footer></body></html>
+</footer><script src="/assets/ka-pelle.js" defer></script></body></html>
