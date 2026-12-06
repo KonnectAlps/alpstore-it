@@ -24,6 +24,8 @@ SET = {
  'industria': ('#faffa1', ['teltonika-trb500', 'teltonika-rutx50', 'mikrotik-knot', 'unifi-superlink-environmental']),
  'telecamere': ('#ff9799', ['unifi-ai-pro', 'unifi-ai-lpr', 'unifi-g6-turret', 'unifi-g6-bullet']),
 }
+FOTO = runpy.run_path(os.path.join(ROOT, '_tools', 'servizi', '_foto.py'))['F']
+FT = {'freddo': 'freddo', 'hotel': 'hotel', 'energia': 'energia', 'cantieri': 'cantieri', 'flotte': 'flotte', 'negozi': 'negozi', 'cantine': 'cantine', 'farmacie': 'farmacie', 'industria': 'industria', 'telecamere': 'parcheggi'}
 RGB = ['196 223 216', '255 131 54', '201 215 255', '248 56 255']
 pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 
@@ -85,7 +87,7 @@ def costruisci(nome, s):
         if h2: inner = inner.replace(h2.group(0), '', 1)
         corpo.append(f'<section class="sez libero"><div class="w">' + (G['testa'](chipx, tit) if tit else '') + f'<div class="lib" data-su>{libero(inner)}</div></div></section>')
     p = {'chip': chip, 'h1': h1, 'lead': lead, 'fisa': fisa or [], 'loghi': [chip.split('·')[-1].strip().upper(), 'ALPS IOT', '5G', 'UNIFI', 'TELTONIKA', 'MIKROTIK']}
-    q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{acc}">', G['apertura'](p), G['loghi'](p['loghi']), '<div class="chiaro">']
+    q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{acc}">', G['apertura'](p), f'<div class="allarga" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)"><img src="{FOTO(FT[nome])}" alt="" loading="lazy"></div>', G['loghi'](p['loghi']), '<div class="chiaro">']
     q += corpo
     q.append(G['finali']([
         {'chip': 'La tua pianta', 'h': 'Segna gli apparati sulla pianta.', 'p': 'Carica la pianta della sede, metti sensori, router e telecamere dove servono e scarica il PDF da allegare alla richiesta.', 'cta': 'Prova la pianta', 'href': '/pianta/'},
@@ -94,7 +96,23 @@ def costruisci(nome, s):
     return s[:a] + '\n'.join(q) + s[b + 7:]
 
 
+def indice():
+    base = subprocess.run(['git', 'show', 'main:settori/index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    a = base.index('<main'); b = base.index('</main>')
+    schede = re.findall(r'<a href="/settori/([^/]+)/"[^>]*>\s*<div[^>]*>(.*?)</div>\s*<div[^>]*>(.*?)</div>\s*</a>', base[a:b], re.S)
+    card = ''.join(f'''<a class="t caso" href="/settori/{n}/" data-su="{i % 3 + 1}"><div class="ft"><img src="{FOTO(FT[n])}" alt="" loading="lazy"></div><div class="pad"><span class="chipa" style="background:{SET[n][0]}">{pulisci(t).rstrip(' >')}</span><p class="mu" style="margin-top:12px">{pulisci(d)}</p><p style="margin-top:14px;font-weight:600">Vedi il settore <span class="fr">→</span></p></div></a>''' for i, (n, t, d) in enumerate(schede) if n in SET)
+    corpo = f'''<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:#c4dfd8"><section id="top" data-net="top" style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem);padding-bottom:clamp(2rem,1rem + 3vw,4rem)"><span class="chipa" data-su>Settori</span>
+<h1 style="margin-top:18px" data-su>Ogni settore ha i suoi problemi.<br><span class="me">Noi partiamo da quelli.</span></h1><p class="lead" style="margin-top:18px;max-width:52ch" data-su="2">Alps IoT, Connessione 5G, telecamere e sensori, configurati per il lavoro che fai.</p></div></section>
+<div class="chiaro"><section class="sez" style="padding-bottom:var(--sez)"><div class="w"><div class="gr casi">{card}</div></div></section>''' + G['finali']([
+        {'chip': 'La tua pianta', 'h': 'Segna gli apparati sulla pianta.', 'p': 'Carica la pianta della sede, metti sensori, router e telecamere dove servono e scarica il PDF da allegare alla richiesta.', 'cta': 'Prova la pianta', 'href': '/pianta/'},
+        {'chip': 'Progetto', 'h': 'Il tuo settore non c’è?', 'p': 'Raccontaci cosa fai: partiamo dal tuo problema, come per gli altri.', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/'}]) + '</div></main><script src="/assets/ka-moto.js" defer></script>'
+    open(os.path.join(ROOT, 'settori', 'index.html'), 'w', encoding='utf-8').write(base[:a] + corpo + base[b + 7:])
+    print('ok indice', len(schede))
+
+
 def main():
+    if sys.argv[1] == 'indice':
+        return indice()
     nomi = list(SET) if sys.argv[1] == 'tutti' else sys.argv[1:]
     for nome in nomi:
         s = subprocess.run(['git', 'show', f'main:settori/{nome}/index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
