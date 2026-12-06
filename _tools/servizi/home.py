@@ -66,7 +66,7 @@ PAGINA = {
   'term': ['<span class="c">$ controllo sede</span> <span class="g"># esempio</span>', 'apparati esposti su internet ... 0', 'DNS protetto .................. attivo', 'password e firmware ........... gestiti da noi', 'allarmi ....................... 0', '<span class="c">→ È tutto a posto.</span>']},
  'coppia': [
   {'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore con la linea in montagna', 'pos': '88% 50%', 't': 'Anche dove non arriva nessuno', 'd': 'Rifugi e strutture isolate: connessione, temperatura, allagamenti e telecamere sotto controllo.'},
-  {'img': '/img/prodotti/zte-mc889-pro.webp', 'alt': 'Router 5G ZTE MC889 Pro', 'ct': 1, 'c': '#faffa1', 't': 'Caso studio: casse sempre aperte', 'd': 'Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G. <a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'}],
+  {'img': '/img/foto/armadio-rete-negozio.webp', 'alt': 'L’armadio di rete della Famiglia Cooperativa Perginese', 'pos': '50% 50%', 'c': '#faffa1', 't': 'Caso studio: casse sempre aperte', 'd': 'Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G. <a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'}],
  'metodo': {'chip': 'Come funziona', 'tit': 'Quattro passi, poi ci pensiamo noi.', 'passi': [
   ('1', 'Ci racconti', 'Scegli il caso d’uso, quanti mezzi o sedi, cosa vuoi vedere.'),
   ('2', 'Prepariamo', 'Connettività, router, telecamere e sensori configurati e protetti da noi.'),
