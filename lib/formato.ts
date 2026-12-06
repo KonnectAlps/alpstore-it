@@ -10,7 +10,7 @@ export const vociTesto = (n: number) => (n === 1 ? '1 voce' : `${n} voci`);
 /** Prezzo nelle card e nelle righe di elenco. */
 export function prezzoCard(p: { prezzo: number | null; varianti: { prezzo: number }[] }): string {
   if (p.prezzo === null) return 'Su richiesta';
-  return `${p.varianti.length ? 'da ' : ''}${euro(p.prezzo)} + IVA`;
+  return `${p.varianti.length ? 'da ' : ''}${euro(p.prezzo)}`;
 }
 
 const due = (n: number) => String(n).padStart(2, '0');

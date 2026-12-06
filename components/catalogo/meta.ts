@@ -6,7 +6,7 @@ const coda = (pagina: number) => (pagina > 1 ? ` · pagina ${pagina}` : '');
 export function metaCatalogo(pagina: number): Metadata {
   return {
     title: `Catalogo prodotti: router 5G, IoT, telecamere · AlpStore${coda(pagina)}`,
-    description: `${contenuti().prodotti.length} prodotti per imprese ed enti: router 5G, gateway IoT, Wi-Fi 7, telecamere e controllo accessi. Prezzo di listino IVA esclusa o su richiesta.`,
+    description: `${contenuti().prodotti.length} prodotti per imprese ed enti: router 5G, gateway IoT, Wi-Fi 7, telecamere e controllo accessi. Prezzo di listino o su richiesta.`,
   };
 }
 

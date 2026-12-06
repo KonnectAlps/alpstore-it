@@ -62,7 +62,7 @@ export function BloccoSelezione({ id }: { id: string }) {
 
       <p className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1" aria-live="polite">
         <span className="tabular text-[24px] font-semibold leading-tight">
-          {prezzo === null ? 'Prezzo su richiesta' : `${daScegliere ? 'da ' : ''}${euro(prezzo, conCentesimi)} · IVA esclusa`}
+          {prezzo === null ? 'Prezzo su richiesta' : `${daScegliere ? 'da ' : ''}${euro(prezzo, conCentesimi)}`}
         </span>
         {prezzo !== null && <span className="text-small text-muted">Prezzo di listino</span>}
       </p>

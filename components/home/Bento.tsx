@@ -29,7 +29,7 @@ export function Bento() {
     { chiave: 'catalogo', nodo: (
       <li className="su-grigio flex min-h-[280px] flex-col rounded-tile bg-surface-light p-6 tablet:col-span-2 tablet:min-h-[328px] desktop:col-start-1 desktop:row-start-2">
         <h2 className="max-w-[14em] text-h4">Il catalogo completo, suddiviso per ambito</h2>
-        <p className="mt-4 max-w-[52ch]">Apparati di rete, IoT, videosorveglianza e Wi-Fi, con prezzo di listino IVA esclusa o «Su richiesta».</p>
+        <p className="mt-4 max-w-[52ch]">Apparati di rete, IoT, videosorveglianza e Wi-Fi, con prezzo di listino o «Su richiesta».</p>
         <p className="mt-auto pt-6">
           <Link href="/prodotti/" className="btn btn-bordo">Sfoglia i prodotti<Freccia /></Link>
         </p>

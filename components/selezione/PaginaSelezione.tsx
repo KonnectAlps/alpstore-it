@@ -252,7 +252,7 @@ export function PaginaSelezione() {
               ))}
               {posto === r.righe.length && notaRimozione}
             </ul>
-            <p className="mt-3 text-small text-muted">IVA esclusa</p>
+            
             <ZoneSegnate zone={r.zone} className="mt-8" modificabili />
             <AltriServizi />
           </div>

@@ -84,7 +84,7 @@ export function Soluzione({ dati, soluzione, titolo, caso, oltre, stato, aggiorn
   const monitoraggio = servizi.some((x) => x.scelto && dati.testiServizi[x.id]?.linea);
   const note = (
     <>
-      <p>{['Prezzi di listino, IVA esclusa.', notaEscluse(riepilogo)].filter(Boolean).join(' ')}</p>
+      <p>{['Prezzi di listino.', notaEscluse(riepilogo)].filter(Boolean).join(' ')}</p>
       {monitoraggio && <p className="mt-1">Monitoraggio della linea incluso nel servizio.</p>}
     </>
   );

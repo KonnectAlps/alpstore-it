@@ -25,8 +25,8 @@ export function PiePagina() {
       <div className="contenitore pb-24 pt-16 desktop:pt-32">
         <div className="grid gap-x-gutter gap-y-12 tablet:grid-cols-2 desktop:grid-cols-4 large:grid-cols-12">
           <div className="tablet:col-span-2 desktop:col-span-4 large:col-span-4">
-            <p className="font-display text-[32px] text-paper-warm">AlpStore</p>
-            <p className="mt-3 max-w-[40ch]">AlpStore è il catalogo di KonnectAlps per imprese e pubblica amministrazione.</p>
+            <p className="font-display text-[32px] text-paper-warm">AlpStore<span className="menta">.</span></p>
+            <p className="mt-3 max-w-[40ch]">Configurato da noi. Controllato da te. AlpStore by KonnectΛlps, per aziende e pubblica amministrazione.</p>
           </div>
           <Colonna titolo="Catalogo">
             <Voce href="/prodotti/">Prodotti</Voce>

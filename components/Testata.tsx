@@ -47,7 +47,7 @@ export function Testata({ accediUrl }: { accediUrl: string }) {
     <header className="sticky top-0 z-40 bg-paper">
       <div className="filetto border-b">
         <div className="contenitore flex h-16 items-center gap-6 tablet:h-[72px] large:grid large:grid-cols-12 large:gap-gutter">
-          <Link href="/" className="font-display flex min-h-target items-center text-[28px] large:col-span-2">AlpStore</Link>
+          <Link href="/" className="font-display flex min-h-target items-center text-[28px] large:col-span-2">AlpStore<span className="menta">.</span></Link>
           <nav aria-label="Principale" className="hidden desktop:block large:col-span-7">
             <ul className="flex gap-1 large:gap-3">
               {VOCI.map((v) => (

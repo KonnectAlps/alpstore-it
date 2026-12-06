@@ -141,7 +141,7 @@ export async function creaDocumentoPdf(selezione: Selezione, catalogo: CatalogoB
     p.linea();
   }
   p.spazio(2);
-  p.testo(`IVA esclusa.${notaEscluse(r) ? ` ${notaEscluse(r)}` : ''}`);
+  if (notaEscluse(r)) p.testo(notaEscluse(r));
 
   const sezione = (titolo: string, alta: number) => {
     p.spazio(6);

@@ -19,21 +19,21 @@
   --hairline-dark: rgb(255 255 250 / 16%); /* filetti su scuro */
 
   /* ── Colore: primary (solo CTA e dettagli di brand) ───────────── */
-  --color-primary: #90fd94;
-  --color-primary-hover: #7fe885;
+  --color-primary: #c4dfd8;          /* menta AlpStore */
+  --color-primary-hover: #bed7d0;
   --color-primary-active: color-mix(in oklab, var(--color-primary) 85%, var(--color-ink));
-  --color-on-primary: #111311;
+  --color-on-primary: #000000;
   --color-surface-light-active: color-mix(in oklab, var(--color-surface-light) 85%, var(--color-ink)); /* attivo ghost su chiaro (≈ #cacaca) */
 
   /* ── Colore: servizi (mai su testo; forte = piccolo, soft = grande) */
-  --svc-iot: #ff8336;
-  --svc-iot-soft: #ffcdaf;
-  --svc-cyber: #c9d7ff;            /* un solo valore, come in KonnectAlps */
-  --svc-cyber-soft: #c9d7ff;
-  --svc-conn: #f3ff14;
-  --svc-conn-soft: #faffa1;
-  --svc-wireless: #f838ff;
-  --svc-wireless-soft: #fcafff;
+  --svc-iot: #c4dfd8;
+  --svc-iot-soft: #d8ebe5;
+  --svc-cyber: #d8ebe5;
+  --svc-cyber-soft: #d8ebe5;
+  --svc-conn: #e6d5a8;
+  --svc-conn-soft: #f0e6c8;
+  --svc-wireless: #a8c4de;
+  --svc-wireless-soft: #cfdeec;
   /* Videosorveglianza = neutro, senza bordo: --color-surface-light su chiaro, --color-surface-dark su scuro */
 
   /* ── Colore: stati (proposto) ─────────────────────────────────── */
@@ -41,7 +41,7 @@
   --color-error-text: #b91c1c;     /* testo su chiaro (6,5:1 su bianco) */
   --color-error-on-dark: #ff6568;  /* su ink (6,5:1) */
   --color-success-text: #1f6b35;   /* testo su chiaro (6,5:1) */
-  --color-success-on-dark: #90fd94;
+  --color-success-on-dark: #c4dfd8;
 
   /* ── Tipografia ───────────────────────────────────────────────── */
   --font-sans: "Roboto", system-ui, sans-serif;
@@ -92,7 +92,7 @@
 
   /* ── Ombre e motion ───────────────────────────────────────────── */
   --shadow-float: 0 8px 24px rgb(17 19 17 / 12%); /* solo elementi flottanti (nav pill, pannelli in overlap) */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-slow: 400ms;

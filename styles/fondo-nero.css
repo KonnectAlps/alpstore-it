@@ -4,16 +4,18 @@
 @media screen {
   html[data-fondo="nero"] {
     color-scheme: dark;
-    --color-paper: #111311;
-    --color-ink: #fffffa;
-    --color-surface-light: #2e3530;
-    --color-surface-light-active: color-mix(in oklab, #2e3530 80%, #fffffa);
-    --color-text-muted: #a1b2a8;
-    --color-error-text: #ff6568;
-    --color-success-text: #90fd94;
-    --hairline-light: rgb(255 255 250 / 16%);
-    --color-primary-active: color-mix(in oklab, var(--color-primary) 85%, #111311);
-    --focus-ring: 2px solid #fffffa;
+    --color-paper: #000000;
+    --color-ink: #ffffff;
+    --color-surface-light: #111111;
+    --color-surface-dark: #1a1a1a;
+    --color-surface-light-active: #1a1a1a;
+    --color-text-muted: #8c8c8c;
+    --color-error-text: #e8a9a9;
+    --color-success-text: #c4dfd8;
+    --hairline-light: #363636;
+    --hairline-dark: #363636;
+    --color-primary-active: #bed7d0;
+    --focus-ring: 2px solid #c4dfd8;
   }
 
   /* Pausa bianca: fascia a tutta larghezza con i valori chiari di tokens.css */
@@ -37,19 +39,27 @@
   }
   /* Le variabili cambiate sulla fascia devono arrivare anche al contorno del focus */
   html[data-fondo="nero"] .pausa :focus-visible { outline: var(--focus-ring); }
+  /* Nella pausa chiara: scritte nere, pulsanti neri con testo menta (tema chiaro scelto da Ezio il 29/11) */
+  html[data-fondo="nero"] .pausa .btn-primario { background: #000; color: #c4dfd8; }
+  html[data-fondo="nero"] .pausa .btn-primario .btn-icona { background: #c4dfd8; color: #000; }
+  html[data-fondo="nero"] .pausa .menta { color: #000; }
+  /* Menta come accento: parole in evidenza e overline */
+  html[data-fondo="nero"] .menta { color: #c4dfd8; }
+  html[data-fondo="nero"] .card-menta { border: 1px solid #363636; transition: border-color var(--dur-base) var(--ease-out); }
+  html[data-fondo="nero"] .card-menta:hover { border-color: #c4dfd8; }
 
   /* Sulle etichette colorate il testo resta nero */
   html[data-fondo="nero"] .chip:not(.chip-neutro) { color: #111311; }
 
   /* Il piè di pagina resta nero, separato da un filetto */
-  html[data-fondo="nero"] footer.su-scuro { background: #111311; border-top: 1px solid var(--hairline-dark); }
+  html[data-fondo="nero"] footer.su-scuro { background: #000000; border-top: 1px solid #363636; }
 
   /* Sul nero l'ombra non si vede: gli elementi flottanti si staccano sia dal fondo nero sia dalle card grigie */
   html[data-fondo="nero"] .flottante {
-    background: #1c211d;
-    --color-paper: #1c211d;
-    --color-surface-light: #111311;
-    border-color: rgb(255 255 250 / 28%);
+    background: #1a1a1a;
+    --color-paper: #1a1a1a;
+    --color-surface-light: #111111;
+    border-color: #363636;
     box-shadow: 0 16px 40px rgb(0 0 0 / 65%);
   }
 }

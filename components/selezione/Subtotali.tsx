@@ -15,7 +15,7 @@ export function Subtotali({ riepilogo, className = '' }: { riepilogo: Riepilogo;
           ))}
         </dl>
       )}
-      <p className="mt-2 text-small text-muted">IVA esclusa.{nota && ` ${nota}`}</p>
+      {nota && <p className="mt-2 text-small text-muted">{nota}</p>}
     </div>
   );
 }

@@ -23,7 +23,7 @@ const minuscola = (t: string) => (/^\p{Lu}\p{Ll}*(?=\s|,|\.|$)/u.test(t) ? t[0].
 export async function generateMetadata({ params }: Parametri): Promise<Metadata> {
   const p = trova((await params).nome);
   const prezzo = p.prezzo === null ? 'Prezzo su richiesta.'
-    : `Prezzo di listino ${p.varianti.length ? 'da ' : ''}${euro(p.prezzo)} + IVA.`;
+    : `Prezzo di listino ${p.varianti.length ? 'da ' : ''}${euro(p.prezzo)}.`;
   return {
     title: `${p.nome}${p.ruolo ? `: ${p.ruolo}` : ''} · AlpStore`,
     description: `${p.nome}: ${minuscola(p.descrizione)} ${prezzo}`,
