@@ -18,7 +18,7 @@ const DOCS = (() => { const i = src.indexOf('const DOCS = {'); const j = src.ind
 const ACC = { cam: '#ff9799', sens: '#faffa1', acc: '#c9d7ff', rete: '#a1fffc', router: '#ffcdaf', iot: '#90fd94', out: '#fcafff', pers: '#c9d7ff' };
 // Vendita solo ad aziende e PA: nessun reso (Ezio, 16/11/2026). Le spese di spedizione dipendono dall'ordine: niente tariffa fissa nei dati.
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'IT', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' };
-const BRAND = { UNIFI: 'UniFi', TELTONIKA: 'Teltonika', MIKROTIK: 'MikroTik', ZTE: 'ZTE', 'GL.INET': 'GL.iNet' };
+const BRAND = { UNIFI: 'UniFi', TELTONIKA: 'Teltonika', MIKROTIK: 'MikroTik', ZTE: 'ZTE', 'GL.INET': 'GL.iNet', DIGITUS: 'Digitus' };
 const fitDesc = (s, suffix, max = 155) => {
   if ((s + suffix).length <= max) return s + suffix;
   if (s.length <= max) return s;
