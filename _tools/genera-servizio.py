@@ -178,7 +178,20 @@ def main():
     nome = sys.argv[1]
     p = runpy.run_path(os.path.join(ROOT, '_tools', 'servizi', f'{nome}.py'))['PAGINA']
     rel = 'index.html' if nome == 'home' else f'{nome}/index.html'
-    base = subprocess.run(['git', 'show', f'main:{rel}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    r = subprocess.run(['git', 'show', f'main:{rel}'], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode == 0:
+        base = r.stdout
+    else:  # pagina nuova: testa e piè di pagina da /iot/, con titolo, descrizione e indirizzo della pagina
+        import html as _h, re as _re
+        base = subprocess.run(['git', 'show', 'main:iot/index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        m = p['meta']; t, d, u = _h.escape(m['title']), _h.escape(m['desc']), m['url']
+        base = _re.sub(r'<title>.*?</title>', f'<title>{t}</title>', base, count=1, flags=_re.S)
+        base = _re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*', lambda x: x.group(1) + d, base)
+        base = _re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda x: x.group(1) + t, base)
+        base = _re.sub(r'(<link rel="canonical" href=")[^"]*', lambda x: x.group(1) + u, base)
+        base = _re.sub(r'(<meta property="og:url" content=")[^"]*', lambda x: x.group(1) + u, base)
+        base = _re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + __import__('json').dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': m['title'], 'description': m['desc'], 'url': u, 'inLanguage': 'it-IT', 'publisher': {'@type': 'Organization', 'name': 'KonnectAlps S.r.l.', 'url': 'https://alpstore.it/'}}, ensure_ascii=False) + '</script>', base, count=1, flags=_re.S)
+        os.makedirs(os.path.join(ROOT, os.path.dirname(rel)), exist_ok=True)
     a = base.index('<main'); b = base.index('</main>') + 7
     out = base[:a] + costruisci(p) + base[b:]
     open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(out)
