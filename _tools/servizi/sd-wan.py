@@ -1,5 +1,6 @@
 # Pagina /sd-wan/ — testi e prezzi dalla pagina pubblicata su main (06/12/2026).
 P = lambda k: f'/img/prodotti/{k}.webp'
+FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F']
 PAGINA = {
  'acc': '#90fd94',
  'chip': 'SD-WAN · bonding · continuità',
@@ -28,10 +29,10 @@ PAGINA = {
   ('SD-WAN Bonding', 'Su progetto', '', 'In base a sedi, linee e banda. Linee sommate, chiamate e VPN senza interruzioni, con Teltonika WANplex o il concentratore KonnectAlps.'),
   ('SD-WAN Multisede', 'Su progetto', '', 'In base a sedi, linee e banda. IP statico unico, sedi in rete privata cifrata, priorità a voce e casse.')]},
  'linguette': {'chip': 'Per chi è', 'tit': 'Una soluzione per ogni sede.', 'voci': [
-  {'nome': 'Negozi', 'chip': 'Catene di negozi', 'h': 'Casse sempre aperte.', 'p': 'Priorità a casse e pagamenti, e tutte le sedi in un’unica rete privata.', 'img': '/img/prodotti/zte-mc889-pro.webp', 'bh': 'Caso studio', 'bp': '<a href="/casi-studio/famiglie-cooperative-backup-5g/">Famiglia Cooperativa Perginese</a>.'},
-  {'nome': 'Uffici', 'chip': 'Uffici', 'h': 'Chiamate e VPN che non cadono.', 'p': 'Con il bonding le linee si sommano e le videochiamate non si interrompono.', 'img': P('teltonika-rutx50'), 'bh': 'Bonding', 'bp': 'Su progetto, in base alle linee.'},
-  {'nome': 'Hotel', 'chip': 'Hotel', 'h': 'Ospiti e reception sempre online.', 'p': 'Più linee insieme e un IP statico unico per centralino, telecamere e accessi da remoto.', 'img': P('mikrotik-atl-5g-r16'), 'bh': 'Multisede', 'bp': 'IP statico unico che non cambia.'},
-  {'nome': 'Cantieri', 'chip': 'Cantieri e mezzi', 'h': 'Linee mobili e satellite insieme.', 'p': 'Con WANplex attivato da remoto, senza apparati in più in sede.', 'img': P('teltonika-rutm50'), 'bh': 'Teltonika WANplex', 'bp': 'Attivazione da remoto.'}]},
+  {'nome': 'Negozi', 'chip': 'Catene di negozi', 'h': 'Casse sempre aperte.', 'p': 'Priorità a casse e pagamenti, e tutte le sedi in un’unica rete privata.', 'img': FOTO('negozi'), 'bh': 'Caso studio', 'bp': '<a href="/casi-studio/famiglie-cooperative-backup-5g/">Famiglia Cooperativa Perginese</a>.'},
+  {'nome': 'Uffici', 'chip': 'Uffici', 'h': 'Chiamate e VPN che non cadono.', 'p': 'Con il bonding le linee si sommano e le videochiamate non si interrompono.', 'img': FOTO('uffici'), 'bh': 'Bonding', 'bp': 'Su progetto, in base alle linee.'},
+  {'nome': 'Hotel', 'chip': 'Hotel', 'h': 'Ospiti e reception sempre online.', 'p': 'Più linee insieme e un IP statico unico per centralino, telecamere e accessi da remoto.', 'img': FOTO('hotel'), 'bh': 'Multisede', 'bp': 'IP statico unico che non cambia.'},
+  {'nome': 'Cantieri', 'chip': 'Cantieri e mezzi', 'h': 'Linee mobili e satellite insieme.', 'p': 'Con WANplex attivato da remoto, senza apparati in più in sede.', 'img': FOTO('cantieri'), 'bh': 'Teltonika WANplex', 'bp': 'Attivazione da remoto.'}]},
  'confronto': {'chip': 'Confronto diretto', 'tit': 'Più linee contro una linea sola.', 'sotto': 'Cosa cambia per la sede quando la linea si ferma.', 'noi': 'SD-WAN Bonding', 'loro': 'Una linea sola',
   'righe': [('Se cade una linea', 'Le chiamate non cadono', 'La sede si ferma'), ('Banda', 'Le linee si sommano', 'Quella di una linea'), ('IP statico', 'Unico, non cambia', 'Legato alla linea'), ('Operatori', 'Anche diversi', 'Uno solo'), ('Monitoraggio', 'H24 compreso', 'Non sempre')]},
  'metodo': {'chip': 'Come lavoriamo', 'tit': 'Dalle linee che hai alla sede che non si ferma.', 'passi': [

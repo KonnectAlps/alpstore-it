@@ -1,6 +1,7 @@
 # Pagina /5g/ — testi e prezzi dalla pagina pubblicata su main (06/12/2026).
 P = lambda k: f'/img/prodotti/{k}.webp'
 ZTE = '/img/prodotti/zte-mc889-pro.webp'
+FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F']
 PAGINA = {
  'acc': '#faffa1',
  'chip': 'Connessione 5G · per aziende',
@@ -36,10 +37,10 @@ PAGINA = {
   {'w': 40, 'tit': 'IP statico', 'num': '3 €', 'd': 'Al mese, con collegamento sicuro VPN L2TP verso la nostra centrale.'},
   {'w': 50, 'tit': 'Offerta', 'num': '48 h', 'd': 'Da 1 a centinaia di linee: per i progetti grandi l’offerta arriva entro 48 ore lavorative.'}]},
  'linguette': {'chip': 'Per chi è', 'tit': 'Una linea per ogni sede.', 'voci': [
-  {'nome': 'Backup', 'chip': 'Linea di riserva', 'h': 'Se la fibra si ferma, la sede resta online.', 'p': 'Il router passa sul 5G da solo e torna sulla fibra quando riparte.', 'img': P('teltonika-rutx50'), 'bh': 'Taglio consigliato', 'bp': '300 GB, 19,90 € al mese.'},
-  {'nome': 'Negozi', 'chip': 'Punti vendita', 'h': 'Casse e pagamenti sempre connessi.', 'p': 'Come la Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G.', 'img': ZTE, 'bh': 'Caso studio', 'bp': '<a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'},
-  {'nome': 'Cantieri', 'chip': 'Cantieri e telecamere', 'h': 'Internet e telecamere dove non c’è una linea.', 'p': 'Linea principale per cantieri, sedi temporanee e videosorveglianza.', 'img': P('teltonika-rutm50'), 'bh': 'Taglio consigliato', 'bp': '1 TB, 26,90 € al mese.'},
-  {'nome': 'Uffici', 'chip': 'Sede principale', 'h': 'Dove la fibra non arriva.', 'p': 'Tanto traffico, con la linea che non si blocca mai e il router seguito da noi.', 'img': P('mikrotik-atl-5g-r16'), 'bh': 'Taglio consigliato', 'bp': '500 GB, 22,90 € al mese.'}]},
+  {'nome': 'Backup', 'chip': 'Linea di riserva', 'h': 'Se la fibra si ferma, la sede resta online.', 'p': 'Il router passa sul 5G da solo e torna sulla fibra quando riparte.', 'img': FOTO('backup'), 'bh': 'Taglio consigliato', 'bp': '300 GB, 19,90 € al mese.'},
+  {'nome': 'Negozi', 'chip': 'Punti vendita', 'h': 'Casse e pagamenti sempre connessi.', 'p': 'Come la Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G.', 'img': FOTO('negozi'), 'bh': 'Caso studio', 'bp': '<a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'},
+  {'nome': 'Cantieri', 'chip': 'Cantieri e telecamere', 'h': 'Internet e telecamere dove non c’è una linea.', 'p': 'Linea principale per cantieri, sedi temporanee e videosorveglianza.', 'img': FOTO('cantieri'), 'bh': 'Taglio consigliato', 'bp': '1 TB, 26,90 € al mese.'},
+  {'nome': 'Uffici', 'chip': 'Sede principale', 'h': 'Dove la fibra non arriva.', 'p': 'Tanto traffico, con la linea che non si blocca mai e il router seguito da noi.', 'img': FOTO('uffici'), 'bh': 'Taglio consigliato', 'bp': '500 GB, 22,90 € al mese.'}]},
  'confronto': {'chip': 'Confronto diretto', 'tit': 'La nostra linea 5G contro una SIM qualunque.', 'sotto': 'Cosa cambia tra una SIM comprata da sola e una linea seguita da noi.', 'noi': 'AlpStore 5G', 'loro': 'SIM qualunque',
   'righe': [('Router', 'Configurato e protetto da noi', 'Da configurare'), ('Fine traffico', 'Non si blocca mai', 'Rallenta o si ferma'), ('Backup automatico', 'Incluso nella configurazione', 'Da fare a mano'), ('Stato e consumi', 'Nel portale, con avvisi', 'Non sempre'), ('Vincolo di durata', 'Nessuno', 'Spesso')]},
  'metodo': {'chip': 'Il nostro metodo', 'tit': 'Dalla richiesta alla linea accesa.', 'passi': [

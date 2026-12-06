@@ -1,5 +1,6 @@
 # Pagina /sicurezza/ — testi dalla pagina pubblicata su main (06/12/2026).
 P = lambda k: f'/img/prodotti/{k}.webp'
+FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F']
 PAGINA = {
  'acc': '#c9d7ff',
  'chip': 'Sicurezza · IoT · persone',
@@ -19,12 +20,12 @@ PAGINA = {
  'grafico': {'chip': 'L’IoT sicuro', 'tit': 'Un IoT non controllato è una <span class="me">porta aperta.</span>', 'p': 'A ottobre 2026, in Francia, i controller delle celle frigorifere di centinaia di supermercati sono stati manomessi da internet. Il 2 novembre una seconda ondata ha colpito anche l’Italia. Da noi ogni apparato vive in una rete privata e lo seguiamo noi. <span style="font-size:13px;color:#8c8c8c">Fonti: CERT-FR, ICT Security Magazine, Il Post (ottobre e novembre 2026).</span>', 'cta': 'Proteggi la tua sede', 'href': '/configuratore/',
   'term': ['<span class="c">$ controllo sede</span> <span class="g"># esempio</span>', 'apparati esposti su internet ... 0', 'DNS protetto .................. attivo', 'password e firmware ........... gestiti da noi', 'allarmi ....................... 0', '<span class="c">→ È tutto a posto.</span>']},
  'linguette': {'chip': 'Per chi è', 'tit': 'Lavori dove nessuno ti vede.', 'sotto': 'Un allarme che parte anche se non puoi chiamare.', 'voci': [
-  {'nome': 'In quota', 'chip': 'Tecnici in quota', 'h': 'Ripetitori, antenne, impianti di risalita.', 'p': 'Se cadi o resti fermo, l’allarme parte da solo con la tua posizione.', 'img': P('teltonika-gh5200'), 'bh': 'Uomo a terra', 'bp': 'Rileva caduta e immobilità.'},
-  {'nome': 'Impianti', 'chip': 'Manutentori', 'h': 'Centraline idroelettriche, acquedotti, cabine.', 'p': 'Chi lavora da solo negli impianti ha sempre un modo per chiamare aiuto.', 'img': P('teltonika-trb500'), 'bh': 'Pulsante SOS', 'bp': 'Anche se non puoi telefonare.'},
-  {'nome': 'Bosco', 'chip': 'Lavori forestali', 'h': 'Boschi, sentieri, strade di montagna.', 'p': 'Dove non c’è copertura mobile valutiamo con te soluzioni satellitari. La copertura si verifica sempre prima, sul posto.', 'img': P('teltonika-gh5200'), 'bh': 'Copertura verificata', 'bp': 'Prima, sul posto.'},
-  {'nome': 'Cantieri', 'chip': 'Cantieri', 'h': 'Chi resta per ultimo o lavora in zone isolate.', 'p': 'L’allarme arriva ai numeri che decidi tu: responsabile, colleghi, vigilanza.', 'img': P('teltonika-rutm50'), 'bh': 'Avviso ai reperibili', 'bp': 'Chiamata e messaggio.'},
-  {'nome': 'Notte', 'chip': 'Magazzini e turni di notte', 'h': 'Celle frigo, piazzali, capannoni vuoti.', 'p': 'Chi fa il turno da solo non resta mai senza aiuto.', 'img': P('unifi-superlink-environmental'), 'bh': 'Tutto registrato', 'bp': 'Nel portale resta chi ha risposto e quando.'},
-  {'nome': 'Autisti', 'chip': 'Autisti e consegne', 'h': 'Soste, carico e scarico lontano dal mezzo.', 'p': 'Il dispositivo segue la persona, non il furgone.', 'img': P('teltonika-gh5200'), 'bh': 'Posizione solo con l’allarme', 'bp': 'Se lo scegli.'}]},
+  {'nome': 'In quota', 'chip': 'Tecnici in quota', 'h': 'Ripetitori, antenne, impianti di risalita.', 'p': 'Se cadi o resti fermo, l’allarme parte da solo con la tua posizione.', 'img': FOTO('soli'), 'bh': 'Uomo a terra', 'bp': 'Rileva caduta e immobilità.'},
+  {'nome': 'Impianti', 'chip': 'Manutentori', 'h': 'Centraline idroelettriche, acquedotti, cabine.', 'p': 'Chi lavora da solo negli impianti ha sempre un modo per chiamare aiuto.', 'img': FOTO('impianti'), 'bh': 'Pulsante SOS', 'bp': 'Anche se non puoi telefonare.'},
+  {'nome': 'Bosco', 'chip': 'Lavori forestali', 'h': 'Boschi, sentieri, strade di montagna.', 'p': 'Dove non c’è copertura mobile valutiamo con te soluzioni satellitari. La copertura si verifica sempre prima, sul posto.', 'img': FOTO('bosco'), 'bh': 'Copertura verificata', 'bp': 'Prima, sul posto.'},
+  {'nome': 'Cantieri', 'chip': 'Cantieri', 'h': 'Chi resta per ultimo o lavora in zone isolate.', 'p': 'L’allarme arriva ai numeri che decidi tu: responsabile, colleghi, vigilanza.', 'img': FOTO('cantieri'), 'bh': 'Avviso ai reperibili', 'bp': 'Chiamata e messaggio.'},
+  {'nome': 'Notte', 'chip': 'Magazzini e turni di notte', 'h': 'Celle frigo, piazzali, capannoni vuoti.', 'p': 'Chi fa il turno da solo non resta mai senza aiuto.', 'img': FOTO('freddo'), 'bh': 'Tutto registrato', 'bp': 'Nel portale resta chi ha risposto e quando.'},
+  {'nome': 'Autisti', 'chip': 'Autisti e consegne', 'h': 'Soste, carico e scarico lontano dal mezzo.', 'p': 'Il dispositivo segue la persona, non il furgone.', 'img': FOTO('flotte'), 'bh': 'Posizione solo con l’allarme', 'bp': 'Se lo scegli.'}]},
  'metodo': {'chip': 'Come funziona un allarme', 'tit': 'Dalla caduta alla chiamata, in pochi secondi.', 'passi': [
   ('1', 'Caduta o SOS', 'Il dispositivo rileva la caduta, l’immobilità o il pulsante premuto.'),
   ('2', 'Allarme con posizione', 'Parte via rete mobile con la posizione e il nome della persona.'),
