@@ -58,7 +58,7 @@ def main():
             open(dst, 'w', encoding='utf-8').write(sistema(s, pelle=True))
             n += 1
     # home e pianta nuove dal ramo restyle-menta
-    NUOVE = ['index.html', 'pianta/index.html', 'iot/index.html', '5g/index.html', 'videosorveglianza/index.html', 'sicurezza/index.html']  # pagine già rifatte nel ramo restyle-menta
+    NUOVE = ['index.html', 'pianta/index.html', 'iot/index.html', '5g/index.html', 'videosorveglianza/index.html', 'sicurezza/index.html', 'sd-wan/index.html']  # pagine già rifatte nel ramo restyle-menta
     for path, dst in [(x, x) for x in NUOVE]:
         s = subprocess.run(['git', 'show', f'restyle-menta:{path}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         os.makedirs(os.path.dirname(os.path.join(OUT, dst)), exist_ok=True)
