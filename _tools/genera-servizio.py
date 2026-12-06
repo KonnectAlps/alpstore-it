@@ -115,7 +115,7 @@ def linguette(x):
     return f'''<section class="sez" data-buio data-scelta{f' id="{x["id"]}"' if x.get('id') else ''}><script type="application/json">{json.dumps(D, ensure_ascii=False)}</script><div class="w">{testa(x["chip"], x["tit"], x.get("sotto"))}
 <div class="ling" style="margin-top:32px" data-scelta-b>{b}</div>
 <div class="tabc"><div class="col"><span class="chipa sc" data-t="chip" style="align-self:flex-start">{v0["chip"]}</span><h3 style="margin-top:auto;font-size:clamp(1.8rem,1.5rem + 1vw,2.6rem)" data-t="h">{v0["h"]}</h3><p style="margin-top:12px" data-t="p">{v0["p"]}</p><p style="margin-top:20px">{btn("Configura", "/configuratore/", "btn-b", "border-color:#111311;color:#111311")}</p></div>
-<div class="fo"><img data-t="img"{" class=ph" if "pexels" in v0["img"] or "/foto/" in v0["img"] else ""} src="{v0["img"]}" alt="{e(v0["h"])}" loading="lazy"><div class="bx"><h3 style="font-size:1.7rem" data-t="bh">{v0["bh"]}</h3><p style="margin-top:8px;font-size:14px;color:#4a4f4b" data-t="bp">{v0["bp"]}</p></div></div></div></div></section>'''
+<div class="fo"><img data-t="img"{" class=ph" if "pexels" in v0["img"] or "/foto/" in v0["img"] else ""} src="{v0["img"]}" alt="{e(v0["h"])}" loading="lazy">{"" if x.get("nobx") else f'<div class="bx"><h3 style="font-size:1.7rem" data-t="bh">{v0["bh"]}</h3><p style="margin-top:8px;font-size:14px;color:#4a4f4b" data-t="bp">{v0["bp"]}</p></div>'}</div></div></div></section>'''
 
 
 def grafico(x):
