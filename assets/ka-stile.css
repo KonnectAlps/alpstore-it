@@ -1,0 +1,95 @@
+/* AlpStore — stile «KonnectAlps» in nero e menta (proposta 06/12/2026).
+   Estetica di konnectalps.it e della proposta di Ruggi; contenuti e colore di AlpStore. */
+@font-face{font-family:"Big Shoulders Display";src:url(/fonts/bsd-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Roboto;src:url(/fonts/roboto-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Roboto;src:url(/fonts/roboto-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Roboto;src:url(/fonts/roboto-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --nero:#000;--sup:#111;--sup2:#1a1a1a;--bordo:#363636;--testo:#fff;--muto:#8c8c8c;
+  --menta:#c4dfd8;--menta-h:#bed7d0;--menta-t:#d8ebe5;--foto:#dcdedc;
+  --r-tile:24px;--r-card:16px;--r-btn:16px;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --h1:clamp(3.1rem,2.2rem + 3.6vw,5.6rem);--h2:clamp(2.4rem,1.9rem + 2.2vw,4.1rem);--h3:clamp(1.6rem,1.4rem + .8vw,2.2rem);
+  --sez:clamp(4rem,2.5rem + 6vw,8rem);--marg:clamp(1rem,.6rem + 2.2vw,3rem);
+}
+.ks{background:var(--nero);color:var(--testo);font-family:Roboto,"KA Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:clip}
+.ks *{box-sizing:border-box}
+.ks .w{max-width:1440px;margin:0 auto;padding:0 var(--marg)}
+.ks h1,.ks h2,.ks h3,.ks .disp{font-family:"Big Shoulders Display","KA Sans",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:.005em;margin:0}
+.ks h1{font-size:var(--h1)}.ks h2{font-size:var(--h2)}.ks h3{font-size:var(--h3)}
+.ks p{margin:0}
+.ks .ov{font-size:.6875rem;text-transform:uppercase;letter-spacing:.18em;color:var(--menta);font-weight:500}
+.ks .mu{color:var(--muto)}.ks .me{color:var(--menta)}
+.ks .lead{font-size:clamp(1.1rem,1rem + .3vw,1.3rem);line-height:1.45}
+.ks .sez{padding-top:var(--sez)}
+.ks a{color:inherit}
+
+/* Pulsanti come KonnectAlps: freccia in un tondo, al passaggio ruota */
+.ks .btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:6px 6px 6px 20px;border-radius:var(--r-btn);font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
+.ks .btn i{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;transition:transform .25s var(--ease)}
+.ks .btn:hover{transform:scale(1.02)}.ks .btn:hover i{transform:rotate(45deg)}
+.ks .btn-m{background:var(--menta);color:#000;box-shadow:0 8px 24px rgb(196 223 216/.18)}.ks .btn-m:hover{background:var(--menta-h)}
+.ks .btn-m i{background:#000;color:var(--menta)}
+.ks .btn-b{border-color:#fff;color:#fff}.ks .btn-b i{background:#fff;color:#000}
+.ks .btn-b:hover{border-color:var(--menta)}
+.ks :focus-visible{outline:2px solid var(--menta);outline-offset:3px}
+
+/* Tessere e schede */
+.ks .gr{display:grid;gap:12px}
+.ks .t{background:var(--sup);border:1px solid #222;border-radius:var(--r-tile);overflow:hidden;position:relative;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.ks a.t,.ks .t a.copri{text-decoration:none;color:inherit}
+.ks .t:hover{border-color:var(--menta)}
+.ks .t .copri::after{content:"";position:absolute;inset:0}
+.ks .foto{background:var(--foto);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.ks .foto img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
+.ks .t:hover .foto img{transform:scale(1.06) rotate(-1deg)}
+.ks .pad{padding:24px}
+.ks .fr{display:inline-block;transition:transform .2s var(--ease)}.ks .t:hover .fr{transform:translateX(5px)}
+
+/* Pausa chiara: scritte nere, pulsanti neri con testo menta */
+.ks .pausa{background:#fff;color:#000;margin-top:var(--sez);padding:var(--sez) 0}
+.ks .pausa .mu{color:#4a4a4a}.ks .pausa .ov{color:#000}
+.ks .pausa .btn-m{background:#000;color:var(--menta);box-shadow:none}.ks .pausa .btn-m i{background:var(--menta);color:#000}
+.ks .pausa .fil{border-top:1px solid rgb(0 0 0/.14)}
+.ks .fil{border-top:1px solid var(--bordo)}
+
+/* Scritte che scorrono */
+.ks .marq{overflow:hidden;border-block:1px solid #1f1f1f;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ks .marq>div{display:flex;width:max-content;gap:56px;animation:ks-scorri 38s linear infinite}
+.ks .marq span{font-family:"Big Shoulders Display",system-ui;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.6rem);color:#2c2c2c;white-space:nowrap}
+.ks .marq span b{color:var(--menta);font-weight:700}
+@keyframes ks-scorri{to{transform:translateX(-50%)}}
+
+/* Comparsa allo scorrimento (come il fade-up di konnectalps.it) */
+.ks [data-su]{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.ks [data-su].vista{opacity:1;transform:none}
+.ks [data-su="2"]{transition-delay:.08s}.ks [data-su="3"]{transition-delay:.16s}.ks [data-su="4"]{transition-delay:.24s}
+
+/* Disegni animati dei servizi: il puntino viaggia dall'apparato al portale */
+.ks .anim{height:120px;position:relative}
+.ks .anim svg{width:100%;height:100%;overflow:visible}
+.ks .anim .via{stroke:#2e2e2e;stroke-width:2;fill:none;stroke-dasharray:4 6}
+.ks .anim .nodo{fill:#000;stroke:var(--menta);stroke-width:2}
+.ks .anim .goccia{fill:var(--menta);filter:drop-shadow(0 0 6px rgb(196 223 216/.8))}
+
+/* Numeri grandi dei prezzi */
+.ks .prezzo{font-family:"Big Shoulders Display",system-ui;font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .ks [data-su]{opacity:1;transform:none;transition:none}
+  .ks .marq>div{animation:none}.ks .anim animateMotion{display:none}
+  .ks .btn,.ks .foto img,.ks .fr{transition:none}
+}
+
+/* Colori dei servizi (palette di KonnectAlps / proposta di Ruggi) accanto al menta del marchio.
+   Il menta resta per marchio, pulsanti e titoli; i colori dei servizi solo su etichette, puntini e dettagli, mai sul testo lungo. */
+.ks{--iot:#ff8336;--iot-s:#ffcdaf;--conn:#f3ff14;--conn-s:#faffa1;--wifi:#f838ff;--wifi-s:#fcafff;--cyber:#c9d7ff;--video:#c4dfd8;--video-s:#d8ebe5}
+.ks .chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#000}
+.ks .c-iot{background:var(--iot-s)}.ks .c-conn{background:var(--conn-s)}.ks .c-wifi{background:var(--wifi-s)}.ks .c-video{background:var(--video-s)}.ks .c-cyber{background:var(--cyber)}
+.ks .b-iot{border-top:3px solid var(--iot)}.ks .b-conn{border-top:3px solid var(--conn)}.ks .b-wifi{border-top:3px solid var(--wifi)}.ks .b-video{border-top:3px solid var(--video)}.ks .b-cyber{border-top:3px solid var(--cyber)}
+.ks .t.b-iot:hover{border-color:var(--iot)}.ks .t.b-conn:hover{border-color:var(--conn)}.ks .t.b-wifi:hover{border-color:var(--wifi)}.ks .t.b-cyber:hover{border-color:var(--cyber)}
+.ks .anim.k-conn .goccia{fill:var(--conn);filter:drop-shadow(0 0 6px rgb(243 255 20/.7))}.ks .anim.k-conn .nodo{stroke:var(--conn)}
+.ks .anim.k-iot .goccia{fill:var(--iot);filter:drop-shadow(0 0 6px rgb(255 131 54/.7))}.ks .anim.k-iot .nodo{stroke:var(--iot)}
+.ks .marq span:nth-child(4n+2) b{color:var(--iot)}.ks .marq span:nth-child(4n) b{color:var(--conn)}
+.ks .sic-l{color:var(--cyber)}
