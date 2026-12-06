@@ -12,7 +12,7 @@ e = H.escape
 pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 # ordine, foto (vere dove le abbiamo) e colore di ogni caso
 CASI = [
- ('famiglie-cooperative-backup-5g', '/img/foto/armadio-rete-negozio.webp', '#ff9799'),
+ ('famiglie-cooperative-backup-5g', '/img/foto/armadio-coop.mp4', '#ff9799'),
  ('negozio-montagna-5g-videosorveglianza', '/img/foto/val-badia.webp', '#faffa1'),
  ('impianti-energia-zona-di-confine', FOTO('energia'), '#90fd94'),
  ('iot-impianti-remoti-accesso', FOTO('impianti'), '#ffcdaf'),
@@ -21,7 +21,8 @@ CASI = [
 COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
 # foto della scheda nella pagina generale, se diversa da quella del caso
-CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/installazione-telecamera.webp'}
+CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/installazione-telecamera.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
+media = lambda f: (f'<video src="{f}" poster="{f[:-4]}.webp" autoplay muted loop playsinline aria-hidden="true"></video>' if f.endswith('.mp4') else f'<img src="{f}" alt="" loading="lazy">')
 
 
 def git(path):
@@ -73,7 +74,7 @@ def caso(slug, prossimo):
     acc, foto = COL.get(slug, '#c4dfd8'), FT.get(slug, '')
     out = [f'''<section style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem)"><p style="display:flex;gap:8px;flex-wrap:wrap" data-su><span class="chipa">Caso studio</span><span class="chipa sc" style="background:#1d211f">{e(chip)}</span></p>
 <h1 style="margin-top:18px;max-width:20ch" data-su>{h1}</h1><p class="lead" style="margin-top:18px;max-width:64ch;color:#d7dcd9" data-su="2">{lead}</p></div>
-<div class="allarga" style="margin-top:clamp(2rem,1.5rem + 2vw,3.5rem)"><img src="{foto}" alt="" loading="lazy"></div></section>''', '<div class="chiaro">']
+<div class="allarga" style="margin-top:clamp(2rem,1.5rem + 2vw,3.5rem)">{media(foto)}</div></section>''', '<div class="chiaro">']
     n = 0
     for x in secs[1:]:
         ov = re.search(r'<p[^>]*>\s*([A-ZÀ-Ü][A-ZÀ-Ü ·\'’0-9,-]{3,})\s*</p>', x)
@@ -95,7 +96,7 @@ def caso(slug, prossimo):
             out.append(f'<section class="sez"{" data-buio" if n == 2 else ""}><div class="w">{G["testa"](cx, tit)}<div class="gr" style="margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">{c}</div>{nota}</div></section>')
         n += 1
     ps, pt = prossimo
-    out.append(f'''<section class="sez" style="padding-bottom:var(--sez)"><div class="w"><a class="succ" href="/casi-studio/{ps}/"><img src="{FT.get(ps, '')}" alt="" loading="lazy"><span class="tx"><span class="ov" style="color:#c4dfd8">Caso studio successivo</span><span class="disp" style="display:block;font-size:clamp(2rem,1.5rem + 2vw,3.6rem);margin-top:10px">{e(pt)}</span><span class="btn btn-m" style="margin-top:22px">Leggi il caso<i aria-hidden="true">↗</i></span></span></a>
+    out.append(f'''<section class="sez" style="padding-bottom:var(--sez)"><div class="w"><a class="succ" href="/casi-studio/{ps}/">{media(FT.get(ps, ''))}<span class="tx"><span class="ov" style="color:#c4dfd8">Caso studio successivo</span><span class="disp" style="display:block;font-size:clamp(2rem,1.5rem + 2vw,3.6rem);margin-top:10px">{e(pt)}</span><span class="btn btn-m" style="margin-top:22px">Leggi il caso<i aria-hidden="true">↗</i></span></span></a>
 <p style="margin-top:24px"><a class="btn btn-b" href="/casi-studio/" style="border-color:currentColor;color:inherit">Tutti i casi studio<i aria-hidden="true">↗</i></a></p></div></section></div>''')
     open(os.path.join(ROOT, 'casi-studio', slug, 'index.html'), 'w', encoding='utf-8').write(pagina(base, '\n'.join(out), acc))
     print('ok', slug)
