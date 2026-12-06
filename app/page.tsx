@@ -46,13 +46,13 @@ const PORTALE = [
 const FOTO_CASO: Record<string, string> = {
   'mezzi-e-furgoni': 'teltonika-rutm50', 'celle-frigo': 'unifi-superlink-environmental',
   'telecamere-in-cantiere': 'unifi-g6-bullet', 'punti-vendita': 'unifi-g6-dome',
-  'controllo-accessi': 'unifi-access-g2-reader', 'linea-di-riserva': 'mikrotik-chateau-5g-r17-ax',
+  'controllo-accessi': 'unifi-access-g2-reader', 'linea-di-riserva': 'teltonika-rutx50',
   'macchinari-e-impianti': 'teltonika-trb500', 'parcheggi-e-piazzali': 'unifi-ai-lpr',
   'rifugi-e-strutture-isolate': 'mikrotik-atl-5g-r16', 'connessione-5g': 'mikrotik-lamp-5g-r16',
   'chi-lavora-da-solo': 'mikrotik-tg-bt5-out',
 };
 const FOTO_AMBITO: Record<string, string> = {
-  iot: 'mikrotik-knot', 'connettivita-rete': 'mikrotik-chateau-5g-r17-ax',
+  iot: 'mikrotik-knot', 'connettivita-rete': 'teltonika-rutx50',
   wireless: 'unifi-access-point-u7-pro', 'videosorveglianza-accessi': 'unifi-g6-turret',
 };
 
@@ -85,7 +85,7 @@ export default function Home() {
 
       <section aria-label="Gli apparati che configuriamo" className="pt-section-tight">
         <ul className="grid grid-cols-2 gap-tile desktop:grid-cols-4">
-          {['mikrotik-chateau-5g-r17-ax', 'unifi-g6-bullet', 'mikrotik-knot', 'unifi-access-point-u7-pro'].map((s, i) => (
+          {['teltonika-rutx50', 'unifi-g6-bullet', 'mikrotik-knot', 'unifi-access-point-u7-pro'].map((s, i) => (
             <li key={s} className={i > 1 ? 'hidden desktop:block' : ''}>
               <ImmagineProdotto immagine={foto(s)} priorita className="fondo-foto aspect-[4/3] w-full rounded-tile p-6" dimensioni="(min-width:1024px) 25vw, 50vw" />
             </li>

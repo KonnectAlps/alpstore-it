@@ -11,7 +11,6 @@ descrizionePagina: Come configurare l'IP statico su router Teltonika e MikroTik:
 collegati:
 - prodotto: teltonika-rutx50
 - prodotto: teltonika-rutm50
-- prodotto: mikrotik-chateau-5g-r17-ax
 ---
 
 ## Due modi di averlo
