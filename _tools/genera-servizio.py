@@ -159,7 +159,7 @@ def finali(x):
     a, b = x
     return f'''<section class="sez" style="padding-bottom:var(--sez)"><div class="w finali">
 <div style="background:var(--menta)" data-su><span class="chipa sc" style="align-self:flex-start">{a["chip"]}</span><h2 style="margin-top:22px">{a["h"]}</h2><p style="margin-top:14px;max-width:46ch">{a["p"]}</p><p class="btns">{btn(a["cta"], a["href"], "btn-b", "border-color:#111311;color:#111311")}</p></div>
-<div style="background:#fffffa" data-su="2"><span class="chipa sc" style="align-self:flex-start">{b["chip"]}</span><h2 style="margin-top:22px">{b["h"]}</h2><p style="margin-top:14px;max-width:46ch">{b["p"]}</p><p class="btns">{btn(b["cta"], b["href"])}</p></div></div></section>'''
+<div style="background:#fffffa;scroll-margin-top:90px" data-su="2"{f' id="{b["id"]}"' if b.get("id") else ""}><span class="chipa sc" style="align-self:flex-start">{b["chip"]}</span><h2 style="margin-top:22px">{b["h"]}</h2><p style="margin-top:14px;max-width:46ch">{b["p"]}</p><p class="btns">{btn(b["cta"], b["href"])}</p></div></div></section>'''
 
 
 def costruisci(p):

@@ -82,5 +82,5 @@ PAGINA = {
   ('Chi mi aiuta se qualcosa non va?', 'Il Supporto clienti KonnectAlps. Molti problemi li vediamo prima noi dal monitoraggio.')]},
  'finali': [
   {'chip': 'La tua pianta', 'h': 'Carica la pianta e mettici gli apparati.', 'p': 'Prepari il progetto in pochi minuti: lo scarichi in PDF per l’ufficio o ce lo mandi con la richiesta.', 'cta': 'Prova la pianta', 'href': '/pianta/'},
-  {'chip': 'Per integratori e partner', 'h': 'Noi lo gestiamo. Tu lo vedi per il tuo cliente.', 'p': 'Configuriamo e monitoriamo connettività IoT, telecamere e sensori dei tuoi clienti. Tu hai il tuo accesso al portale e segui ogni impianto.', 'cta': 'Scrivici', 'href': '/configuratore/'}],
+  {'id': 'partner', 'chip': 'Per integratori e partner', 'h': 'Noi lo gestiamo. Tu lo vedi per il tuo cliente.', 'p': 'Configuriamo e monitoriamo connettività IoT, telecamere e sensori dei tuoi clienti. Tu hai il tuo accesso al portale e segui ogni impianto.', 'cta': 'Diventa partner', 'href': '/configuratore/'}],
 }
