@@ -12,14 +12,16 @@ e = H.escape
 pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 # ordine, foto (vere dove le abbiamo) e colore di ogni caso
 CASI = [
- ('famiglie-cooperative-backup-5g', FOTO('negozi'), '#ff9799'),
- ('negozio-montagna-5g-videosorveglianza', '/img/alpstore-router-5g-sim-montagna.jpg', '#faffa1'),
+ ('famiglie-cooperative-backup-5g', '/img/foto/armadio-rete-negozio.webp', '#ff9799'),
+ ('negozio-montagna-5g-videosorveglianza', '/img/foto/val-badia.webp', '#faffa1'),
  ('impianti-energia-zona-di-confine', FOTO('energia'), '#90fd94'),
  ('iot-impianti-remoti-accesso', FOTO('impianti'), '#ffcdaf'),
  ('pa-accessi-parcheggi', FOTO('parcheggi'), '#c9d7ff'),
 ]
 COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
+# foto della scheda nella pagina generale, se diversa da quella del caso
+CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/installazione-telecamera.webp'}
 
 
 def git(path):
@@ -47,7 +49,7 @@ def indice():
         stato, sett = stato.strip().capitalize(), sett.strip().capitalize()
         if sett not in filtri: filtri.append(sett)
         tit = pulisci(tit).rstrip(' >')
-        card.append(f'''<a class="t caso" href="{href}" data-g="{e(sett)}" data-su="{i % 3 + 1}"><div class="ft"><img src="{FT.get(slug, '')}" alt="" loading="lazy"></div>
+        card.append(f'''<a class="t caso" href="{href}" data-g="{e(sett)}" data-su="{i % 3 + 1}"><div class="ft"><img src="{CARD.get(slug, FT.get(slug, ''))}" alt="" loading="lazy"></div>
 <div class="pad"><p style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipa" style="background:{COL.get(slug, '#c4dfd8')}">{e(sett)}</span><span class="chipa sc" style="background:#f3f3ee;color:#111311">{e(stato)}</span></p>
 <h3 style="margin-top:14px;font-size:clamp(1.6rem,1.4rem + .6vw,2.1rem)">{e(tit)}</h3><p class="mu" style="margin-top:8px">{pulisci(desc)}</p><p style="margin-top:16px;font-weight:600">Leggi il caso <span class="fr">→</span></p></div></a>''')
     f = '<div class="filtri ling" style="margin-top:28px"><button type="button" data-f="tutti" aria-pressed="true">Tutti</button>' + ''.join(f'<button type="button" data-f="{e(x)}" aria-pressed="false">{e(x)}</button>' for x in filtri) + '</div>'
