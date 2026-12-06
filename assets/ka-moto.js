@@ -97,7 +97,7 @@
   });
   if (piano) return;
   // parallasse leggera: --p da 0 a 1 mentre l'elemento attraversa lo schermo
-  var par = document.querySelectorAll('.ks .palco, .ks .coppia .cr');
+  var par = document.querySelectorAll('.ks .palco, .ks .coppia .cr, .ks .allarga');
   var chiari = document.querySelectorAll('.ks .chiaro'), bui = document.querySelectorAll('.ks [data-buio]');
   var giro = function () {
     var h = innerHeight;
