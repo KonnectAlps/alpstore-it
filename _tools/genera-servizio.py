@@ -66,12 +66,15 @@ def lista2(x, chiaro=False):
 
 
 def palco(x):
-    D = [{'chip': s['chip'], 'h': s['h'], 'p': s['p'], 'img': s['img'], 'alt': s['alt']} for s in x['passi']]
-    s0 = x['passi'][0]
+    # Ogni passo ha o una foto a tutto schermo («img») o una schermata del portale in cornice («scr») sopra lo sfondo menta.
+    D = [{'chip': s['chip'], 'h': s['h'], 'p': s['p'], 'img': s.get('img', ''), 'scr': s.get('scr', ''), 'alt': s['alt']} for s in x['passi']]
+    s0 = D[0]
     b = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"><img src="{s["min"]}" alt="" loading="lazy"><span>{s["nome"]}</span></button>' for i, s in enumerate(x['passi']))
+    nas = lambda v: '' if v else ' style="display:none"'
     return f'''<section class="palco sez-p" data-scelta data-auto aria-label="{e(x["aria"])}"><script type="application/json">{json.dumps(D, ensure_ascii=False)}</script>
-<div class="bg"><img data-t="img" src="{s0["img"]}" alt="{e(s0["alt"])}" loading="lazy" style="object-position:{x.get("pos", "50% 50%")}"></div>
+<span class="seta" aria-hidden="true" style="z-index:-2"></span><div class="bg"><img data-t="img" src="{s0["img"]}" alt=""{nas(s0["img"])} style="object-position:{x.get("pos", "50% 50%")}"></div>
 <div class="w" style="padding-top:var(--sez);padding-bottom:var(--sez)"><div class="txt-p"><span class="chipa" data-t="chip">{s0["chip"]}</span><h2 style="margin-top:16px" data-t="h">{s0["h"]}</h2><p class="lead" style="margin-top:16px;color:#d7dcd9" data-t="p">{s0["p"]}</p></div>
+<div class="schermo"><img data-t="scr" src="{s0["scr"]}" alt="{e(s0["alt"])}" loading="lazy"{nas(s0["scr"])}></div>
 <div class="passi" data-scelta-b>{b}</div></div></section>'''
 
 
