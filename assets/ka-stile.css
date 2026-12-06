@@ -525,3 +525,20 @@
 .ks .cavi b{display:block;font:700 1.6rem "Big Shoulders Display",system-ui}
 .ks .cavi span{display:block;font-size:14px;color:#b8bdb9;margin-top:6px}
 @media(max-width:860px){.ks .kit{grid-template-columns:1fr}.ks .rk{padding:16px 26px}.ks .ku{grid-template-columns:34px 96px minmax(0,1fr);gap:10px}.ks .ku .go{display:none}.ks .ku img{height:48px}.ks .cavi img{height:170px}}
+/* Scheda prodotto nello stile nuovo */
+.ks .indietro{color:#8c8c8c;text-decoration:none;font-size:14px}
+.ks .indietro:hover{color:var(--menta)}
+.ks .schp{display:grid;gap:clamp(1.5rem,1rem + 3vw,3.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:22px}
+.ks .sfoto{background:#f3f3ee;border-radius:var(--r-tile);min-height:clamp(320px,40vw,560px);display:flex;align-items:center;justify-content:center;padding:40px;overflow:hidden;position:sticky;top:90px}
+.ks .sfoto img{max-width:88%;max-height:440px;object-fit:contain;transition:transform .8s var(--ease)}
+.ks .sfoto:hover img{transform:scale(1.07)}
+.ks .pzz{margin-top:18px;background:#111311;border:1px solid #2a2e2c;border-radius:18px;padding:20px 22px}
+.ks .pzz .rg{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px}
+.ks .pzz .nt{font-size:12px;color:#8c8c8c;margin-top:4px}.ks .pzz .nt a{color:var(--menta)}
+.ks .pf{display:flex;flex-direction:column;text-decoration:none;color:#111311;background:#f3f3ee;border:0}
+.ks .pf .pi{height:180px;display:flex;align-items:center;justify-content:center;padding:18px}
+.ks .pf .pi img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s var(--ease)}
+.ks .pf:hover .pi img{transform:scale(1.06)}
+.ks .pf .pd{padding:14px 18px 18px}.ks .pf .pd b{display:block;font:700 1.25rem "Big Shoulders Display",system-ui}.ks .pf .pd span{display:block;margin-top:4px;color:#4a4f4b}
+.ks .gr.pfam{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+@media(max-width:860px){.ks .sfoto{position:static}}
