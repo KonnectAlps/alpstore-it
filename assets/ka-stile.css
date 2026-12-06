@@ -401,3 +401,35 @@
 @media(prefers-reduced-motion:reduce){.ks .seta::before,.ks .seta::after,.ks .loghi>div,.ks .grafico .bar,.ks .grafico .lin,.ks .orologio em,.ks .due-l b{animation:none}.ks .grafico .lin{stroke-dashoffset:0}}
 @keyframes ks-marq{to{transform:translateX(-50%)}}
 @media(max-width:760px){.ks .fisa .fi .ver{white-space:normal}.ks .metodo>div{min-height:170px}}
+/* Pannello cifre (al posto delle schede-numero colorate): sobrio, come un riquadro del portale */
+.ks .cifre{background:#0e100f;color:#fff;border:1px solid #262a28;border-radius:var(--r-tile);overflow:hidden}
+.ks .cf-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 24px;border-bottom:1px solid #262a28;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c8c8c}
+.ks .cf-h .live{display:inline-flex;align-items:center;gap:8px;letter-spacing:.08em;text-transform:none}
+.ks .cf-h .live i{width:8px;height:8px;border-radius:50%;background:var(--menta);box-shadow:0 0 0 0 rgb(196 223 216/.6);animation:ks-viva 2s infinite}
+@keyframes ks-viva{70%{box-shadow:0 0 0 8px rgb(196 223 216/0)}100%{box-shadow:0 0 0 0 rgb(196 223 216/0)}}
+.ks .cf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ks .cf{padding:28px 24px 30px;border-right:1px solid #262a28;display:flex;flex-direction:column}
+.ks .cf:last-child{border-right:0}
+.ks .cf .v{margin-top:18px;display:flex;align-items:baseline;gap:8px;font-family:"Big Shoulders Display",system-ui;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.ks .cf .v .n{font-size:clamp(3.4rem,2.8rem + 2vw,4.6rem);color:#fff}
+.ks .cf .v .u{font-size:1.6rem;color:var(--menta)}
+.ks .cf .riga{display:block;height:2px;background:#262a28;margin-top:18px;border-radius:2px;overflow:hidden}
+.ks .cf .riga b{display:block;height:100%;width:0;background:var(--menta);transition:width 1.4s var(--ease) .2s}
+.ks .cf.vista .riga b{width:var(--w)}
+.ks .cf .d{margin-top:14px;font-size:14px;color:#a5aaa6;max-width:32ch}
+@media(max-width:760px){.ks .cf{border-right:0;border-bottom:1px solid #262a28}.ks .cf:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.ks .cf-h .live i{animation:none}.ks .cf .riga b{transition:none}}
+.ks .cifre .cf .ov{color:var(--menta)!important;opacity:1}
+@media(max-width:760px){.ks .cf-g{grid-template-columns:1fr 1fr}.ks .cf{padding:20px 16px;border-bottom:1px solid #262a28}.ks .cf:nth-child(odd){border-right:1px solid #262a28}.ks .cf .v .n{font-size:2.8rem}.ks .cf .v .u{font-size:1.2rem}.ks .cf .d{font-size:13px}}
+/* Fisarmonica sul telefono: niente apri/chiudi, quattro schede piene una sotto l'altra con la foto a destra */
+@media(max-width:760px){
+ .ks .fisa.foto-f{gap:12px}
+ .ks .fisa.foto-f .fi,.ks .fisa.foto-f .fi.aperta{display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:18px;min-height:0;cursor:default}
+ .ks .fisa.foto-f .fi .seta{opacity:.8}
+ .ks .fisa.foto-f .fi .num{position:static;grid-column:1;grid-row:1;font-size:1.4rem;margin:0}
+ .ks .fisa.foto-f .fi .ver{display:none!important}
+ .ks .fisa.foto-f .fi .cnt,.ks .fisa.foto-f .fi.aperta .cnt{display:block;grid-column:1;grid-row:2;opacity:1;transform:none;margin-top:4px}
+ .ks .fisa.foto-f .fi .cnt .disp{font-size:1.6rem!important}
+ .ks .fisa.foto-f .fi .cnt span:last-child{font-size:14px;line-height:1.45}
+ .ks .fisa.foto-f .fi img,.ks .fisa.foto-f .fi.aperta img{display:block;position:static;grid-column:2;grid-row:1/3;width:96px;max-height:96px;margin:0;opacity:1;object-fit:contain}
+}
