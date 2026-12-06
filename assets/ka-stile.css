@@ -545,3 +545,8 @@
 /* armadio tipo: foto vera dei cavi al posto del ritaglio, apparati scuri leggibili */
 .ks .cavi img.fc{align-self:stretch;width:100%;height:240px;object-fit:cover;object-position:30% 50%;border-radius:12px;filter:none}
 .ks .ku img{filter:drop-shadow(0 0 10px rgb(255 255 255/.18))}
+/* casi studio: foto degli apparati */
+.ks figure.gal{margin:0;overflow:hidden;padding:0}
+.ks figure.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ks figure.gal.pr img{object-fit:contain;padding:10%;background:#f3f3ee}
+.ks figure.gal figcaption{padding:14px 18px;font-size:14px;color:#a5aaa6}
