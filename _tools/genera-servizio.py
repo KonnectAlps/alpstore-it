@@ -178,4 +178,5 @@ def main():
     print('ok', nome, len(out))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -460,3 +460,22 @@
 /* Schermata del portale dentro la scheda d'apertura */
 .ks .fisa .fi img[src*="/portale/"]{object-fit:cover;object-position:left top;border-radius:10px;border:1px solid rgb(196 223 216/.35);box-shadow:0 14px 40px rgb(0 0 0/.5)}
 @media(max-width:760px){.ks .fisa.foto-f .fi img[src*="/portale/"]{height:70px}}
+/* Blocco libero delle pagine settore: testo della pagina vecchia nello stile nuovo */
+.ks .libero .lib{margin-top:clamp(1.6rem,1rem + 2vw,3rem);font-size:1.05rem;max-width:100%}
+.ks .libero .lib>div,.ks .libero .lib ol,.ks .libero .lib ul{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding:0;list-style:none;margin:0}
+.ks .libero .lib>div>div,.ks .libero .lib li{background:#f3f3ee;color:#111311;border-radius:18px;padding:20px 22px}
+.ks .chiaro.buio .libero .lib>div>div,.ks .chiaro.buio .libero .lib li{background:#1d211f;color:#fff}
+.ks .libero .lib>div>div>div:first-child,.ks .libero .lib li>strong:first-child,.ks .libero .lib li>b:first-child{font:700 1.35rem/1.15 "Big Shoulders Display",system-ui;margin-bottom:6px;display:block}
+.ks .libero .lib p{margin:10px 0;max-width:70ch}
+.ks .libero .lib a{color:inherit;font-weight:600}
+.ks .libero .lib table{width:100%;border-collapse:collapse;font-size:15px;background:#0e100f;color:#fff;border-radius:18px;overflow:hidden;display:table}
+.ks .libero .lib th,.ks .libero .lib td{padding:14px 16px;border-bottom:1px solid #262a28;text-align:left}
+.ks .libero .lib th{font:700 1.2rem "Big Shoulders Display",system-ui}
+.ks .libero .lib td:nth-child(3),.ks .libero .lib th:nth-child(3){background:rgb(196 223 216/.08)}
+.ks .libero .lib div:has(>table){display:block;overflow-x:auto}
+@media(max-width:760px){.ks .libero .lib table{font-size:13px}.ks .libero .lib th,.ks .libero .lib td{padding:10px 8px}}
+.ks .libero .lib li{display:flex;gap:14px;align-items:flex-start}
+.ks .libero .lib li>span:first-child{flex:none;width:32px;height:32px;border-radius:10px;background:var(--acc);color:#111311;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.ks .libero .lib li>div>div:first-child{font:700 1.3rem/1.15 "Big Shoulders Display",system-ui;margin-bottom:6px}
+.ks .libero .lib li>div>div+div{font-size:14px;color:#4a4f4b}
+.ks .chiaro.buio .libero .lib li>div>div+div{color:#b8bdb9}
