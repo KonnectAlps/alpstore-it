@@ -479,3 +479,6 @@
 .ks .libero .lib li>div>div:first-child{font:700 1.3rem/1.15 "Big Shoulders Display",system-ui;margin-bottom:6px}
 .ks .libero .lib li>div>div+div{font-size:14px;color:#4a4f4b}
 .ks .chiaro.buio .libero .lib li>div>div+div{color:#b8bdb9}
+/* Foto di situazione nelle linguette: piena, senza fondersi col grigio */
+.ks .tabc .fo img.ph{padding:0;object-fit:cover;mix-blend-mode:normal}
+@media(max-width:860px){.ks .tabc .fo img.ph{padding:0}}

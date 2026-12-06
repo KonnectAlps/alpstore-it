@@ -68,7 +68,7 @@
       setTimeout(function () {
         el.forEach(function (x) {
           var k = x.dataset.t, v = D[i][k]; if (v == null) return;
-          if (x.tagName === 'IMG') { if (v === '') { x.style.display = 'none'; return; } x.style.display = ''; x.src = v; x.alt = D[i].alt || ''; } else x.innerHTML = v;
+          if (x.tagName === 'IMG') { if (v === '') { x.style.display = 'none'; return; } x.style.display = ''; x.src = v; x.classList.toggle('ph', /pexels|\/foto\//.test(v)); x.alt = D[i].alt || ''; } else x.innerHTML = v;
           x.style.opacity = 1;
         });
       }, piano ? 0 : 300);
