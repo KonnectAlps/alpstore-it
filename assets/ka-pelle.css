@@ -18,12 +18,9 @@ main img{transition:transform .5s cubic-bezier(.2,.6,.2,1)}
 main a:hover img,main article:hover img{transform:scale(1.05)}
 /* Pulsanti come KonnectAlps: angoli 16px, pieni o con bordo, piccolo ingrandimento */
 main a[style*="background: #c4dfd8"],main a[style*="background:#c4dfd8"],main button[style*="background: #c4dfd8"],a.cta{border-radius:16px!important;font-weight:700!important;box-shadow:0 8px 24px rgb(196 223 216/.18);transition:transform .2s cubic-bezier(.2,.6,.2,1)!important}
-main a[style*="background: #c4dfd8"]::after,a.cta::after{content:"↗";display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:#000;color:#c4dfd8;font-size:14px;transition:transform .25s}
+@media(min-width:761px){main a[style*="background: #c4dfd8"]::after,a.cta::after{content:"↗";display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:#000;color:#c4dfd8;font-size:14px;transition:transform .25s}}
 main a[style*="background: #c4dfd8"]:hover,a.cta:hover{transform:scale(1.02)}
 main a[style*="background: #c4dfd8"]:hover::after,a.cta:hover::after{transform:rotate(45deg)}
-/* Ritmo chiaro/scuro: le sezioni pari diventano chiare (stessa tecnica del tema chiaro del sito) */
-main > section:nth-of-type(2n),main > div > section:nth-of-type(2n){filter:invert(1) hue-rotate(180deg);background:#000}
-main > section:nth-of-type(2n) img,main > div > section:nth-of-type(2n) img,main > section:nth-of-type(2n) video,main > div > section:nth-of-type(2n) video,main > section:nth-of-type(2n) canvas,main > div > section:nth-of-type(2n) canvas{filter:invert(1) hue-rotate(180deg)}
 /* Comparsa allo scorrimento */
 .ka-su{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
 .ka-su.vista{opacity:1;transform:none}
