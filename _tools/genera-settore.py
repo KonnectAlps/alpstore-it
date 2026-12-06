@@ -26,6 +26,8 @@ SET = {
 }
 FOTO = runpy.run_path(os.path.join(ROOT, '_tools', 'servizi', '_foto.py'))['F']
 FT = {'freddo': 'freddo', 'hotel': 'hotel', 'energia': 'energia', 'cantieri': 'cantieri', 'flotte': 'flotte', 'negozi': 'negozi', 'cantine': 'cantine', 'farmacie': 'farmacie', 'industria': 'industria', 'telecamere': 'telecamere'}
+# foto in più nella pagina del settore (dopo il primo blocco): immagine e didascalia
+SEC = {'flotte': ('/img/foto/furgone-router.webp', 'Router e gateway Teltonika montati dentro al furgone, con i cavi in ordine.')}
 RGB = ['196 223 216', '255 131 54', '201 215 255', '248 56 255']
 pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 
@@ -88,6 +90,9 @@ def costruisci(nome, s):
         corpo.append(f'<section class="sez libero"><div class="w">' + (G['testa'](chipx, tit) if tit else '') + f'<div class="lib" data-su>{libero(inner)}</div></div></section>')
     p = {'chip': chip, 'h1': h1, 'lead': lead, 'fisa': fisa or [], 'loghi': [chip.split('·')[-1].strip().upper(), 'ALPS IOT', '5G', 'UNIFI', 'TELTONIKA', 'MIKROTIK']}
     q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{acc}">', G['apertura'](p), f'<div class="allarga" style="margin-top:clamp(2.5rem,2rem + 3vw,4.5rem)"><img src="{FOTO(FT[nome])}" alt="" loading="lazy"></div>', G['loghi'](p['loghi']), '<div class="chiaro">']
+    if nome in SEC:
+        f, d = SEC[nome]
+        corpo.insert(1, f'<section class="sez"><div class="w"><figure class="t gal" style="margin:0" data-su><img src="{f}" alt="{H.escape(d)}" loading="lazy" style="aspect-ratio:16/9"><figcaption>{H.escape(d)}</figcaption></figure></div></section>')
     q += corpo
     q.append(G['finali']([
         {'chip': 'La tua pianta', 'h': 'Segna gli apparati sulla pianta.', 'p': 'Carica la pianta della sede, metti sensori, router e telecamere dove servono e scarica il PDF da allegare alla richiesta.', 'cta': 'Prova la pianta', 'href': '/pianta/'},
