@@ -25,7 +25,7 @@ SET = {
  'telecamere': ('#ff9799', ['unifi-ai-pro', 'unifi-ai-lpr', 'unifi-g6-turret', 'unifi-g6-bullet']),
 }
 FOTO = runpy.run_path(os.path.join(ROOT, '_tools', 'servizi', '_foto.py'))['F']
-FT = {'freddo': 'freddo', 'hotel': 'hotel', 'energia': 'energia', 'cantieri': 'cantieri', 'flotte': 'flotte', 'negozi': 'negozi', 'cantine': 'cantine', 'farmacie': 'farmacie', 'industria': 'industria', 'telecamere': 'parcheggi'}
+FT = {'freddo': 'freddo', 'hotel': 'hotel', 'energia': 'energia', 'cantieri': 'cantieri', 'flotte': 'flotte', 'negozi': 'negozi', 'cantine': 'cantine', 'farmacie': 'farmacie', 'industria': 'industria', 'telecamere': 'telecamere'}
 RGB = ['196 223 216', '255 131 54', '201 215 255', '248 56 255']
 pulisci = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
 

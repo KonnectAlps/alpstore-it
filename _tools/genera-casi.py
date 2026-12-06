@@ -16,7 +16,7 @@ CASI = [
  ('negozio-montagna-5g-videosorveglianza', '/img/foto/installazione-telecamera.webp', '#faffa1'),
  ('impianti-energia-zona-di-confine', FOTO('energia'), '#90fd94'),
  ('iot-impianti-remoti-accesso', FOTO('impianti'), '#ffcdaf'),
- ('pa-accessi-parcheggi', FOTO('parcheggi'), '#c9d7ff'),
+ ('pa-accessi-parcheggi', FOTO('accessi'), '#c9d7ff'),
 ]
 COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
