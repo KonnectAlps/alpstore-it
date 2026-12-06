@@ -24,7 +24,7 @@ Un sensore che trasmette misure a una piattaforma può avere esigenze diverse da
 
 L'accesso può avvenire attraverso il servizio cloud del dispositivo, un collegamento VPN o altre configurazioni previste dal progetto. La scelta dipende da ciò che bisogna fare e dalle funzioni dell'apparato.
 
-Con AlpStore si può valutare l'indirizzamento più adatto: IP pubblico statico, IP privato statico in VPN oppure CG-NAT. L'eventuale accesso da Internet va protetto con regole e autenticazione adeguate.
+Con AlpStore si può valutare l'indirizzamento più adatto: IP pubblico statico, VPN oppure CG-NAT. L'eventuale accesso da Internet va protetto con regole e autenticazione adeguate.
 
 **Partire dall'uso evita di scoprire dopo l'installazione che manca proprio il collegamento necessario al tecnico.**
 

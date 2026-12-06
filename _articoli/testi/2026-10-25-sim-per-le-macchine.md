@@ -24,7 +24,7 @@ Una linea normale naviga, ma da fuori non la trovi: è dietro un indirizzo condi
 
 Scegliere prima evita di cambiare linea dopo.
 
-![Tre modi di collegare una linea IoT: IP pubblico, IP privato in VPN, CG-NAT](sim-macchine-domanda-1.jpg)
+![Tre modi di collegare una linea IoT: IP pubblico, VPN, CG-NAT](sim-macchine-domanda-1.jpg)
 
 ## 2. Quanto traffico serve, davvero?
 
