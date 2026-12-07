@@ -551,3 +551,49 @@
 .ks figure.gal.pr img{object-fit:contain;padding:10%;background:#f3f3ee}
 .ks figure.gal figcaption{padding:14px 18px;font-size:14px;color:#a5aaa6}
 .ks .allarga img[src*="installazione-telecamera"],.ks .succ img[src*="installazione-telecamera"]{object-position:50% 62%}
+/* configuratore «Progetta la tua soluzione» */
+.ks .cfg-g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.ks .cfg-g{grid-template-columns:300px minmax(0,1fr)}}
+.ks .cfg-nav{display:flex;flex-direction:column;gap:22px;align-self:start}
+.ks .cfg-passi{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ks .cfg-passi li{display:flex;gap:12px;align-items:center;color:#8c8c8c;font-weight:500}
+.ks .cfg-passi li.ora,.ks .cfg-passi li.fatto{color:#c4dfd8}
+.ks .cfg-n{width:28px;height:28px;border-radius:50%;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.ks .cfg-passi li.fatto .cfg-n{background:#c4dfd8;color:#000;border-color:#c4dfd8}
+.ks .cfg-pianta-mini{border-top:1px solid #2a2a2a;padding-top:18px}
+.ks .cfg-link{background:none;border:0;color:#c4dfd8;font:inherit;font-weight:600;padding:0;margin-top:10px;cursor:pointer}
+.ks .cfg-incl{font-size:13px;border-top:1px solid #2a2a2a;padding-top:18px}
+.ks .cfg-main{background:#0d0f0e;border:1px solid #262626;border-radius:1.25rem;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;min-height:560px}
+.ks .cfg-h{font-size:clamp(2rem,1.6rem + 1.4vw,2.8rem)}
+.ks .cfg-casi,.ks .cfg-taglie{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.ks .cfg-caso{display:flex;flex-direction:column;gap:6px;text-align:left;background:#111;color:#fff;border:1px solid #363636;border-radius:1rem;padding:18px;min-height:118px;font:inherit;cursor:pointer;transition:border-color .2s cubic-bezier(.2,.6,.2,1),transform .2s cubic-bezier(.2,.6,.2,1)}
+.ks .cfg-caso b{font-size:1.15rem}
+.ks .cfg-caso .ov{color:#c4dfd8}
+.ks .cfg-caso:hover{border-color:#c4dfd8;transform:translateY(-2px)}
+.ks .cfg-caso[aria-pressed="true"]{background:#16201d;border-color:#c4dfd8}
+.ks .cfg-taglie .cfg-caso{min-height:84px}
+.ks .cfg-kit{display:flex;gap:14px;align-items:flex-start;margin-top:22px;background:#16201d;border:1px solid #2f3f3a;border-radius:1rem;padding:16px 18px}
+.ks .cfg-kit .disp,.ks .cfg-pianta .disp{font-size:34px;line-height:1}
+.ks .cfg-opz{display:grid;gap:10px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.ks .cfg-o{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#111;color:#fff;border:1px solid #363636;border-radius:1rem;padding:14px 16px;font:inherit;cursor:pointer}
+.ks .cfg-o b{display:block}.ks .cfg-o .mu{display:block;font-size:13px;margin-top:4px}
+.ks .cfg-o[aria-pressed="true"]{background:#16201d;border-color:#c4dfd8}
+.ks .cfg-box{width:22px;height:22px;border-radius:6px;border:1px solid #c4dfd8;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#000}
+.ks .cfg-o[aria-pressed="true"] .cfg-box{background:#c4dfd8}
+.ks .cfg-pianta{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:24px;border:1px dashed #3d4a46;border-radius:1rem;padding:18px}
+.ks .cfg-pianta>div{flex:1 1 260px}.ks .cfg-pianta p{font-size:14px;margin-top:4px}
+.ks .cfg-fine{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ks .cfg-riep{background:#111;border:1px solid #2a2a2a;border-radius:1rem;padding:20px}
+.ks .cfg-riep ul{margin:14px 0;padding-left:18px;display:grid;gap:6px}
+.ks .cfg-form{display:grid;gap:12px;align-content:start}
+.ks .cfg-form label{display:grid;gap:6px;font-size:14px;color:#bdbdbd}
+.ks .cfg-form input{font:inherit;background:#111;color:#fff;border:1px solid #363636;border-radius:.625rem;padding:12px 14px}
+.ks .cfg-form input:focus-visible{outline:2px solid #c4dfd8;outline-offset:1px}
+.ks .cfg-form .btn{justify-content:space-between}
+.ks .cfg-giu{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;gap:10px}
+.cfg-ov{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column}
+.cfg-ovb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #262626}
+.cfg-ov iframe{flex:1;border:0;width:100%;background:#000}
+@media(max-width:640px){.ks .cfg-main{min-height:0}.ks .cfg-giu .btn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ks .cfg-caso:hover{transform:none}}
+.ks .cfg .btn-b{background:transparent;color:#fff;border:1px solid #3d4a46}.ks .cfg .btn-b:hover{border-color:#c4dfd8}
