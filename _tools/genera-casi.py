@@ -21,7 +21,7 @@ CASI = [
 COL = {s: c for s, _, c in CASI}
 FT = {s: f for s, f, _ in CASI}
 # foto della scheda nella pagina generale, se diversa da quella del caso
-CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/val-badia.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
+CARD = {'negozio-montagna-5g-videosorveglianza': '/img/foto/unifi-armadio-blu.webp', 'famiglie-cooperative-backup-5g': '/img/foto/armadio-rete-negozio.webp'}
 # foto in più nella pagina del caso (dopo «cosa abbiamo fatto»): (immagine, didascalia, prodotto ritagliato?)
 GAL = {'negozio-montagna-5g-videosorveglianza': [
     ('https://images.svc.ui.com/?u=https%3A%2F%2Fcdn.ecomm.ui.com%2Fproducts%2F1b6fcc08-a6b8-4496-a831-6125a47c412f%2F1aaaac38-597b-4125-b0de-7a2671580b21.png&w=640&q=75', 'Dream Machine SE con disco da 1 TB: rete e registrazioni in negozio', 1),
