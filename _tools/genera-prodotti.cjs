@@ -14,9 +14,11 @@ const pick = (name) => {
 };
 const P = pick('P');
 const CATS = Object.fromEntries(pick('CATS'));
+const DOCS = (() => { const i = src.indexOf('const DOCS = {'); const j = src.indexOf('};', i); return Function(`return ${src.slice(i + 'const DOCS = '.length, j + 1)}`)(); })();
+const ACC = { cam: '#ff9799', sens: '#faffa1', acc: '#c9d7ff', rete: '#a1fffc', router: '#ffcdaf', iot: '#90fd94', out: '#fcafff', pers: '#c9d7ff' };
 // Vendita solo ad aziende e PA: nessun reso (Ezio, 16/11/2026). Le spese di spedizione dipendono dall'ordine: niente tariffa fissa nei dati.
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'IT', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' };
-const BRAND = { UNIFI: 'UniFi', TELTONIKA: 'Teltonika', MIKROTIK: 'MikroTik', ZTE: 'ZTE', 'GL.INET': 'GL.iNet' };
+const BRAND = { UNIFI: 'UniFi', TELTONIKA: 'Teltonika', MIKROTIK: 'MikroTik', ZTE: 'ZTE', 'GL.INET': 'GL.iNet', DIGITUS: 'Digitus' };
 const fitDesc = (s, suffix, max = 155) => {
   if ((s + suffix).length <= max) return s + suffix;
   if (s.length <= max) return s;
@@ -74,31 +76,32 @@ function page(p) {
     .replace(/<meta name="twitter:image:alt" content="[^"]*">/, `<meta name="twitter:image:alt" content="${esc(name)}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
   head += `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n<script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n`;
-  const mono = "font-family: 'KA Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #c4dfd8;";
-  const main = `<main style="font-family: 'KA Sans', 'DejaVu Sans', Verdana, sans-serif; color: #fff; line-height: 1.55;">
-<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px;">
-<p style="margin: 0 0 24px; font-size: 14px;"><a href="/prodotti/" style="color: #8c8c8c; text-decoration: none;">← Tutti i prodotti</a></p>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
-<div style="flex: 1 1 380px; min-width: 0; background: ${p.img ? '#f2f3f3' : '#1a1a1a'}; border-radius: 20px; min-height: 320px; display: flex; align-items: center; justify-content: center; padding: 28px;">${p.img ? `<img src="${esc(img(p.img, 900))}" alt="${esc(name)}" style="max-width: 100%; max-height: 380px; object-fit: contain;" onerror="this.style.display='none'">` : `<span style="${mono}">${esc(CATS[p.c] || '')}</span>`}</div>
-<div style="flex: 1 1 420px; min-width: 0;">
-<p style="margin: 0 0 12px; ${mono}">${esc(brand.toUpperCase())} · ${esc((CATS[p.c] || '').toUpperCase())}</p>
-<h1 style="margin: 0; font-weight: 700; font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em;">${esc(name)}</h1>
-<p style="margin: 18px 0 0; font-size: 18px; color: #bdbdbd;">${esc(p.d)} Arriva configurato, con password e aggiornamenti gestiti da noi, e nel monitoraggio.</p>
-<div style="margin-top: 28px; background: #111111; border: 1px solid #363636; border-radius: 16px; padding: 20px;">
-<div style="${mono}">ACQUISTO</div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px;"><span>Apparato</span><b style="font-size: 22px;">${esc(price(p))}</b></div>
-${p.price ? '<div style="color: #8c8c8c; font-size: 12px;">Prezzo finale, nessun sovrapprezzo in fase d’ordine. Può variare con i listini dei produttori. <a href="/condizioni-generali/#in-breve" style="color: #c4dfd8;">Condizioni</a></div>' : ''}
-<div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px;"><span>Configurazione</span><span style="color: #bdbdbd;">preventivo a parte</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px;"><span>Monitoraggio e assistenza</span><span style="color: #bdbdbd;">canone su richiesta</span></div>
-</div>
-<div style="margin-top: 14px; background: #111111; border: 1px solid #363636; border-radius: 16px; padding: 20px;"><div style="${mono}">NOLEGGIO</div><div style="margin-top: 6px; color: #bdbdbd;">Apparato, configurazione e monitoraggio in un unico canone mensile: su richiesta.</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
-<a href="/prodotti/" style="background: #c4dfd8; color: #000; border-radius: 10px; padding: 14px 22px; font-weight: 600; text-decoration: none;">Richiedilo dalla pagina prodotti</a>
-<a href="/configuratore/" style="border: 1px solid #363636; color: #fff; border-radius: 10px; padding: 14px 22px; font-weight: 600; text-decoration: none;">Progetta la tua soluzione</a>
-</div>
-${p.url ? `<p style="margin: 18px 0 0; font-size: 14px;"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color: #8c8c8c;">Scheda ufficiale del produttore ↗</a></p>` : ''}
-</div></div></section>
-</main>`;
+  // Pagina nello stile nuovo (modello delle pagine servizio, 06/12/2026): foto grande, prezzo, cosa include, stessa famiglia.
+  const acc = ACC[p.c] || '#c4dfd8';
+  const foto = p.img ? `<img src="${esc(img(p.img, 900))}" alt="${esc(name)}" onerror="this.style.display='none'">` : `<span class="ov">${esc(CATS[p.c] || '')}</span>`;
+  const fam = P.filter((x) => x.c === p.c && x.id !== p.id).slice(0, 4).map((x) => `<a class="t pf" href="/prodotti/${slug(x)}/" data-su><span class="pi">${x.img ? `<img src="${esc(img(x.img, 360))}" alt="" loading="lazy">` : ''}</span><span class="pd"><b>${esc((BRAND[x.brand] || x.brand) + ' ' + x.n)}</b><span>${esc(price(x))}</span></span></a>`).join('');
+  const doc = DOCS[p.c] ? `<div class="r" data-su><h3>Documenti</h3><p>${esc(DOCS[p.c])}</p></div>` : '';
+  const main = `<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:${acc}">
+<section><div class="w" style="padding-top:clamp(2rem,1.5rem + 2vw,3.5rem);padding-bottom:clamp(2.5rem,2rem + 3vw,5rem)">
+<p><a class="indietro" href="/prodotti/">← Tutti i prodotti</a></p>
+<div class="schp">
+<div class="sfoto" data-su>${foto}</div>
+<div data-su="2"><p style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipa">${esc(CATS[p.c] || '')}</span><span class="chipa sc" style="background:#1d211f">${esc(brand)}</span></p>
+<h1 style="margin-top:16px;font-size:clamp(2.6rem,2rem + 2.6vw,4.6rem)">${esc(name)}</h1>
+<p class="lead" style="margin-top:16px;color:#d7dcd9">${esc(p.d)} Arriva configurato, con password e aggiornamenti gestiti da noi, e nel monitoraggio.</p>
+<div class="pzz"><div class="ov" style="color:var(--menta)">Acquisto</div>
+<div class="rg"><span>Apparato</span><b class="prezzo" style="font-size:2.4rem">${esc(price(p))}</b></div>
+${p.price ? '<p class="nt">Prezzo finale, nessun sovrapprezzo in fase d’ordine. Può variare con i listini dei produttori. <a href="/condizioni-generali/#in-breve">Condizioni</a></p>' : ''}
+<div class="rg"><span>Configurazione</span><span class="mu">preventivo a parte</span></div>
+<div class="rg"><span>Monitoraggio e assistenza</span><span class="mu">canone su richiesta</span></div></div>
+<div class="pzz"><div class="ov" style="color:var(--menta)">Noleggio</div><p class="mu" style="margin-top:6px">Apparato, configurazione e monitoraggio in un unico canone mensile: su richiesta.</p></div>
+<p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn btn-m" href="/prodotti/">Richiedilo dalla pagina prodotti<i aria-hidden="true">↗</i></a><a class="btn btn-b" href="/configuratore/">Progetta la tua soluzione<i aria-hidden="true">↗</i></a></p>
+${p.url ? `<p style="margin-top:16px;font-size:14px"><a href="${esc(p.url)}" target="_blank" rel="noopener" class="mu">Scheda ufficiale del produttore ↗</a></p>` : ''}
+</div></div></div></section>
+<div class="chiaro"><section class="sez"><div class="w"><span class="chipa" data-su>Cosa include</span><h2 style="margin-top:16px;max-width:20ch" data-su>Non solo l’apparato.</h2>
+<div class="righe-c" style="margin-top:clamp(2rem,1.5rem + 2vw,3.5rem)"><div class="r" data-su><h3>Configurato da noi</h3><p>Arriva pronto da accendere, oppure veniamo noi a installarlo.</p></div><div class="r" data-su><h3>Password e aggiornamenti</h3><p>Li gestiamo noi: niente lasciato con le impostazioni di fabbrica.</p></div><div class="r" data-su><h3>Nel monitoraggio</h3><p>Lo vedi nel portale insieme agli altri apparati; se va offline lo vediamo noi.</p></div>${doc}<div class="fin"><h3 style="font-size:1.9rem">Ti serve per un progetto?</h3><a class="btn btn-m" href="/configuratore/">Progetta la tua soluzione<i aria-hidden="true">↗</i></a></div></div></div></section>
+${fam ? `<section class="sez" style="padding-bottom:var(--sez)"><div class="w"><span class="chipa" data-su>Stessa famiglia</span><h2 style="margin-top:16px" data-su>${esc(CATS[p.c] || 'Altri prodotti')}</h2><div class="gr pfam" style="margin-top:28px">${fam}</div><p style="margin-top:24px"><a class="btn btn-b" href="/prodotti/" style="border-color:currentColor;color:inherit">Tutti i prodotti<i aria-hidden="true">↗</i></a></p></div></section>` : ''}
+</div></main><script src="/assets/ka-moto.js" defer></script>`;
   return head + base.slice(headEnd, mainStart) + main + base.slice(mainEnd);
 }
 
