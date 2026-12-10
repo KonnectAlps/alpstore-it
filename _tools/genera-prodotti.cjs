@@ -44,7 +44,8 @@ function page(p) {
   const url = `https://alpstore.it/prodotti/${slug(p)}/`;
   const title = `${name}${p.price ? ' · prezzo' : ''} · AlpStore`;
   // Google taglia le descrizioni oltre ~155 caratteri (04/12/2026): si accorcia a fine frase o a parola intera.
-  const desc = fitDesc(`${name}: ${p.d}`, ' Arriva configurato e monitorato da KonnectAlps.');
+  const passivo = p.c === 'acc' && !/switch/i.test(p.n); // cavi, staffe, alimentatori: niente configurazione
+  const desc = fitDesc(`${name}: ${p.d}`, passivo ? '' : ' Arriva configurato e monitorato da KonnectAlps.');
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -88,7 +89,7 @@ function page(p) {
 <div class="sfoto" data-su>${foto}</div>
 <div data-su="2"><p style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipa">${esc(CATS[p.c] || '')}</span><span class="chipa sc" style="background:#1d211f">${esc(brand)}</span></p>
 <h1 style="margin-top:16px;font-size:clamp(2.6rem,2rem + 2.6vw,4.6rem)">${esc(name)}</h1>
-<p class="lead" style="margin-top:16px;color:#d7dcd9">${esc(p.d)} Arriva configurato, con password e aggiornamenti gestiti da noi, e nel monitoraggio.</p>
+<p class="lead" style="margin-top:16px;color:#d7dcd9">${esc(p.d)}${p.c === 'acc' && !/switch/i.test(p.n) ? '' : ' Arriva configurato, con password e aggiornamenti gestiti da noi, e nel monitoraggio.'}</p>
 <div class="pzz"><div class="ov" style="color:var(--menta)">Acquisto</div>
 <div class="rg"><span>Apparato</span><b class="prezzo" style="font-size:2.4rem">${esc(price(p))}</b></div>
 ${p.price ? '<p class="nt">Prezzo finale, nessun sovrapprezzo in fase d’ordine. Può variare con i listini dei produttori. <a href="/condizioni-generali/#in-breve">Condizioni</a></p>' : ''}
