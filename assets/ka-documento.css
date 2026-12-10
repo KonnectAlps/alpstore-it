@@ -48,3 +48,14 @@
 @font-face{font-family:"KA Mono";src:url(/fonts/ka-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
 .ks button.btn{background:transparent;font:inherit;font-weight:700;cursor:pointer;color:#fff}
 .ks .doc-grid>div:first-child{align-self:stretch}
+.ks .doc-corpo h2 .sep{display:none}
+.ks .doc-corpo .doc-breve{background:#111311;color:#fff;border-radius:24px;padding:clamp(1.3rem,1rem + 1.6vw,2.4rem);margin:0 0 2.2em}
+.ks .doc-corpo .doc-breve .ov{color:var(--menta);margin:0 0 10px}
+.ks .doc-corpo .doc-breve .intro{color:#d7dcd9}
+.ks .doc-corpo .doc-breve .cs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:1.2em}
+.ks .doc-corpo .doc-breve .c{background:#1d211f;border-radius:16px;padding:18px 20px}
+.ks .doc-corpo .doc-breve h3{font-size:1.5rem;color:var(--menta);margin-bottom:6px}
+.ks .doc-corpo .doc-breve .c p{margin:0;font-size:.95rem;line-height:1.55;color:#d7dcd9}
+.ks .doc-corpo section{margin:0}
+@media print{.ks .doc-corpo .doc-breve{background:#fff;color:#000;border:1px solid #999}.ks .doc-corpo .doc-breve .c,.ks .doc-corpo .doc-breve .intro,.ks .doc-corpo .doc-breve .c p{background:#fff;color:#000}.ks .doc-corpo .doc-breve h3,.ks .doc-corpo .doc-breve .ov{color:#000}}
+.ks .chipa.cap{text-transform:lowercase;display:inline-block}.ks .chipa.cap::first-letter{text-transform:uppercase}
