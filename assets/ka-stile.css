@@ -597,3 +597,29 @@
 @media(max-width:640px){.ks .cfg-main{min-height:0}.ks .cfg-giu .btn{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ks .cfg-caso:hover{transform:none}}
 .ks .cfg .btn-b{background:transparent;color:#fff;border:1px solid #3d4a46}.ks .cfg .btn-b:hover{border-color:#c4dfd8}
+/* configuratore su sezione chiara (come calcolatore e ip-statico): passi in una scheda scura, scelte su tessere chiare */
+.ks .chiaro .cfg-nav{background:#111311;color:#fff;border:0;border-radius:28px;--muto:#9a9f9b}
+.ks .chiaro .cfg-nav .mu{color:#9a9f9b}.ks .chiaro .cfg-nav .ov{color:var(--menta)}
+.ks .chiaro .cfg-nav .cfg-pianta-mini,.ks .chiaro .cfg-nav .cfg-incl{border-top-color:#2a2e2b}
+.ks .cfg-giu .btn:not(:has(i)){padding:6px 22px}
+.ks .chiaro .cfg-main{background:transparent;border:0;border-radius:0;padding:0;min-height:0}
+@media(min-width:1000px){.ks .chiaro .cfg-main{padding-left:clamp(8px,1.5vw,24px)}}
+.ks .chiaro .cfg-caso,.ks .chiaro .cfg-o{background:#f3f3ee;color:#111311;border-color:#e4e4dc}
+.ks .chiaro .cfg-caso .ov{color:#2f7f6d}
+.ks .chiaro .cfg-caso:hover,.ks .chiaro .cfg-o:hover{border-color:#111311}
+.ks .chiaro .cfg-caso[aria-pressed="true"],.ks .chiaro .cfg-o[aria-pressed="true"]{background:#111311;color:#fff;border-color:#111311}
+.ks .chiaro .cfg-caso[aria-pressed="true"] .ov{color:var(--menta)}
+.ks .chiaro .cfg-caso[aria-pressed="true"] .mu,.ks .chiaro .cfg-o[aria-pressed="true"] .mu{color:#b8bdb9}
+.ks .chiaro .cfg-box{border-color:#111311}
+.ks .chiaro .cfg-o[aria-pressed="true"] .cfg-box{background:var(--menta);border-color:var(--menta)}
+.ks .chiaro .cfg-kit{background:#111311;color:#fff;border:0;border-radius:24px}
+.ks .chiaro .cfg-pianta{border-color:#b9bcb2;background:#fffffa}
+.ks .chiaro .cfg-riep{background:#111311;color:#fff;border:0;border-radius:28px;padding:clamp(1.3rem,1rem + 1.4vw,2.2rem)}
+.ks .chiaro .cfg-riep .mu{color:#9a9f9b}
+.ks .chiaro .cfg-form label{color:#3d403e;font-weight:500}
+.ks .chiaro .cfg-form input{background:#fff;color:#111311;border-color:#cfd1c8}
+.ks .chiaro .cfg-form input:focus-visible{outline-color:#111311}
+.ks .chiaro .cfg .btn-b{color:#111311;border-color:#111311}.ks .chiaro .cfg .btn-b:hover{border-color:#2f7f6d}
+.ks .chiaro .cfg .btn-b i{background:#111311;color:#fffffa}
+.ks .chiaro .cfg-nav .cfg-link{color:var(--menta)}
+.ks .cfg-nota{font-size:12px;margin-top:6px}

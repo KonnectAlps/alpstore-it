@@ -19,9 +19,9 @@ body{margin:0;background:#000;color:#fff}a{color:#c4dfd8}a:hover{color:#d8ebe5}b
 <a class="dcta" href="/configuratore/" style="background: #c4dfd8; color: #000; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 10px; font-size: 15px;">Progetta la tua soluzione</a>
 <details class="mnav"><summary aria-label="Apri il menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><p class="mgl">Soluzioni</p><div class="mgr"><a href="/5g/">Connessione 5G</a><a href="/iot/">IoT</a><a href="/videosorveglianza/">Videosorveglianza</a><a href="/sicurezza/">Sicurezza</a><a href="/sd-wan/">SD-WAN</a></div><p class="mgl">Scopri</p><div class="mgr"><a href="/prodotti/">Prodotti</a><a href="/settori/">Settori</a><a href="/casi-studio/">Casi studio</a></div><p class="mgl">Risorse</p><div class="mgr"><a href="/calcolatore/">Calcolatore</a><a href="/articoli/">Articoli</a><a href="/#partner">Partner</a><a href="/contributi/">Contributi e incentivi</a></div><a class="marea" href="https://console.alpstore.it">Area clienti</a><a class="cta" href="/configuratore/">Progetta la tua soluzione</a></nav></details>
 </div></header><link rel="stylesheet" href="/assets/ka-stile.css"><main class="ks" style="--acc:#c4dfd8">
-<section id="top" data-net="top" style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem);padding-bottom:clamp(1.5rem,1rem + 2vw,3rem)"><span class="chipa" data-su>Progetta la tua soluzione</span>
-<h1 style="margin-top:18px" data-su>Raccontaci la tua sede. <span class="me">Il progetto lo facciamo noi.</span></h1><p class="lead" style="margin-top:18px;max-width:56ch" data-su="2">Scegli il caso, quanti apparati e cosa ti serve. Se hai la pianta, caricala e segna dove vanno. Un tecnico ti manda il progetto con prezzi e tempi entro 48 ore lavorative.</p></div></section>
-<section class="w" style="padding-bottom:var(--sez)"><div id="app" class="cfg"><noscript><p class="mu">Per usare il configuratore serve JavaScript. Puoi scriverci a commerciale@konnectalps.it.</p></noscript></div></section>
+<section id="top" data-net="top" style="position:relative;isolation:isolate"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem);padding-bottom:clamp(2rem,1rem + 3vw,4rem)"><span class="chipa" data-su>Progetta la tua soluzione</span><div style="display:grid;gap:28px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
+<h1 data-su>Raccontaci la tua sede. <span class="me">Il progetto lo facciamo noi.</span></h1><p class="lead" style="max-width:48ch;color:#d7dcd9" data-su="2">Scegli il caso, quanti apparati e cosa ti serve. Se hai la pianta, caricala e segna dove vanno. Un tecnico ti manda il progetto con prezzi e tempi entro 48 ore lavorative.</p></div></div></section>
+<div class="chiaro"><section class="sez" style="padding-bottom:var(--sez)"><div class="w"><div id="app" class="cfg"><noscript><p class="mu">Per usare il configuratore serve JavaScript. Puoi scriverci a commerciale@konnectalps.it.</p></noscript></div></div></section></div>
 </main><script src="/assets/ka-moto.js" defer></script><script src="/assets/qrcode.min.js"></script><template id="tp">
 <div class="cfg-g">
 <aside class="cfg-nav t pad">
@@ -68,6 +68,7 @@ body{margin:0;background:#000;color:#fff}a{color:#c4dfd8}a:hover{color:#d8ebe5}b
 </div>
 <div class="cfg-kit"><span class="disp me" aria-hidden="true">Λ</span><span><span class="ov" style="color:#c4dfd8">Cosa prepariamo</span><span style="display:block;margin-top:4px">{{kitNow}}, configurato e protetto da noi, nel tuo portale.</span></span></div>
 <p class="mu" style="font-size:13px;margin-top:14px">Linee 5G da 300 GB, 500 GB o 1 TB, Alps IoT 500 MB a 3,90 € o 1 GB a 4,90 € per linea, dati in comune tra le linee. Da 20 linee in su l'offerta è su progetto. Nessuna linea si blocca.</p>
+<p class="mu cfg-nota">Prezzi IVA esclusa.</p>
 </sc-if>
 <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
 <h2 class="cfg-h">Cosa ti serve in più?</h2>
@@ -80,6 +81,7 @@ body{margin:0;background:#000;color:#fff}a{color:#c4dfd8}a:hover{color:#d8ebe5}b
 </button>
 </sc-for>
 </div>
+<p class="mu cfg-nota">Prezzi IVA esclusa.</p>
 <div class="cfg-pianta">
 <span class="disp me" aria-hidden="true">Λ</span>
 <div><b>Segna dove ti servono, sulla tua pianta</b><p class="mu">{{piantaStato}}</p></div>
