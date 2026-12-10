@@ -35,8 +35,12 @@ const price = (p) => (p.price ? (p.id === 'sens3' || p.from ? 'da ' : '') + p.pr
 // Testa e coda del sito prese da una pagina esistente (stesso menu, piè di pagina, tema e statistiche).
 const base = fs.readFileSync(path.join(ROOT, 'ip-statico/index.html'), 'utf8');
 const headEnd = base.indexOf('</head>');
-const mainStart = base.indexOf('<main');
-const mainEnd = base.indexOf('</main>') + '</main>'.length;
+// Il modello (ip-statico) ha già i fogli di stile e lo script delle pagine nuove attorno a <main>:
+// si tagliano via insieme a <main>, così la scheda prodotto non li ripete due volte.
+let mainStart = base.indexOf('<main');
+for (let m; (m = base.slice(0, mainStart).match(/<link rel="stylesheet" href="\/assets\/ka-[a-z-]+\.css">$/)); ) mainStart -= m[0].length;
+let mainEnd = base.indexOf('</main>') + '</main>'.length;
+for (const t = '<script src="/assets/ka-moto.js" defer></script>'; base.startsWith(t, mainEnd); ) mainEnd += t.length;
 
 function page(p) {
   const brand = BRAND[p.brand] || p.brand;
