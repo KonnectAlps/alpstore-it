@@ -29,7 +29,7 @@ const fitDesc = (s, suffix, max = 155) => {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (p) => `${BRAND[p.brand] || p.brand} ${p.n}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const img = (u, w) => (u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : u);
+const img = (u, w) => (u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : (u && u.startsWith("/") ? "https://alpstore.it" + u : u));
 const price = (p) => (p.price ? (p.id === 'sens3' || p.from ? 'da ' : '') + p.price.toLocaleString('it-IT', { minimumFractionDigits: p.price % 1 ? 2 : 0 }) + ' €' : 'Su richiesta');
 
 // Testa e coda del sito prese da una pagina esistente (stesso menu, piè di pagina, tema e statistiche).
@@ -57,7 +57,7 @@ function page(p) {
     description: p.d,
     brand: { '@type': 'Brand', name: brand },
     category: CATS[p.c] || undefined,
-    image: p.img || 'https://alpstore.it/og.png',
+    image: img(p.img, 1200) || 'https://alpstore.it/og.png',
     url,
     ...(p.price
       ? { offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'EUR', url, availability: 'https://schema.org/InStock', priceSpecification: { '@type': 'PriceSpecification', price: String(p.price), priceCurrency: 'EUR', valueAddedTaxIncluded: false }, seller: { '@type': 'Organization', name: 'KonnectAlps S.r.l.' }, hasMerchantReturnPolicy: RETURNS } }
@@ -123,7 +123,7 @@ const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8').replace(/\s*<url><loc>https:\/\/alpstore\.it\/prodotti\/[^<]+\/<\/loc>[^\n]*<\/url>/g, (m) => (/\/prodotti\/<\/loc>/.test(m) ? m : ''));
 // Ogni pagina prodotto porta la sua foto nella sitemap immagini (Google Immagini).
 const xml = (s) => esc(s).replace(/'/g, '&apos;');
-sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod>${u.img ? `<image:image><image:loc>${xml(u.img)}</image:loc></image:image>` : ''}</url>`).join('\n') + '\n</urlset>');
+sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod>${u.img ? `<image:image><image:loc>${xml(u.img.startsWith("/") ? "https://alpstore.it" + u.img : u.img)}</image:loc></image:image>` : ''}</url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
 console.log(`${P.length} pagine prodotto, sitemap aggiornata`);
 
