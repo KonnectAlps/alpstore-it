@@ -38,7 +38,8 @@ PAGINE = {
     'privacy': dict(tipo='doc', spezza=spezza_privacy, aggiorn=lambda t: ('Ultimo aggiornamento', re.search(r'aggiornamento:\s*([0-9/]+)', t).group(1)),
                     pdf=[('Scarica il PDF', '/privacy/informativa-privacy-konnectalps.pdf')]),
     'condizioni-sim': dict(tipo='doc', spezza=spezza_sim, aggiorn=lambda t: ('Revisione', 'Rev. ' + re.search(r'Rev\.\s*(\d+) del ([0-9/]+)', t).group(1) + ' · ' + re.search(r'Rev\.\s*(\d+) del ([0-9/]+)', t).group(2)),
-                           pdf=[('Condizioni AS-01 (PDF)', '/condizioni-sim/AS-01-condizioni-sim-iot.pdf'), ('Modulo d’ordine AS-02 (PDF)', '/condizioni-sim/AS-02-modulo-ordine-sim.pdf')]),
+                           pdf=[('Condizioni AS-01 (PDF)', '/condizioni-sim/AS-01-condizioni-sim-iot.pdf'), ('Modulo d’ordine AS-02 (PDF)', '/condizioni-sim/AS-02-modulo-ordine-sim.pdf')],
+                           pastello=True),  # testata chiara e pastello come i PDF AS-01/AS-02 (Ezio, 12/12/2026)
     'condizioni-generali': dict(tipo='generali', spezza=spezza_art, aggiorn=lambda t: ('Versione del', re.search(r'versione del ([^)]+)\)', t).group(1)),
                                 pdf=[('Carta dei servizi (PDF)', '/documenti/carta-dei-servizi-konnectalps.pdf'), ('Condizioni di vendita (PDF)', '/documenti/AlpStore-condizioni-vendita.pdf')]),
 }
@@ -89,7 +90,7 @@ def costruisci(p):
     for _, h in cfg['pdf']: assert os.path.exists(os.path.join(ROOT, h.lstrip('/'))), h
     bt = ''.join(f'<a class="btn {"btn-m" if i == 0 else "btn-b"}" href="{h}" download>{t}{FR}</a>' for i, (t, h) in enumerate(cfg['pdf']))
     stampa = f'<button type="button" class="btn btn-b" onclick="window.print()">Stampa{FR}</button>'
-    testa = (f'<section class="doc-testa" id="top"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem);padding-bottom:clamp(2rem,1rem + 3vw,4rem)">'
+    testa = (f'<section class="doc-testa{" pastello" if cfg.get("pastello") else ""}" id="top"><div class="w" style="padding-top:clamp(3rem,2rem + 4vw,6rem);padding-bottom:clamp(2rem,1rem + 3vw,4rem)">'
              f'<span class="chipa{' cap' if over.isupper() else ''}" data-su>{e(over)}</span><h1 style="margin-top:18px;max-width:18ch" data-su>{e(h1)}</h1>'
              f'<div class="meta" data-su="2"><span class="agg">{e(agg[0])} · <b>{e(agg[1])}</b></span>{bt}{stampa}</div></div></section>')
     tl = ''.join(f'<li><a href="#{i}"><span class="n">{e(n)}</span><span>{e(t)}</span></a></li>' for i, n, t in toc)

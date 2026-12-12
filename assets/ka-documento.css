@@ -59,3 +59,10 @@
 .ks .doc-corpo section{margin:0}
 @media print{.ks .doc-corpo .doc-breve{background:#fff;color:#000;border:1px solid #999}.ks .doc-corpo .doc-breve .c,.ks .doc-corpo .doc-breve .intro,.ks .doc-corpo .doc-breve .c p{background:#fff;color:#000}.ks .doc-corpo .doc-breve h3,.ks .doc-corpo .doc-breve .ov{color:#000}}
 .ks .chipa.cap{text-transform:lowercase;display:inline-block}.ks .chipa.cap::first-letter{text-transform:uppercase}
+
+/* Testata chiara e pastello (stile AlpStore dei PDF AS-01/AS-02, Ezio 12/12/2026) */
+.ks .doc-testa.pastello{background:#f5f6f3;color:#111311;border-bottom:1px solid #e3e6e2}
+.ks .doc-testa.pastello h1{color:#111311}
+.ks .doc-testa.pastello .chipa{background:#c4dfd8;color:#111311}
+.ks .doc-testa.pastello .agg{color:#5f6663}.ks .doc-testa.pastello .agg b{color:#111311;background:#b8e4ff;border-radius:999px;padding:2px 8px}
+.ks .doc-testa.pastello .btn-b{color:#111311;border-color:#c9cdc9;background:#fff}
