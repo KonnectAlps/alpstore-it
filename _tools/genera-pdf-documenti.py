@@ -24,6 +24,16 @@ def testata(ov, titolo, sub, chips):
             f'<div class="ov" style="margin-top:12px">{e(ov)}</div><h1>{e(titolo)}</h1><p class="sub">{e(sub)}</p><div class="meta">{c}</div></div>')
 
 
+# Correzioni decise da Ezio il 12/12/2026: orario d'ufficio 8-18, support@ per assistenza e reclami, info@ per le informazioni.
+CORREZIONI = {
+    'Telefono: +39 0471 840048 nella fascia oraria 8.30-19.30 nei giorni feriali':
+        'Telefono: +39 0471 840048, dal lunedì al venerdì dalle 8 alle 18',
+    'E-mail: info@konnectalps.it':
+        'Assistenza, guasti e reclami: support@konnectalps.it\nInformazioni: info@konnectalps.it\nPagina di supporto: konnectalps.it/supporto',
+}
+AGGIORNAMENTO = '12/12/2026'
+
+
 def carta():
     d = da_main('documenti/carta-dei-servizi-konnectalps.pdf')
     out, testo, aggiorn = [], [], None
@@ -34,6 +44,8 @@ def carta():
             y = b['bbox'][1]
             s0 = b['lines'][0]['spans'][0]
             righe = [' '.join(sp['text'] for sp in l['spans']).strip() for l in b['lines']]
+            corretto = any(r in CORREZIONI for r in righe)
+            righe = [x for r in righe for x in CORREZIONI.get(r, r).split('\n')]
             t = ' '.join(righe).strip()
             if y < 45 or y > 805 or (n == 0 and y < 190) or not t:
                 continue  # testata, piè di pagina e frontespizio del vecchio PDF
@@ -43,7 +55,7 @@ def carta():
                 continue  # barra contatti finale: rifatta sotto
             m = re.match(r'^Ultimo aggiornamento:\s*(.+)$', t)
             if m:
-                aggiorn = m.group(1); continue
+                aggiorn = AGGIORNAMENTO; continue
             font, size = s0['font'], round(s0['size'], 1)
             testo.append(t)
             if font.startswith('DejaVuSansMono') and t.startswith('PARTE'):
@@ -63,13 +75,15 @@ def carta():
                 out.append('<ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul>')
             elif font.startswith('DejaVuSansMono') or t.isupper():
                 out.append(f'<div class="nota" style="background:#c4dfd8">' + '<br>'.join(e(r) for r in righe) + '</div>')
+            elif corretto:
+                out.extend(f'<p>{e(r)}</p>' for r in righe)
             else:
                 out.append(f'<p>{e(t)}</p>')
     assert aggiorn, 'data di aggiornamento non trovata'
     body = testata('Documentazione contrattuale', 'Carta dei Servizi', 'Principi, rapporti con i Clienti, assistenza, standard di qualità e indennizzi',
                    ['KonnectAlps S.r.l. · Trento', 'P.IVA 02805640220 · REA TN-251228', f'Aggiornamento {aggiorn}']) + ''.join(out)
     body += (f'<p class="ov" style="margin-top:14px">Ultimo aggiornamento: {e(aggiorn)}</p>'
-             '<div class="nota" style="background:#c4dfd8">Servizio clienti 0471 840048 · info@konnectalps.it · PEC konnectalps@pec.it</div>')
+             '<div class="nota" style="background:#c4dfd8">Supporto clienti 0471 840048 (lun–ven 8–18) · support@konnectalps.it · info@konnectalps.it · PEC konnectalps@pec.it</div>')
     return body, aggiorn
 
 
