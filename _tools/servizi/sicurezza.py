@@ -4,7 +4,7 @@ FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F
 PAGINA = {
  'acc': '#c9d7ff',
  'chip': 'Sicurezza · IoT · persone',
- 'h1': 'Sensori che proteggono le cose. <span class="me">E le persone.</span>',
+ 'h1': 'Sensori di sicurezza IoT. <span class="me">Proteggono le cose e le persone.</span>',
  'lead': 'Linee su APN dedicato, telecamere che danno l’allarme, sensori mai aperti su internet e un allarme per chi lavora da solo, se cade o chiede aiuto. Tutto configurato e controllato da noi.',
  'fisa': [
   {'t': 'Mai aperto su internet', 'd': 'Linee su APN dedicato o in VPN gestita da noi, con DNS protetto su ogni apparato.', 'img': P('teltonika-rutx50'), 'rgb': '201 215 255'},

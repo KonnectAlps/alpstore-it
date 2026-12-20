@@ -3,7 +3,7 @@ P = lambda k: f'/img/prodotti/{k}.webp'
 PAGINA = {
  'acc': '#ff9799',
  'chip': 'Videosorveglianza · accessi · sensori',
- 'h1': 'Telecamere e sensori <span class="me">che qualcuno guarda davvero.</span>',
+ 'h1': 'Videosorveglianza intelligente. <span class="me">Telecamere che qualcuno guarda davvero.</span>',
  'lead': "Scegliamo gli apparati dell'ecosistema UniFi per la tua sede, li installiamo in una rete privata e li seguiamo noi. Le immagini restano registrate in sede, non su un cloud di cui non sai niente.",
  'fisa': [
   {'t': 'Telecamere', 'd': 'Dalla piccola telecamera da ufficio a quella da esterno per parcheggi e perimetri: visione notturna, lettura targhe, registrazione in sede.', 'img': P('unifi-g6-turret'), 'rgb': '255 151 153'},

@@ -5,7 +5,7 @@ FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F
 PAGINA = {
  'acc': '#faffa1',
  'chip': 'Connessione 5G · per aziende',
- 'h1': 'Connessione 5G. <span class="me">Principale o di backup.</span>',
+ 'h1': 'Router 5G per aziende. <span class="me">Linea principale o di backup.</span>',
  'lead': 'Tanto traffico dove la fibra non arriva, o una linea di riserva che entra da sola quando la fibra si ferma. Arriva dentro un router che configuriamo noi, già protetto e già nel monitoraggio. Senza vincolo di durata.',
  'fisa': [
   {'t': 'Linea principale', 'd': 'Dove la fibra non arriva: 300 GB, 500 GB o 1 TB al mese, e la linea non si blocca mai.', 'img': ZTE, 'rgb': '243 255 20'},

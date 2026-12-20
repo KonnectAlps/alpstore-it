@@ -29,7 +29,8 @@ const fitDesc = (s, suffix, max = 155) => {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (p) => `${BRAND[p.brand] || p.brand} ${p.n}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const img = (u, w) => (u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : (u && u.startsWith("/") ? "https://alpstore.it" + u : u));
+const LOCALI = (() => { try { return JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "immagini-locali.json"), "utf8")); } catch { return {}; } })();
+const img = (u, w) => (LOCALI[u] ? "https://alpstore.it" + LOCALI[u] : LOCALI[u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : u] ? "https://alpstore.it" + LOCALI[`https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75`] : u && /cdn\.ecomm\.ui\.com/.test(u) ? `https://images.svc.ui.com/?u=${encodeURIComponent(u)}&w=${w}&q=75` : (u && u.startsWith("/") ? "https://alpstore.it" + u : u));
 const price = (p) => (p.price ? (p.id === 'sens3' || p.from ? 'da ' : '') + p.price.toLocaleString('it-IT', { minimumFractionDigits: p.price % 1 ? 2 : 0 }) + ' €' : 'Su richiesta');
 
 // Testa e coda del sito prese da una pagina esistente (stesso menu, piè di pagina, tema e statistiche).
@@ -84,7 +85,7 @@ function page(p) {
   // Pagina nello stile nuovo (modello delle pagine servizio, 06/12/2026): foto grande, prezzo, cosa include, stessa famiglia.
   const acc = ACC[p.c] || '#c4dfd8';
   const foto = p.img ? `<img src="${esc(img(p.img, 900))}" alt="${esc(name)}" onerror="this.style.display='none'">` : `<span class="ov">${esc(CATS[p.c] || '')}</span>`;
-  const fam = P.filter((x) => x.c === p.c && x.id !== p.id).slice(0, 4).map((x) => `<a class="t pf" href="/prodotti/${slug(x)}/" data-su><span class="pi">${x.img ? `<img src="${esc(img(x.img, 360))}" alt="" loading="lazy">` : ''}</span><span class="pd"><b>${esc((BRAND[x.brand] || x.brand) + ' ' + x.n)}</b><span>${esc(price(x))}</span></span></a>`).join('');
+  const fam = P.filter((x) => x.c === p.c && x.id !== p.id).slice(0, 4).map((x) => `<a class="t pf" href="/prodotti/${slug(x)}/" data-su><span class="pi">${x.img ? `<img src="${esc(img(x.img, 360))}" alt="${esc((BRAND[x.brand] || x.brand) + ' ' + x.n)}" loading="lazy">` : ''}</span><span class="pd"><b>${esc((BRAND[x.brand] || x.brand) + ' ' + x.n)}</b><span>${esc(price(x))}</span></span></a>`).join('');
   const doc = DOCS[p.c] ? `<div class="r" data-su><h3>Documenti</h3><p>${esc(DOCS[p.c])}</p></div>` : '';
   const main = `<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:${acc}">
 <section><div class="w" style="padding-top:clamp(2rem,1.5rem + 2vw,3.5rem);padding-bottom:clamp(2.5rem,2rem + 3vw,5rem)">

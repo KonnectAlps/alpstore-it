@@ -4,7 +4,7 @@ FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F
 PAGINA = {
  'acc': '#ffcdaf',
  'chip': 'IoT · connettività per le macchine',
- 'h1': 'Le tue macchine parlano. <span class="me">Noi le teniamo collegate e al sicuro.</span>',
+ 'h1': 'Connettività IoT per aziende. <span class="me">Le tue macchine collegate e al sicuro.</span>',
  'lead': "Sensori, router, mezzi, distributori, quadri elettrici: oggi tutto manda dati. L'IoT è la rete che li porta dove servono. Noi ti diamo la connessione giusta, configurata e protetta, e un portale per vederla tutta.",
  'fisa': [
   {'t': 'Configurata da noi', 'd': 'Arriva dentro il router o il sensore giusto, già pronta da accendere.', 'img': P('teltonika-rutm50')},

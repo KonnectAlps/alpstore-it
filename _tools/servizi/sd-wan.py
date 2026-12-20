@@ -4,7 +4,7 @@ FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F
 PAGINA = {
  'acc': '#90fd94',
  'chip': 'SD-WAN · bonding · continuità',
- 'h1': 'Più linee, <span class="me">una connessione sola.</span>',
+ 'h1': 'SD-WAN e bonding. <span class="me">Più linee, una connessione sola.</span>',
  'lead': 'Uniamo fibra, FWA, 5G e satellite, anche di operatori diversi. Se una linea cade la sede resta online; con il bonding le linee si sommano e le chiamate, le VPN e le videochiamate non si interrompono. Configuriamo tutto noi e lo teniamo nel monitoraggio.',
  'fisa': [
   {'t': 'Failover', 'd': 'Se la linea principale cade, il traffico passa sull’altra in pochi secondi. 19 € al mese per sede.', 'img': P('teltonika-rutx50'), 'rgb': '144 253 148'},
