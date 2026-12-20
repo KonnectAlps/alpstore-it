@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAB = os.path.join(ROOT, '_tools', 'immagini-locali.json')
 DEST = os.path.join(ROOT, 'img', 'web')
 SITO = 'https://alpstore.it'
-EST = re.compile(r'https?://(?:images\.svc\.ui\.com|wiki\.teltonika-networks\.com|wiki\.teltonika-gps\.com|cdn\.mikrotik\.com|'
+EST = re.compile(r'https?://(?:images\.svc\.ui\.com|cdn\.ecomm\.ui\.com|wiki\.teltonika-networks\.com|wiki\.teltonika-gps\.com|cdn\.mikrotik\.com|'
                  r'cdn\.shopify\.com|images\.pexels\.com|static\.wixstatic\.com)[^"\'\s)<>]*')
 
 
@@ -40,6 +40,9 @@ def main():
             s = re.search(r'src="([^"]+)"', m.group(0)); a = re.search(r'alt="([^"]*)"', m.group(0))
             if s and EST.match(html.unescape(s.group(1))) and a and a.group(1).strip():
                 u = html.unescape(s.group(1)); nomi.setdefault(u, a.group(1))
+        for mm in re.finditer(r"n: '([^']+)'[^}]*?img: '([^']+)'", t):
+            if EST.match(mm.group(2)):
+                nomi.setdefault(mm.group(2), mm.group(1))
         for u in EST.findall(t):
             nomi.setdefault(html.unescape(u), '')
     fatti = errori = 0
