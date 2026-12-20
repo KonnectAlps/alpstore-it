@@ -1754,7 +1754,7 @@ class Component extends DCLogic {
     const label = Object.fromEntries(CATS);
     const cart = S.cart;
     const add = (id, d) => { const q = Math.max(0, (cart[id] || 0) + d); const n = { ...cart }; if (q) n[id] = q; else delete n[id]; set({ cart: n }); };
-    const img = (u, w) => u.indexOf('cdn.ecomm.ui.com') > -1 ? 'https://images.svc.ui.com/?u=' + encodeURIComponent(u) + '&q=75&w=' + w : u;
+    const img = (u, w) => (u.indexOf('https://alpstore.it/img/web/') === 0 && w <= 360) ? u.replace(/\.webp$/, '-360.webp') : u.indexOf('cdn.ecomm.ui.com') > -1 ? 'https://images.svc.ui.com/?u=' + encodeURIComponent(u) + '&q=75&w=' + w : u;
     const DOCS = {
       cam: 'Servono cartelli e informativa privacy. Se le telecamere possono riprendere lavoratori, serve anche l\u2019accordo sindacale o l\u2019autorizzazione dell\u2019Ispettorato del lavoro. Ti diamo noi i modelli: senza documenti non consegniamo.',
       sens: 'Per sensori ambientali basta il contratto. Per accessi, badge e videocitofoni valgono le regole privacy e lavoratori: ti diamo noi i modelli, senza documenti non consegniamo.',
