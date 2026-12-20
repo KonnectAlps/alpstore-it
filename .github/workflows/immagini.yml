@@ -1,0 +1,29 @@
+# Scarica le foto dei prodotti e dei settori, le salva in /img/web/ con nomi parlanti e aggiorna pagine e sitemap
+# (_tools/localizza-immagini.py). Parte quando cambia lo script o il generatore prodotti, oppure a mano da Actions.
+# Attivata su richiesta di Ezio il 20/12/2026.
+name: immagini
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_tools/localizza-immagini.py', '_tools/genera-prodotti.cjs', '.github/workflows/immagini.yml']
+permissions:
+  contents: write
+concurrency: immagini
+jobs:
+  localizza:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow==11.0.0
+      - run: python3 _tools/localizza-immagini.py
+      - name: Salva
+        run: |
+          git config user.name "alpstore-bot"
+          git config user.email "noreply@konnectalps.it"
+          git add -A img/web _tools/immagini-locali.json sitemap.xml
+          git add -u
+          git diff --cached --quiet || git commit -m "Immagini ospitate su alpstore.it con nomi parlanti; sitemap immagini aggiornata"
+          git push
