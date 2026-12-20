@@ -3,7 +3,7 @@
 P = lambda k: f'/img/prodotti/{k}.webp'
 FOTO = __import__('runpy').run_path(__file__.rsplit('/', 1)[0] + '/_foto.py')['F']
 PAGINA = {
- 'meta': {'title': 'Diventa partner AlpStore · IoT, 5G e telecamere per i tuoi clienti · Trentino-Alto Adige',
+ 'meta': {'title': 'Diventa partner AlpStore · IoT, 5G e telecamere per i tuoi clienti',
           'desc': 'Per integratori, installatori e partner: connettività IoT e 5G, telecamere e sensori per i tuoi clienti, configurati e monitorati da KonnectAlps. Portale, listino partner e supporto tecnico dedicato.',
           'url': 'https://alpstore.it/partner/'},
  'acc': '#a1fffc',

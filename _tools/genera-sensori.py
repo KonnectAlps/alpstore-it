@@ -308,7 +308,7 @@ cant = (
     + closing(cant_qs, "Chiedi un sopralluogo &gt;")
 )
 page("cantine", "Connettività sicura per cantine e impianti di vinificazione · AlpStore",
-     "Rete sicura e sempre accesa per gli impianti di cantina: doppia linea con backup mobile, rete separata, dati cifrati senza cloud intermedio, accessi controllati per i fornitori. In Trentino-Alto Adige.", cant, cant_qs)
+     "Rete sicura e sempre accesa per gli impianti di cantina: doppia linea con backup mobile, rete separata, dati cifrati senza cloud intermedio, accessi controllati per i fornitori. In tutta Italia.", cant, cant_qs)
 
 # ---------------------------------------------------------------- INDUSTRIA
 
