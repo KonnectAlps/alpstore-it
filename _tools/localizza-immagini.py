@@ -63,6 +63,11 @@ def main():
         except Exception as exc:  # noqa: BLE001 — resta l'immagine esterna, la pagina non si rompe
             errori += 1; print('NON SCARICATA', u[:120], type(exc).__name__, exc)
     json.dump(tab, open(TAB, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    # miniature da 360 px per le griglie (catalogo prodotti): stesso nome con -360
+    for p in glob.glob(os.path.join(DEST, '*.webp')):
+        if p.endswith('-360.webp') or os.path.exists(p[:-5] + '-360.webp'):
+            continue
+        im = Image.open(p); im.thumbnail((360, 360)); im.save(p[:-5] + '-360.webp', 'WEBP', quality=80, method=6)
     cambi = 0
     for f, t in testi.items():
         o = t
@@ -86,7 +91,7 @@ def main():
             s = html.unescape(s)
             if s.startswith('/'):
                 s = SITO + s
-            if s.startswith(SITO) and re.search(r'\.(webp|jpe?g|png)$', s) and s not in imgs:
+            if s.startswith(SITO) and re.search(r'\.(webp|jpe?g|png)$', s) and not s.endswith('-360.webp') and s not in imgs:
                 imgs.append(s)
         return f'<url><loc>{loc}</loc>' + ''.join(f'<image:image><image:loc>{html.escape(i)}</image:loc></image:image>' for i in imgs[:20]) + resto + '</url>'
     x = re.sub(r'<url><loc>([^<]+)</loc>(.*?)</url>', voce, x, flags=re.S)
