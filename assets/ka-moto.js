@@ -113,7 +113,7 @@
 // Pannello cifre: i numeri salgono quando il pannello entra nello schermo.
 (function () {
   var el = document.querySelectorAll('.ks [data-conta]');
-  if (!el.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!el.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches || /bot|crawl|spider|slurp|inspection|lighthouse|headless/i.test(navigator.userAgent)) return;
   var io = new IntersectionObserver(function (v) {
     v.forEach(function (x) {
       if (!x.isIntersecting) return; io.unobserve(x.target);

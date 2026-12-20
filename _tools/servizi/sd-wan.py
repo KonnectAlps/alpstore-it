@@ -12,7 +12,7 @@ PAGINA = {
   {'t': 'Multisede', 'd': 'Sedi collegate in rete privata cifrata, con un IP statico unico che non cambia.', 'img': P('mikrotik-atl-5g-r16'), 'rgb': '201 215 255'},
   {'t': 'Nel monitoraggio', 'd': 'Stato, consumi e cambi di linea di ogni sede, nel portale.', 'img': '/img/portale/portale-linee.webp', 'rgb': '243 255 20'}],
  'loghi': ['FIBRA', 'FWA', '5G', 'SATELLITE', 'TELTONIKA WANPLEX', 'MIKROTIK', 'FAILOVER', 'BONDING'],
- 'lista': {'tit': 'Due modi, scelti in base alla sede.', 'sotto': 'Router e SIM li prepariamo noi.',
+ 'lista': {'tit': 'Due modi, scelti in base alla sede.', 'sotto': 'Router e linee li prepariamo noi.',
   'voci': [('Bonding nel cloud Teltonika (WANplex)', 'Sui router Teltonika compatibili attiviamo WANplex dal sistema di gestione remota (RMS): le linee vengono unite pacchetto per pacchetto, senza apparati in più in sede. Linee 4G/5G, fisse e satellite insieme; failover senza far cadere VPN e videochiamate; attivazione da remoto. Ideale per una o poche sedi, cantieri e mezzi.'),
            ('SD-WAN con il nostro concentratore', 'Il router in sede (Teltonika o MikroTik) porta tutte le linee, cifrate, al nostro concentratore MikroTik: l’uscita su internet è una sola, con un IP statico che non cambia qualunque linea stia lavorando. Più sedi collegate in rete privata, priorità a voce e casse. Ideale per catene di negozi, uffici e hotel.')]},
  'palco': {'aria': 'Come seguiamo le tue linee', 'pos': '80% 40%', 'passi': [
@@ -21,7 +21,7 @@ PAGINA = {
   {'nome': 'Ci pensiamo noi', 'min': '/img/alpstore-router-5g-sim-montagna.jpg', 'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore in montagna', 'chip': 'Gestito', 'h': 'Arriva configurato e provato.', 'p': 'In sede basta collegarlo. Il monitoraggio è compreso.'}]},
  'righe': {'chip': 'Perché farlo', 'tit': 'La sede non si ferma più.', 'fin': 'Raccontaci le tue sedi', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
   'righe': [('Linee di operatori diversi', 'Fibra, FWA, 5G o satellite: se si ferma un operatore, lavora l’altro.'),
-            ('Le linee che hai già', 'L’SD-WAN lavora sopra le linee che ci sono. Aggiungiamo solo quello che manca, per esempio una SIM 5G come seconda linea.'),
+            ('Le linee che hai già', 'L’SD-WAN lavora sopra le linee che ci sono. Aggiungiamo solo quello che manca, per esempio una linea 5G come seconda connessione.'),
             ('Voce e casse prima di tutto', 'Priorità a chiamate e pagamenti sul traffico normale.'),
             ('Un IP che non cambia', 'Con il concentratore l’IP statico resta lo stesso, qualunque linea stia lavorando.')]},
  'prezzi': {'chip': 'Prezzi', 'tit': 'Quanto costa.', 'sotto': 'Monitoraggio h24 compreso. Router e linee a parte, in vendita o a noleggio.', 'voci': [
@@ -41,7 +41,7 @@ PAGINA = {
   ('3', 'Monitoraggio', 'Ogni linea è nel monitoraggio h24: stato, consumi e cambi di linea dalla console.')]},
  'domande': {'tit': 'Domande frequenti.', 'voci': [
   ('Che differenza c’è tra failover e bonding?', 'Con il failover, se la linea principale cade il traffico passa sull’altra in pochi secondi. Con il bonding le linee lavorano insieme: la banda si somma e, se una cade, le chiamate, le VPN e le videochiamate non si interrompono.'),
-  ('Serve cambiare le linee che ho già?', 'No. L’SD-WAN lavora sopra le linee che ci sono: fibra, FWA, 5G o satellite, anche di operatori diversi. Aggiungiamo solo quello che manca, per esempio una SIM 5G come seconda linea.'),
+  ('Serve cambiare le linee che ho già?', 'No. L’SD-WAN lavora sopra le linee che ci sono: fibra, FWA, 5G o satellite, anche di operatori diversi. Aggiungiamo solo quello che manca, per esempio una linea 5G come seconda connessione.'),
   ('Quanto costa?', 'Il failover costa 19 € al mese per sede, con il monitoraggio compreso. Bonding e multisede li prezziamo su progetto, in base a sedi, linee e banda. Router e linee a parte, in vendita o a noleggio.')]},
  'finali': [
   {'chip': 'Seconda linea', 'h': 'Ti manca la seconda linea?', 'p': 'La <a href="/5g/">Connessione 5G</a> è la seconda linea più semplice: entra da sola quando la fibra si ferma.', 'cta': 'Vedi il 5G', 'href': '/5g/'},

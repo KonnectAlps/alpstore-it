@@ -24,11 +24,11 @@ PAGINA = {
   {'nome': 'Ci pensiamo noi', 'min': '/img/alpstore-router-5g-sim-montagna.jpg', 'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore installato in montagna', 'chip': 'Gestita', 'h': 'Configurata, protetta e seguita da noi.', 'p': 'Ogni connettività è testata e provata sui nostri apparati prima della consegna. Password e aggiornamenti li gestiamo noi.'}]},
  'righe': {'chip': 'Perché con noi', 'tit': 'Non una linea nel cassetto. Un servizio.', 'fin': 'Progettiamo il tuo parco macchine', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
   'righe': [('Volume comune', 'I dati di tutte le linee dell’azienda si sommano: quella che trasmette di più usa quello che avanza alle altre, e non paghi traffico sprecato.'),
-            ('Rete privata', 'Le SIM possono stare nella stessa rete privata, collegate davvero tra loro, senza apparati aperti su internet.'),
+            ('Rete privata', 'Le linee possono stare nella stessa rete privata, collegate davvero tra loro, senza apparati aperti su internet.'),
             ('Monitoraggio incluso', 'Consumi e avvisi nel portale per ogni linea, sempre compresi nel prezzo.'),
             ('Nessun vincolo', 'Attivazione, canone e disattivazione chiari. Solo per aziende con partita IVA e pubblica amministrazione.')]},
  'prezzi': {'chip': 'Prezzi', 'tit': 'Quanto costa, detto chiaro.', 'voci': [
-  ('Linea Alps IoT · 500 MB', '3,90 €', 'al mese', '500 MB al mese · i dati si sommano tra tutte le SIM (volume comune) · monitoraggio incluso · nessun vincolo.'),
+  ('Linea Alps IoT · 500 MB', '3,90 €', 'al mese', '500 MB al mese · i dati si sommano tra tutte le linee (volume comune) · monitoraggio incluso · nessun vincolo.'),
   ('Linea Alps IoT · 1 GB', '4,90 €', 'al mese', '1 GB al mese · volume comune · monitoraggio incluso · nessun vincolo. Oltre il volume il traffico in più si paga a consumo.'),
   ('VPN gestita', '2 €', 'al mese', 'Per linea: l’impianto si raggiunge solo dalla tua rete, con una VPN gestita da noi. In alternativa IP pubblico statico a 3 € al mese.')]},
  'giostra': {'chip': 'In numeri', 'tit': 'Il servizio, misurato nei dettagli.', 'schede': [
@@ -43,14 +43,14 @@ PAGINA = {
   {'nome': 'Negozi', 'chip': 'Distributori e casse', 'h': 'Pagamenti e allarmi sempre connessi.', 'p': 'Distributori, casse e allarmi restano online, anche quando la linea del negozio si ferma.', 'img': FOTO('negozi'), 'bh': 'Gateway IoT', 'bp': 'Legge i sensori e trasmette sulla rete mobile per l’IoT.'},
   {'nome': 'Cantieri', 'chip': 'Telecamere e cantieri', 'h': 'Videosorveglianza dove non c’è la linea.', 'p': 'Telecamere e accessi per cantieri e sedi temporanee, con la connessione 5G.', 'img': FOTO('cantieri'), 'bh': 'Tutto in rete privata', 'bp': 'Telecamere installate in rete privata e seguite da noi.'},
   {'nome': 'Persone sole', 'chip': 'Sicurezza sul lavoro', 'h': 'SOS e uomo a terra, con la posizione.', 'p': 'Per chi lavora da solo: un pulsante per chiamare aiuto e l’avviso se cade.', 'img': FOTO('soli'), 'bh': 'Avviso immediato', 'bp': 'Arriva a chi deve intervenire, con il punto preciso.'}]},
- 'grafico': {'chip': 'Pool SIM IoT', 'tit': 'Un solo volume di dati. <span class="me">Tutte le tue macchine, in rete.</span>', 'p': 'Le macchine mandano tanti dati piccolissimi, e non tutte allo stesso modo. Con il pool le linee della tua azienda condividono lo stesso volume e possono stare nella stessa rete privata.', 'cta': 'Richiedi il tuo pool', 'href': '/configuratore/',
+ 'grafico': {'chip': 'Pool di linee IoT', 'tit': 'Un solo volume di dati. <span class="me">Tutte le tue macchine, in rete.</span>', 'p': 'Le macchine mandano tanti dati piccolissimi, e non tutte allo stesso modo. Con il pool le linee della tua azienda condividono lo stesso volume e possono stare nella stessa rete privata.', 'cta': 'Richiedi il tuo pool', 'href': '/configuratore/',
   'term': ['<span class="c">$ pool status</span> <span class="g"># esempio di parco macchine</span>', 'linee attive ...... 24', 'rete privata ...... VPN · ok', 'volume del mese ... 78%  <span class="g"># quello che avanza resta a chi ne ha bisogno</span>', 'avvisi ............ 0', '<span class="c">→ È tutto a posto.</span>']},
  'coppia': [
   {'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore con la linea in montagna', 'pos': '88% 50%', 't': 'Anche dove non arriva nessuno', 'd': 'Rifugi, impianti e strutture isolate: connessione, temperatura e allagamenti sotto controllo dal portale.'},
   {'img': P('teltonika-rutx50'), 'alt': 'Router Teltonika RUTX50', 'ct': 1, 'c': '#c4dfd8', 't': 'Provata prima di arrivare', 'd': 'Ogni connettività è testata e provata sui nostri apparati prima della consegna: la accendi e funziona.'}],
- 'confronto': {'chip': 'Confronto diretto', 'tit': 'Pool AlpStore contro SIM IoT classica.', 'sotto': 'Cosa cambia tra una linea comprata da sola e una linea che fa parte di un servizio seguito da noi.', 'noi': 'Pool AlpStore', 'loro': 'SIM classica',
-  'righe': [('Dati tra le linee', 'Un volume comune', 'Ogni SIM ha i suoi'), ('SIM collegate tra loro', 'Sì, rete privata', 'No'), ('Pool per azienda', 'Sì', 'No'), ('Portale con consumi e avvisi', 'Sempre', 'Non sempre'), ('Linea a fine volume', 'Non si blocca mai', 'Spesso bloccata')]},
- 'metodo': {'chip': 'Il nostro metodo', 'tit': 'Non vendiamo una SIM: colleghiamo le tue macchine.', 'passi': [
+ 'confronto': {'chip': 'Confronto diretto', 'tit': 'Pool AlpStore contro la linea IoT classica.', 'sotto': 'Cosa cambia tra una linea comprata da sola e una linea che fa parte di un servizio seguito da noi.', 'noi': 'Pool AlpStore', 'loro': 'Linea IoT classica',
+  'righe': [('Dati tra le linee', 'Un volume comune', 'Ogni linea ha i suoi'), ('Linee collegate tra loro', 'Sì, rete privata', 'No'), ('Pool per azienda', 'Sì', 'No'), ('Portale con consumi e avvisi', 'Sempre', 'Non sempre'), ('Linea a fine volume', 'Non si blocca mai', 'Spesso bloccata')]},
+ 'metodo': {'chip': 'Il nostro metodo', 'tit': 'Non vendiamo una scheda dati: colleghiamo le tue macchine.', 'passi': [
   ('1', 'Ci racconti', 'Scegli il caso d’uso, quanti mezzi o sedi, cosa vuoi vedere.'),
   ('2', 'Prepariamo', 'Connettività, router e sensori configurati e protetti da noi.'),
   ('3', 'Consegniamo', 'Arriva pronto da accendere, oppure veniamo noi a installarlo.'),

@@ -265,7 +265,7 @@ page("farmacie", "Monitoraggio temperatura frigo farmaci e vaccini · AlpStore",
 cant_qs = [
     ("Sostituite il nostro impianto o i nostri sensori?", "No. Impianti di fermentazione, sonde in vasca e gestionale restano quelli che hai, con i loro fornitori. Noi portiamo la connessione sicura che li fa funzionare da remoto."),
     ("I nostri dati passano dal vostro cloud?", "No. Non raccogliamo e non conserviamo i dati dei tuoi impianti: li portiamo, cifrati e su una rete privata, fino a dove decidi tu, il server dell'ufficio, il gestionale o il portale del fornitore dell'impianto."),
-    ("Cosa succede se cade la linea principale?", "Il router passa da solo sulla linea mobile di riserva, con due SIM di operatori diversi. Gli allarmi degli impianti continuano ad arrivare. Se una linea cade lo vediamo anche noi e interveniamo."),
+    ("Cosa succede se cade la linea principale?", "Il router passa da solo sulla linea mobile di riserva, con due linee di operatori diversi. Gli allarmi degli impianti continuano ad arrivare. Se una linea cade lo vediamo anche noi e interveniamo."),
     ("Il fornitore dell'impianto può collegarsi per l'assistenza?", "Sì, solo quando lo autorizzi tu, con un accesso dedicato e registrato. Niente porte aperte su internet e niente programmi di accesso remoto lasciati sempre attivi."),
     ("Arriva il segnale fino in barricaia e in cantina interrata?", "Lo verifichiamo al sopralluogo. Di solito si porta la rete con un cavo o con punti di accesso dedicati agli impianti, separati da quelli degli ospiti."),
     ("Potete anche misurare la temperatura dove non c'è niente?", "Sì. Dove mancano sistemi di controllo, per esempio in barricaia, nei magazzini o in una piccola cantina, aggiungiamo i nostri sensori con allarmi sul telefono."),
@@ -284,7 +284,7 @@ cant = (
                    ("Rete mescolata", "Impianti, uffici e Wi-Fi degli ospiti sulla stessa rete.")]), alt=True)
     + sec(ov("COSA FACCIAMO") + h2("Solo la connessione, fatta bene.")
           + p("Non vendiamo impianti né sonde per il vino e non sostituiamo i tuoi fornitori. Facciamo il pezzo che nessuno di loro fa: la rete sicura su cui viaggiano i loro dati.")
-          + steps([("Due linee, sempre accese", "Linea principale più linea mobile di riserva con due SIM di operatori diversi. Se una cade, il router passa da solo sull'altra."),
+          + steps([("Due linee, sempre accese", "Linea principale più linea mobile di riserva con due linee di operatori diversi. Se una cade, il router passa da solo sull'altra."),
                    ("Rete separata per gli impianti", "Impianti di cantina, uffici e Wi-Fi degli ospiti su reti separate: un problema su una non tocca le altre."),
                    ("Dati dritti a destinazione", "I dati degli impianti viaggiano cifrati su una rete privata fino a dove decidi tu: server dell'ufficio, gestionale o portale del fornitore. Non passano dal nostro cloud e non li conserviamo."),
                    ("Accesso per l'assistenza, solo su richiesta", "Il fornitore dell'impianto entra quando lo autorizzi tu, con un accesso dedicato e registrato. Nessuna porta aperta su internet."),

@@ -22,7 +22,7 @@ PAGINA = {
   {'nome': 'Vedi', 'min': '/img/portale/portale-linee.webp', 'scr': '/img/portale/portale-linee.webp', 'alt': 'Il portale AlpStore con l’elenco delle linee', 'chip': 'Il portale', 'h': 'Ogni linea in una schermata.', 'p': 'Stato, consumi del mese e taglio di ogni linea, sede per sede.'},
   {'nome': 'Ti avvisiamo', 'min': '/img/portale/portale-linea.webp', 'scr': '/img/portale/portale-linea.webp', 'alt': 'Il dettaglio di una linea nel portale', 'chip': 'Avvisi', 'h': 'Prima del limite, lo sai.', 'p': 'Ti avvisiamo prima di arrivare al taglio. Oltre il taglio si aggiungono in automatico 100 GB a 5 €: la linea non si ferma.'},
   {'nome': 'Ci pensiamo noi', 'min': '/img/alpstore-router-5g-sim-montagna.jpg', 'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router 5G AlpStore installato in montagna', 'chip': 'Gestita', 'h': 'Router configurato e protetto da noi.', 'p': 'Linee testate sui nostri apparati, che passano da un operatore autorizzato. Password e aggiornamenti li gestiamo noi.'}]},
- 'righe': {'chip': 'Cosa c’è dentro', 'tit': 'Non è solo una SIM.', 'fin': 'Quante sedi o mezzi devi collegare?', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
+ 'righe': {'chip': 'Cosa c’è dentro', 'tit': 'Non è solo una linea 5G.', 'fin': 'Quante sedi o mezzi devi collegare?', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
   'righe': [('Router configurato e protetto', 'Prima della consegna, a noleggio: 5 € al mese più un’attivazione una tantum da 49 € per i router da interno e da 99 € per quelli da esterno.'),
             ('Backup automatico', 'Se la fibra si ferma, la sede passa sul 5G da sola e torna indietro quando la fibra riparte.'),
             ('Monitoraggio e avvisi', 'Lo stato della linea nel portale e l’avviso prima del limite.'),
@@ -41,7 +41,7 @@ PAGINA = {
   {'nome': 'Negozi', 'chip': 'Punti vendita', 'h': 'Casse e pagamenti sempre connessi.', 'p': 'Come la Famiglia Cooperativa Perginese: casse sempre aperte con il backup 5G.', 'img': FOTO('negozi'), 'bh': 'Caso studio', 'bp': '<a href="/casi-studio/famiglie-cooperative-backup-5g/">Leggi il caso</a>.'},
   {'nome': 'Cantieri', 'chip': 'Cantieri e telecamere', 'h': 'Internet e telecamere dove non c’è una linea.', 'p': 'Linea principale per cantieri, sedi temporanee e videosorveglianza.', 'img': FOTO('cantieri'), 'bh': 'Taglio consigliato', 'bp': '1 TB, 26,90 € al mese.'},
   {'nome': 'Uffici', 'chip': 'Sede principale', 'h': 'Dove la fibra non arriva.', 'p': 'Tanto traffico, con la linea che non si blocca mai e il router seguito da noi.', 'img': FOTO('uffici'), 'bh': 'Taglio consigliato', 'bp': '500 GB, 22,90 € al mese.'}]},
- 'confronto': {'chip': 'Confronto diretto', 'tit': 'La nostra linea 5G contro una SIM qualunque.', 'sotto': 'Cosa cambia tra una SIM comprata da sola e una linea seguita da noi.', 'noi': 'AlpStore 5G', 'loro': 'SIM qualunque',
+ 'confronto': {'chip': 'Confronto diretto', 'tit': 'La nostra linea 5G contro una linea dati qualunque.', 'sotto': 'Cosa cambia tra una linea dati comprata da sola e una linea seguita da noi.', 'noi': 'AlpStore 5G', 'loro': 'Linea qualunque',
   'righe': [('Router', 'Configurato e protetto da noi', 'Da configurare'), ('Fine traffico', 'Non si blocca mai', 'Rallenta o si ferma'), ('Backup automatico', 'Incluso nella configurazione', 'Da fare a mano'), ('Stato e consumi', 'Nel portale, con avvisi', 'Non sempre'), ('Vincolo di durata', 'Nessuno', 'Spesso')]},
  'metodo': {'chip': 'Il nostro metodo', 'tit': 'Dalla richiesta alla linea accesa.', 'passi': [
   ('1', 'Ci racconti', 'Quante sedi o mezzi, se serve backup o linea principale, se serve l’IP fisso.'),
@@ -49,7 +49,7 @@ PAGINA = {
   ('3', 'Consegniamo', 'Arriva pronto da accendere, oppure veniamo noi in sede.'),
   ('4', 'Seguiamo', 'Monitoraggio, avvisi e aggiornamenti. Tu vedi tutto dal portale.')]},
  'vprod': {'chip': 'Un apparato che usiamo', 'tit': 'Router 5G scelti per ogni sede.', 'sotto': 'Teltonika, ZTE, GL.iNet e MikroTik: li scegliamo noi in base al progetto.', 'href': '/prodotti/teltonika-rutx50/', 'img': P('teltonika-rutx50'), 'alt': 'Router 5G Teltonika RUTX50', 'tag': 'Teltonika RUTX50', 'h': 'Pronto con la tua linea',
-  'punti': ['5G con doppia SIM', 'Backup automatico sulla fibra', 'Configurato e protetto da noi', 'Nel portale con gli altri apparati']},
+  'punti': ['5G con doppia linea', 'Backup automatico sulla fibra', 'Configurato e protetto da noi', 'Nel portale con gli altri apparati']},
  'domande': {'tit': 'Le domande sul 5G.', 'voci': [
   ('Quanto traffico c’è nelle linee 5G?', 'Tre tagli: 300 GB, 500 GB o 1 TB al mese. La linea non si blocca mai: oltre il taglio si aggiungono in automatico 100 GB a 5 € (oppure 300 GB a 10 € o 500 GB a 15 €), e ti avvisiamo prima del limite.'),
   ('La connessione 5G ha limiti?', 'Valgono le condizioni d’uso: la soglia di uso lecito è di 1 TB al mese per linea. Nel portale vedi se ogni linea è attiva.'),

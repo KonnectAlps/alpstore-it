@@ -13,7 +13,7 @@ const desc = 'SD-WAN per aziende: fibra, FWA, 5G e satellite uniti in una sola c
 
 const faq = [
   ['Che differenza c’è tra failover e bonding?', 'Con il failover, se la linea principale cade il traffico passa sull’altra in pochi secondi. Con il bonding le linee lavorano insieme: la banda si somma e, se una cade, le chiamate, le VPN e le videochiamate non si interrompono.'],
-  ['Serve cambiare le linee che ho già?', 'No. L’SD-WAN lavora sopra le linee che ci sono: fibra, FWA, 5G o satellite, anche di operatori diversi. Aggiungiamo solo quello che manca, per esempio una SIM 5G come seconda linea.'],
+  ['Serve cambiare le linee che ho già?', 'No. L’SD-WAN lavora sopra le linee che ci sono: fibra, FWA, 5G o satellite, anche di operatori diversi. Aggiungiamo solo quello che manca, per esempio una linea 5G come seconda connessione.'],
   ['Quanto costa?', 'Il failover costa 19 € al mese per sede, con il monitoraggio compreso. Bonding e multisede li prezziamo su progetto, in base a sedi, linee e banda. Router e linee a parte, in vendita o a noleggio.'],
 ];
 
@@ -37,7 +37,7 @@ const main = `<main style="font-family: 'KA Sans', 'DejaVu Sans', Verdana, sans-
 <p style="margin: 18px 0 0; font-size: 18px; color: #bdbdbd; max-width: 760px;">Uniamo fibra, FWA, 5G e satellite, anche di operatori diversi. Se una linea cade la sede resta online; con il bonding le linee si sommano e le chiamate, le VPN e le videochiamate non si interrompono. Configuriamo tutto noi e lo teniamo nel monitoraggio.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;">
 <a class="cta" href="/configuratore/" style="background: #c4dfd8; color: #000; border-radius: 10px; padding: 14px 22px; font-weight: 600; text-decoration: none;">Progetta la tua soluzione</a>
-<a href="/prodotti/" style="border: 1px solid #363636; color: #fff; border-radius: 10px; padding: 14px 22px; font-weight: 600; text-decoration: none;">Router e SIM</a>
+<a href="/prodotti/" style="border: 1px solid #363636; color: #fff; border-radius: 10px; padding: 14px 22px; font-weight: 600; text-decoration: none;">Router e linee 5G</a>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px;">
