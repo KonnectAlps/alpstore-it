@@ -133,7 +133,7 @@
   var inv = document.createElement('aside');
   inv.id = 'nt-inv';
   inv.setAttribute('aria-label', 'Auguri di Natale');
-  inv.innerHTML = '<a href="/natale/"><img src="/natale/miniatura.jpg" alt="" width="48" height="64"><span><b>Buon Natale da AlpStore</b><span>Guarda il film, 38 secondi</span></span></a><button type="button" aria-label="Chiudi">×</button>';
+  inv.innerHTML = '<a href="/auguri/"><img src="/auguri/miniatura.jpg" alt="" width="48" height="64"><span><b>Buon Natale da AlpStore</b><span>Guarda il film, 40 secondi</span></span></a><button type="button" aria-label="Chiudi">×</button>';
   inv.querySelector('button').onclick = function () { inv.remove(); try { localStorage.setItem('nt-inv', '1'); } catch (e) {} };
   document.body.appendChild(inv);
 })();
