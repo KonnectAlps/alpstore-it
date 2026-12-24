@@ -40,3 +40,5 @@
   d.addEventListener('close', function () { fr.src = 'about:blank'; });
   pr.onclick = function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (err) { window.open(fr.src); } };
 })();
+/* Natale 2026: togliere questa riga a feste finite (si spegne comunque da solo il 7 gennaio) */
+(function(){if(window.self!==window.top)return;var s=document.createElement('script');s.src='/assets/natale.js';s.defer=true;document.head.appendChild(s)})();

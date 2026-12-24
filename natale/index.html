@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Buon Natale da AlpStore</title>
+<meta name="description" content="La notte di Natale lavorano tutti. Anche la slitta è collegata: guardate il film di AlpStore."><meta property="og:title" content="Buon Natale da AlpStore"><meta property="og:description" content="La notte di Natale lavorano tutti. Anche la slitta è collegata: guardate il film di AlpStore."><meta property="og:image" content="https://alpstore.it/natale/copertina.jpg"><meta property="og:type" content="website">
+<style>
+/* VOICE occasione, notte di Natale · IDEA la slitta è collegata · PICTURE il film
+   COLOUR notte blu, bianco, luce di fiaccola, menta del marchio · TYPE Inter leggero · LAYOUT il film a tutto schermo */
+@font-face{font-family:Ka;src:url(Regular.woff2);font-weight:400}
+@font-face{font-family:Ka;src:url(SemiBold.woff2);font-weight:600}
+:root{--notte:#060a10;--neve:#fff;--menta:#c4dfd8;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--notte) url(sfondo.jpg) center/cover;color:var(--neve);font:400 17px/1.5 Ka,Inter,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+#s{position:relative;height:100%;width:min(100%,56.25vh);overflow:hidden;background:var(--notte);container-type:size}
+@media(min-width:700px){#s{height:min(96%,1100px);width:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 120px #000a}}
+@media(max-width:699px){#s{width:100%}}
+video,#c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+#c{position:absolute;inset:0;transition:opacity 1s;z-index:2}
+#c img{animation:z 24s ease-in-out infinite alternate}
+@keyframes z{to{transform:scale(1.07)}}
+#c::after{content:"";position:absolute;inset:0;background:linear-gradient(#060a1099,#060a1000 24%,#060a1000 46%,#060a10d9 86%)}
+#c.via{opacity:0;pointer-events:none}
+.m{position:absolute;z-index:3;top:max(5cqh,env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.m i{font-style:normal;color:var(--menta)}
+.t{position:absolute;z-index:3;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:max(5cqh,env(safe-area-inset-bottom,0px) + 18px);text-align:center;text-shadow:0 1px 18px #000b}
+.t p{margin:0 auto;max-width:34ch}
+h1{font-weight:400;font-size:clamp(30px,8.6cqw,52px);line-height:1.08;letter-spacing:-.03em;margin:4px 0 10px;text-wrap:balance;overflow-wrap:anywhere}
+button{font:600 17px/1 Ka,Inter,system-ui,sans-serif;color:#0b1210;background:var(--menta);border:0;border-radius:99px;padding:18px 30px;margin-top:22px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.p{font-size:14px;opacity:.8;margin-top:12px!important}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){#c img{animation:none}}
+</style></head><body>
+<main id="s">
+  <video id="v" src="film.mp4" poster="copertina.jpg" playsinline preload="auto"></video>
+  <div id="c"><img src="copertina.jpg" alt="La slitta di Babbo Natale su una cima innevata, sotto la luna">
+    <div class="m"><i>Λ</i>lpStore</div>
+    <div class="t" id="prima"><p>La notte di Natale lavorano tutti</p><h1>La slitta connessa</h1><button id="g">Guarda il film</button><p class="p">38 secondi, meglio con l’audio</p></div>
+    <div class="t" id="dopo" hidden><h1>Buone feste<span class="nv" hidden>, <span class="nome"></span></span></h1><p>Buon Natale e buon 2027 da AlpStore by KonnectΛlps. <a href="/">Torna al sito</a></p><button id="r">Rivedi il film</button><p class="p">Film realizzato con l’intelligenza artificiale</p></div>
+  </div>
+</main>
+<script>
+const $=i=>document.getElementById(i),v=$('v'),c=$('c');
+try{const h=location.hash.slice(1);if(/^([0-9a-f]{2}){2,60}$/i.test(h)){const n=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(h.match(/../g),x=>parseInt(x,16)));if(!/[\u0000-\u001f<>]/.test(n)){document.querySelectorAll('.nome').forEach(e=>e.textContent=n);document.querySelector('.nv').hidden=false}}}catch(e){}
+const fine=()=>{$('prima').hidden=true;$('dopo').hidden=false;c.classList.remove('via')};
+const via=()=>{v.currentTime=0;c.classList.add('via');v.play().catch(()=>{c.classList.remove('via')})};
+$('g').onclick=$('r').onclick=via;v.onended=fine;
+v.onclick=()=>v.paused?v.play():v.pause();
+</script>
+</body></html>
