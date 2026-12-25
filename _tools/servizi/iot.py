@@ -8,20 +8,21 @@ PAGINA = {
  'lead': "Sensori, router, mezzi, distributori, quadri elettrici: oggi tutto manda dati. L'IoT è la rete che li porta dove servono. Noi ti diamo la connessione giusta, configurata e protetta, e un portale per vederla tutta.",
  'fisa': [
   {'t': 'Configurata da noi', 'd': 'Arriva dentro il router o il sensore giusto, già pronta da accendere.', 'img': P('teltonika-rutm50')},
-  {'t': 'Sicura', 'd': 'Ogni linea Alps IoT passa dal nostro APN dedicato, non dall’ingresso pubblico. Poi scegli: IP pubblico statico (3 € al mese), VPN gestita da noi (2 € al mese), o senza IP fisso.', 'img': P('mikrotik-knot'), 'rgb': '201 215 255'},
+  {'t': 'Sicura', 'd': 'Le linee entrano in rete da un ingresso riservato, il nostro APN dedicato. In più puoi avere la VPN gestita da noi (2 € al mese) o un IP pubblico statico (3 € al mese).', 'img': P('mikrotik-knot'), 'rgb': '201 215 255'},
   {'t': 'Tutte in un portale', 'd': 'Vedi quali sono attive, dove sono e quanto consumano. Avviso all’80% del piano.', 'img': '/img/portale/portale-linee.webp', 'rgb': '243 255 20'},
-  {'t': 'Non si ferma', 'd': 'Superato il volume la linea non si blocca: un impianto non resta mai senza dati.', 'img': P('teltonika-trb500'), 'rgb': '248 56 255'},
+  {'t': 'Non si ferma', 'd': 'Se superi il volume la linea continua e il traffico in più si paga a consumo. Se preferisci, la fermiamo al limite.', 'img': P('teltonika-trb500'), 'rgb': '248 56 255'},
  ],
  'loghi': ['TELTONIKA', 'MIKROTIK', 'UNIFI', 'ZTE', 'GL.iNet', '4G', 'NB-IoT', '5G'],
  'lista': {'tit': 'La linea giusta per ogni macchina.', 'sotto': 'Un telefono chiama, naviga, scarica. Un sensore manda pochi dati, sempre, per anni, spesso in posti scomodi.',
   'voci': [('4G', 'Per router, telecamere, mezzi e tutto quello che manda più dati.'),
-           ('NB-IoT', 'Per sensori a batteria: consuma pochissimo e passa muri e sotterranei.'),
+           ('NB-IoT', 'Per sensori a batteria: consuma pochissimo e spesso arriva dove il 4G fatica, come cantine e interrati.'),
            ('Connessione 5G', 'Quando serve tanto traffico: sedi, backup della linea, cantieri con telecamere. <a href="/5g/">La pagina 5G</a>.'),
            ('VPN gestita o IP statico', 'VPN gestita da noi a 2 € al mese, oppure IP pubblico statico a 3 € al mese. <a href="/ip-statico/">Come funziona</a>.')]},
  'palco': {'aria': 'Come seguiamo le tue linee', 'pos': '80% 40%', 'passi': [
   {'nome': 'Vedi', 'min': '/img/portale/portale-linee.webp', 'scr': '/img/portale/portale-linee.webp', 'alt': 'Il portale AlpStore con l’elenco delle linee', 'chip': 'Il portale', 'h': 'Tutte le linee in una schermata.', 'p': 'Quali sono attive, dove sono e quanto consumano, sede per sede. Il portale è incluso in ogni linea.'},
   {'nome': 'Ti avvisiamo', 'min': '/img/portale/portale-linea.webp', 'scr': '/img/portale/portale-linea.webp', 'alt': 'Il dettaglio di una linea nel portale', 'chip': 'Avvisi', 'h': 'Avviso all’80% del piano.', 'p': 'Prima che il volume finisca lo sai. E se lo superi, la linea non si ferma: il traffico in più si paga a consumo, oppure la blocchiamo al limite se preferisci.'},
   {'nome': 'Ci pensiamo noi', 'min': '/img/alpstore-router-5g-sim-montagna.jpg', 'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore installato in montagna', 'chip': 'Gestita', 'h': 'Configurata, protetta e seguita da noi.', 'p': 'Ogni connettività è testata e provata sui nostri apparati prima della consegna. Password e aggiornamenti li gestiamo noi.'}]},
+ 'distingue': ('Perché siamo diversi', 'I tuoi impianti hanno un ingresso tutto loro.', 'Non ti diamo solo una linea dati. Colleghiamo i tuoi impianti alla nostra rete da un ingresso riservato, l’APN dedicato. Da lì i dati viaggiano in un collegamento cifrato fino alla nostra centrale. Tu apri la dashboard e vedi sedi, misure e allarmi. Se c’è da entrare nell’impianto, entri tu o chi decidi tu: il manutentore, il frigorista. Senza esporlo su internet. Il router arriva già pronto e lo seguiamo noi.', 'Progetta la tua rete IoT', '/configuratore/'),
  'righe': {'chip': 'Perché con noi', 'tit': 'Non una linea nel cassetto. Un servizio.', 'fin': 'Progettiamo il tuo parco macchine', 'cta': 'Progetta la tua soluzione', 'href': '/configuratore/',
   'righe': [('Volume comune', 'I dati di tutte le linee dell’azienda si sommano: quella che trasmette di più usa quello che avanza alle altre, e non paghi traffico sprecato.'),
             ('Rete privata', 'Le linee possono stare nella stessa rete privata, collegate davvero tra loro, senza apparati aperti su internet.'),
@@ -33,7 +34,7 @@ PAGINA = {
   ('VPN gestita', '2 €', 'al mese', 'Per linea: l’impianto si raggiunge solo dalla tua rete, con una VPN gestita da noi. In alternativa IP pubblico statico a 3 € al mese.')]},
  'giostra': {'chip': 'In numeri', 'tit': 'Il servizio, misurato nei dettagli.', 'schede': [
   {'w': 80, 'c': '#1d6fc4', 'tit': 'Avviso', 'num': '80%', 'd': 'Ti avvisiamo prima di arrivare al limite del piano.', 'gfx': '<div class="due-l" style="max-width:320px"><div>Volume usato<b style="width:80%"></b></div><div>Resta<b style="width:20%"></b></div></div>'},
-  {'w': 100, 'c': '#e85d0c', 'tit': 'Linee bloccate', 'num': '0', 'd': 'Superato il volume la linea non si ferma mai.', 'gfx': '<div class="due-l" style="max-width:320px"><div>Linea<b></b></div><div>Traffico in più<b></b></div></div>'},
+  {'w': 100, 'c': '#e85d0c', 'tit': 'Linee bloccate', 'num': '0', 'd': 'Se superi il volume, la linea continua.', 'gfx': '<div class="due-l" style="max-width:320px"><div>Linea<b></b></div><div>Traffico in più<b></b></div></div>'},
   {'w': 60, 'c': '#6a42c9', 'tit': 'Consegna', 'num': '30 gg', 'd': 'Fino a 50 linee; entro 90 giorni oltre le 50.', 'gfx': '<div class="orologio">' + ''.join(f'<i style="--k:{k}"></i>' for k in range(24)) + '<b></b><em></em></div>'},
   {'w': 75, 'c': '#c4dfd8', 'scuro_testo': 1, 'tit': 'Tecnologie', 'num': '3', 'd': '4G, NB-IoT e 5G: scegliamo quella giusta per ogni macchina.', 'gfx': '<div class="k-bar"><i></i><i></i><i></i><i></i></div>'}]},
  'linguette': {'chip': 'Dove le usano', 'tit': 'Una soluzione per ogni tipo di azienda.', 'voci': [
@@ -49,7 +50,7 @@ PAGINA = {
   {'img': '/img/alpstore-router-5g-sim-montagna.jpg', 'alt': 'Router AlpStore con la linea in montagna', 'pos': '88% 50%', 't': 'Anche dove non arriva nessuno', 'd': 'Rifugi, impianti e strutture isolate: connessione, temperatura e allagamenti sotto controllo dal portale.'},
   {'img': P('teltonika-rutx50'), 'alt': 'Router Teltonika RUTX50', 'ct': 1, 'c': '#c4dfd8', 't': 'Provata prima di arrivare', 'd': 'Ogni connettività è testata e provata sui nostri apparati prima della consegna: la accendi e funziona.'}],
  'confronto': {'chip': 'Confronto diretto', 'tit': 'Pool AlpStore contro la linea IoT classica.', 'sotto': 'Cosa cambia tra una linea comprata da sola e una linea che fa parte di un servizio seguito da noi.', 'noi': 'Pool AlpStore', 'loro': 'Linea IoT classica',
-  'righe': [('Dati tra le linee', 'Un volume comune', 'Ogni linea ha i suoi'), ('Linee collegate tra loro', 'Sì, rete privata', 'No'), ('Pool per azienda', 'Sì', 'No'), ('Portale con consumi e avvisi', 'Sempre', 'Non sempre'), ('Linea a fine volume', 'Non si blocca mai', 'Spesso bloccata')]},
+  'righe': [('Dati tra le linee', 'Un volume comune', 'Ogni linea ha i suoi'), ('Linee collegate tra loro', 'Sì, rete privata', 'No'), ('Pool per azienda', 'Sì', 'No'), ('Portale con consumi e avvisi', 'Sempre', 'Non sempre'), ('Linea a fine volume', 'Continua, a consumo', 'Spesso bloccata')]},
  'metodo': {'chip': 'Il nostro metodo', 'tit': 'Non vendiamo una scheda dati: colleghiamo le tue macchine.', 'passi': [
   ('1', 'Ci racconti', 'Scegli il caso d’uso, quanti mezzi o sedi, cosa vuoi vedere.'),
   ('2', 'Prepariamo', 'Connettività, router e sensori configurati e protetti da noi.'),

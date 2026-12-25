@@ -162,12 +162,17 @@ def finali(x):
 <div style="background:#fffffa;scroll-margin-top:90px" data-su="2"{f' id="{b["id"]}"' if b.get("id") else ""}><span class="chipa sc" style="align-self:flex-start">{b["chip"]}</span><h2 style="margin-top:22px">{b["h"]}</h2><p style="margin-top:14px;max-width:46ch">{b["p"]}</p><p class="btns">{btn(b["cta"], b["href"])}</p></div></div></section>'''
 
 
+def distingue(x):
+    chip, tit, txt, cta, href = x
+    return f'''<section class="sez"><div class="w"><div style="display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end"><div><span class="chipa" data-su>{chip}</span><h2 style="margin-top:16px;max-width:16ch" data-su>{tit}</h2></div><div data-su="2"><p class="lead mu" style="max-width:56ch">{txt}</p><p class="btns">{btn(cta, href)}</p></div></div></div></section>'''
+
+
 def costruisci(p):
     q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{p["acc"]}">', apertura(p), marq(p['marq']) if p.get('marq') else loghi(p['loghi'])]
     q.append(lista2(p['lista'])) if p.get('lista') else None
     q.append(palco(p['palco'])) if p.get('palco') else None
     q.append('<div class="chiaro">')
-    for k, f in [('kit', kit), ('righe', righe), ('prezzi', prezzi), ('giostra', giostra), ('linguette', linguette), ('grafico', grafico), ('coppia', coppia), ('confronto', confronto), ('metodo', metodo), ('vprod', vprod), ('domande', domande), ('finali', finali)]:
+    for k, f in [('distingue', distingue), ('kit', kit), ('righe', righe), ('prezzi', prezzi), ('giostra', giostra), ('linguette', linguette), ('grafico', grafico), ('coppia', coppia), ('confronto', confronto), ('metodo', metodo), ('vprod', vprod), ('domande', domande), ('finali', finali)]:
         if p.get(k):
             q.append(f(p[k]))
     q.append('</div></main><script src="/assets/ka-moto.js" defer></script>')

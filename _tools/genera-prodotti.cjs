@@ -43,6 +43,9 @@ for (let m; (m = base.slice(0, mainStart).match(/<link rel="stylesheet" href="\/
 let mainEnd = base.indexOf('</main>') + '</main>'.length;
 for (const t = '<script src="/assets/ka-moto.js" defer></script>'; base.startsWith(t, mainEnd); ) mainEnd += t.length;
 
+// Riquadro che collega la scheda ai servizi gestiti (piano del 25/12/2026).
+const PONTE = JSON.parse(fs.readFileSync(path.join(__dirname, 'ponte-servizi.json'), 'utf8'));
+
 function page(p) {
   const brand = BRAND[p.brand] || p.brand;
   const name = `${brand} ${p.n}`;
@@ -104,7 +107,7 @@ ${p.price ? '<p class="nt">Prezzo finale, nessun sovrapprezzo in fase d’ordine
 <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn btn-m" href="/prodotti/">Richiedilo dalla pagina prodotti<i aria-hidden="true">↗</i></a><a class="btn btn-b" href="/configuratore/">Progetta la tua soluzione<i aria-hidden="true">↗</i></a></p>
 ${p.url ? `<p style="margin-top:16px;font-size:14px"><a href="${esc(p.url)}" target="_blank" rel="noopener" class="mu">Scheda ufficiale del produttore ↗</a></p>` : ''}
 </div></div></div></section>
-<div class="chiaro"><section class="sez"><div class="w"><span class="chipa" data-su>Cosa include</span><h2 style="margin-top:16px;max-width:20ch" data-su>Non solo l’apparato.</h2>
+<div class="chiaro">${PONTE[slug(p)] || ''}<section class="sez"><div class="w"><span class="chipa" data-su>Cosa include</span><h2 style="margin-top:16px;max-width:20ch" data-su>Non solo l’apparato.</h2>
 <div class="righe-c" style="margin-top:clamp(2rem,1.5rem + 2vw,3.5rem)"><div class="r" data-su><h3>Configurato da noi</h3><p>Arriva pronto da accendere, oppure veniamo noi a installarlo.</p></div><div class="r" data-su><h3>Password e aggiornamenti</h3><p>Li gestiamo noi: niente lasciato con le impostazioni di fabbrica.</p></div><div class="r" data-su><h3>Nel monitoraggio</h3><p>Lo vedi nel portale insieme agli altri apparati; se va offline lo vediamo noi.</p></div>${doc}<div class="fin"><h3 style="font-size:1.9rem">Ti serve per un progetto?</h3><a class="btn btn-m" href="/configuratore/">Progetta la tua soluzione<i aria-hidden="true">↗</i></a></div></div></div></section>
 ${fam ? `<section class="sez" style="padding-bottom:var(--sez)"><div class="w"><span class="chipa" data-su>Stessa famiglia</span><h2 style="margin-top:16px" data-su>${esc(CATS[p.c] || 'Altri prodotti')}</h2><div class="gr pfam" style="margin-top:28px">${fam}</div><p style="margin-top:24px"><a class="btn btn-b" href="/prodotti/" style="border-color:currentColor;color:inherit">Tutti i prodotti<i aria-hidden="true">↗</i></a></p></div></section>` : ''}
 </div></main><script src="/assets/ka-moto.js" defer></script>`;
