@@ -118,7 +118,7 @@
     v.forEach(function (x) {
       if (!x.isIntersecting) return; io.unobserve(x.target);
       var t = x.target, fine = +t.dataset.conta, t0 = performance.now(), dur = 1200;
-      var f = function (now) { var k = Math.min(1, (now - t0) / dur); t.textContent = Math.round(fine * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+      var f = function (now) { var k = Math.max(0, Math.min(1, (now - t0) / dur)); t.textContent = Math.round(fine * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
       t.textContent = '0'; requestAnimationFrame(f);
     });
   }, { threshold: .6 });
