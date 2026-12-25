@@ -164,7 +164,7 @@ def finali(x):
 
 def distingue(x):
     chip, tit, txt, cta, href = x
-    return f'''<section class="sez"><div class="w"><div style="display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end"><div><span class="chipa" data-su>{chip}</span><h2 style="margin-top:16px;max-width:16ch" data-su>{tit}</h2></div><div data-su="2"><p class="lead mu" style="max-width:56ch">{txt}</p><p class="btns">{btn(cta, href)}</p></div></div></div></section>'''
+    return f'''<section class="sez"><div class="w"><div style="display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end"><div><span class="chipa" data-su>{chip}</span><h2 style="margin-top:16px;max-width:16ch" data-su>{tit}</h2></div><div data-su="2"><p class="lead mu" style="max-width:56ch">{txt}</p><p class="btns" style="margin-top:26px">{btn(cta, href)}</p></div></div></div></section>'''
 
 
 def costruisci(p):
