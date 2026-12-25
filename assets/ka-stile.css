@@ -631,7 +631,7 @@
 .ks .tinta:hover{transform:translateY(-6px)}
 .ks .tinta svg{width:min(100%,300px);margin:auto;padding:34px 0}
 .ks .tinta h3{font-size:clamp(1.7rem,1.4rem + .9vw,2.3rem)}
-.ks .tinta p{margin-top:8px;color:#2b2e2c;max-width:38ch}
+.ks .tinta p{margin-top:8px;color:#2b2e2c;max-width:38ch;min-height:3.1em}
 .ks .tinta .fr{position:absolute;right:20px;top:20px;width:38px;height:38px;border-radius:50%;background:#111311;color:#fffffa;display:flex;align-items:center;justify-content:center;font-style:normal;transition:transform .25s var(--ease)}
 .ks .tinta:hover .fr{transform:rotate(45deg)}
 .ks .c-iot{background:#ffcdaf}.ks .c-5g{background:#faffa1}.ks .c-cam{background:#c9d7ff}.ks .c-sec{background:#c9bef6}.ks .c-sdw{background:#c4dfd8}
