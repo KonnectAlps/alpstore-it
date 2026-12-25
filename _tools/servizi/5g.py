@@ -8,7 +8,7 @@ PAGINA = {
  'h1': 'Router 5G per aziende. <span class="me">Linea principale o di backup.</span>',
  'lead': 'Tanto traffico dove la fibra non arriva. Oppure una linea di riserva che parte da sola quando la fibra si ferma. Arriva in un router già configurato, protetto e seguito da noi. Senza vincolo di durata.',
  'fisa': [
-  {'t': 'Linea principale', 'd': 'Dove la fibra non arriva: 300 GB, 500 GB o 1 TB al mese. Se superi il taglio, la linea continua.', 'img': ZTE, 'rgb': '243 255 20'},
+  {'t': 'Linea principale', 'd': 'Dove la fibra non arriva: 300 GB, 500 GB o 1 TB al mese. Se superi il taglio si aggiungono 100 GB a 5 €, e ti avvisiamo prima.', 'img': ZTE, 'rgb': '243 255 20'},
   {'t': 'Backup automatico', 'd': 'Se la fibra si ferma, la sede passa sul 5G da sola e torna indietro quando la fibra riparte.', 'img': P('teltonika-rutx50')},
   {'t': 'Con o senza IP fisso', 'd': 'Senza IP fisso la sede non si raggiunge da internet. Con l’IP statico pubblico la trovi sempre allo stesso indirizzo: per VPN, PLC o centralini.', 'img': P('teltonika-rutm50'), 'rgb': '201 215 255'},
   {'t': 'Nel portale', 'd': 'Monitoraggio della linea e avvisi, con lo stato di ogni linea nel portale.', 'img': '/img/portale/portale-linee.webp', 'rgb': '248 56 255'}],

@@ -5,7 +5,7 @@ PAGINA = {
  'acc': '#90fd94',
  'chip': 'SD-WAN · bonding · continuità',
  'h1': 'SD-WAN e bonding. <span class="me">Più linee, una connessione sola.</span>',
- 'lead': 'Uniamo 5G, 4G, satellite e la linea che hai già, anche di operatori diversi. Se una si ferma, il lavoro continua sull’altra. Con il bonding le linee si sommano e l’indirizzo IP resta lo stesso. Configuriamo e seguiamo tutto noi.',
+ 'lead': 'Uniamo 5G, 4G e satellite, anche di operatori diversi, e li affianchiamo alla linea che hai già. Se una si ferma, passi sull’altra con lo stesso indirizzo IP. Con il bonding le linee lavorano insieme. Configuriamo e seguiamo tutto noi.',
  'fisa': [
   {'t': 'Failover', 'd': 'Se la linea principale cade, il traffico passa sull’altra in pochi secondi. 19 € al mese per sede.', 'img': P('teltonika-rutx50'), 'rgb': '144 253 148'},
   {'t': 'Bonding', 'd': 'Le linee lavorano insieme: la banda si somma e, se una si ferma, chiamate e VPN continuano sull’altra.', 'img': P('teltonika-rutm50')},
