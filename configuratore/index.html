@@ -99,12 +99,17 @@ body{margin:0;background:#000;color:#fff}a{color:#c4dfd8}a:hover{color:#d8ebe5}b
 </ul>
 <p class="mu" style="font-size:13px">{{priceNote}}</p>
 </div>
-<form class="cfg-form" onsubmit="return false">
-<label>Azienda o ente<input id="f-az" type="text" autocomplete="organization"></label>
-<label>Partita IVA<input id="f-piva" type="text"></label>
-<label>Email di lavoro<input id="f-mail" type="email" autocomplete="email"></label>
-<sc-if value="{{piantaPdf}}" hint-placeholder-val="{{ false }}"><p class="mu" style="font-size:13px">Hai segnato la pianta: scarica il PDF dalla pianta e allegalo alla mail che si apre.</p></sc-if>
-<button type="button" class="btn btn-m" onClick="{{send}}">{{cta}}<i aria-hidden="true">↗</i></button>
+<form class="cfg-form" id="f-form" onsubmit="return false" novalidate>
+<label>Azienda o ente<input id="f-az" type="text" autocomplete="organization" maxlength="160"></label>
+<label>Partita IVA<input id="f-piva" type="text" maxlength="20"></label>
+<label>Nome e cognome<input id="f-nome" type="text" autocomplete="name" maxlength="100"></label>
+<label>Email di lavoro<input id="f-mail" type="email" autocomplete="email" maxlength="200"></label>
+<label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel" maxlength="30"></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Sito<input id="f-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+<label class="cfg-priv" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="f-priv" type="checkbox" style="width:20px;height:20px;flex:none;margin-top:1px;accent-color:#111311"><span>Ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a> e potete ricontattarmi per questa richiesta.</span></label>
+<sc-if value="{{piantaPdf}}" hint-placeholder-val="{{ false }}"><p class="mu" style="font-size:13px">L’elenco degli apparati segnati sulla pianta parte con la richiesta. Il PDF della pianta puoi mandarcelo rispondendo alla nostra email di conferma.</p></sc-if>
+<p id="f-esito" role="alert" style="margin:0;font-size:15px;font-weight:500;color:#9c2f16" hidden></p>
+<button type="button" class="btn btn-m" id="f-invia" onClick="{{send}}">{{cta}}<i aria-hidden="true">↗</i></button>
 <button type="button" class="btn btn-b" onClick="{{print}}">Stampa il riepilogo<i aria-hidden="true">↓</i></button>
 </form>
 </div>
@@ -243,10 +248,40 @@ class Component extends DCLogic {
         const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
         printDoc(direct ? 'Ordine Connessione 5G' : 'Progetto ' + c.t, [['Caso d\u2019uso', c.t], ['Quantità', SIZES[S.z]], ['Cosa serve', this.renderVals().summary.join(' · ')]], [['Azienda o ente', v('f-az')], ['Partita IVA', v('f-piva')], ['Email', v('f-mail')]], location.origin + '/configuratore/#r=' + enc({ c: S.c, z: S.z, o: on, p: S.pts }));
       },
-      send: () => {
-        const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
-        const body = ['Richiesta dal configuratore AlpStore', '', 'Caso: ' + c.t, 'Quantità: ' + SIZES[S.z], 'Cosa serve: ' + this.renderVals().summary.join(', '), ...(pianta.n ? ['Pianta: ' + pianta.txt + ' (allego il PDF della pianta)'] : []), '', 'Azienda: ' + v('f-az'), 'Partita IVA: ' + v('f-piva'), 'Email: ' + v('f-mail')].join('\n');
-        location.href = 'mailto:commerciale@konnectalps.it?subject=' + encodeURIComponent((direct ? 'Richiesta connessione 5G - ' : 'Progetto AlpStore - ') + c.t) + '&body=' + encodeURIComponent(body);
+      // La richiesta va alla console (salvata, avviso a commerciale@, conferma al cliente). La mail resta solo come riserva.
+      send: async () => {
+        const $ = (id) => document.getElementById(id);
+        const v = (id) => { const e = $(id); return e ? e.value.trim() : ''; };
+        const out = $('f-esito'), btn = $('f-invia'), form = $('f-form');
+        const ko = (t, id) => { out.textContent = t; out.hidden = false; if (id && $(id)) $(id).focus(); };
+        if (btn.disabled) return;
+        out.hidden = true;
+        if (v('f-az').length < 2) return ko('Scrivi il nome dell’azienda o dell’ente.', 'f-az');
+        const piva = v('f-piva').toUpperCase().replace(/\s/g, '');
+        if (!/^(IT)?\d{11}$|^[A-Z]{2}[A-Z0-9]{2,13}$/.test(piva)) return ko('Controlla la partita IVA: sono 11 cifre.', 'f-piva');
+        if (v('f-nome').length < 2) return ko('Scrivi il tuo nome.', 'f-nome');
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('f-mail'))) return ko('Controlla l’indirizzo email.', 'f-mail');
+        if (v('f-tel') && !/^[+0-9 ()./-]{6,30}$/.test(v('f-tel'))) return ko('Controlla il numero di telefono.', 'f-tel');
+        if (!$('f-priv').checked) return ko('Per risponderti ci serve il tuo ok sull’informativa privacy.', 'f-priv');
+        const righe = [(direct ? 'Richiesta connessione 5G' : 'Progetto AlpStore') + ': ' + c.t, 'Quantità: ' + SIZES[S.z], 'Cosa serve: ' + this.renderVals().summary.join(', ')];
+        const link = location.origin + '/configuratore/#r=' + enc({ c: S.c, z: S.z, o: on, p: S.pts });
+        const message = righe.join(' · ').slice(0, 990 - Math.min(link.length, 400)) + (link.length <= 400 ? ' · ' + link : '');
+        const scritta = btn.firstChild.nodeValue;
+        btn.disabled = true; btn.firstChild.nodeValue = 'Invio in corso…';
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+        try {
+          const r = await fetch('https://console.alpstore.it/api/public/leads', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ company: v('f-az'), name: v('f-nome'), email: v('f-mail'), phone: v('f-tel'), vat: piva, website: v('f-web'), privacy: true, message, config: {} }) });
+          const d = await r.json().catch(() => ({}));
+          if (r.status === 400 && d.error) { ko('Controlla i dati: ' + d.error + '.'); return; }
+          if (!r.ok || !d.ok) throw new Error(String(r.status));
+          const box = document.createElement('div'); box.setAttribute('role', 'status'); box.tabIndex = -1; box.style.cssText = 'display:grid;gap:10px;outline:none';
+          [['b', 'Richiesta ricevuta.'], ['p', 'Grazie, ' + v('f-nome') + '. Ti rispondiamo a ' + v('f-mail') + ' con l’offerta entro 48 ore lavorative.'], ['p', 'Se hai fretta chiamaci allo 0471 840048, dal lunedì al venerdì dalle 8 alle 18.']].forEach((x) => { const e = document.createElement(x[0]); e.textContent = x[1]; if (x[0] === 'b') { e.className = 'disp'; e.style.fontSize = '1.8rem'; } else e.style.margin = '0'; box.appendChild(e); });
+          form.replaceChildren(box); box.focus();
+        } catch (e) {
+          ko('L’invio non è riuscito. ');
+          const a = document.createElement('a'); a.textContent = 'Mandaci la richiesta per email'; a.href = 'mailto:commerciale@konnectalps.it?subject=' + encodeURIComponent('Richiesta AlpStore - ' + c.t) + '&body=' + encodeURIComponent([...righe, '', 'Azienda: ' + v('f-az'), 'Partita IVA: ' + piva, 'Nome: ' + v('f-nome'), 'Email: ' + v('f-mail'), 'Telefono: ' + v('f-tel')].join('\n'));
+          out.append(a, ' oppure chiamaci allo 0471 840048.');
+        } finally { clearTimeout(timer); if (btn.isConnected) { btn.disabled = false; btn.firstChild.nodeValue = scritta; } }
       },
       next: () => set({ step: Math.min(4, S.step + 1) }),
       back: () => set({ step: Math.max(1, S.step - 1) })
