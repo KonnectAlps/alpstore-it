@@ -1,0 +1,33 @@
+# Articoli programmati: ogni mattina pubblica al massimo UN articolo approvato con data arrivata
+# (_articoli/pubblica.py). Crea solo la pagina nuova, la scheda in cima a /articoli/ e la riga della sitemap.
+# Il commit su main fa pubblicare Vercel. Due orari per coprire ora solare e legale: lo script esce comunque
+# prima delle 8 italiane e non pubblica due volte nello stesso giorno.
+# STOP: file _articoli/STOP oppure variabile del repository ARTICOLI_STOP=1 (Settings > Variables > Actions).
+name: articoli
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 6 * * *'
+    - cron: '5 7 * * *'
+permissions:
+  contents: write
+concurrency: articoli
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -B _articoli/test_pubblica.py
+      - run: python3 -B _articoli/pubblica.py
+        env:
+          ARTICOLI_STOP: ${{ vars.ARTICOLI_STOP }}
+      - name: Salva
+        run: |
+          git config user.name "alpstore-bot"
+          git config user.email "noreply@konnectalps.it"
+          git add articoli sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Articolo programmato pubblicato: $(git diff --cached --name-only --diff-filter=A -- 'articoli/*.html' | xargs -n1 basename | sed 's/\.html$//')"
+          git push
