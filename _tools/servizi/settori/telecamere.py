@@ -8,7 +8,7 @@ PAGINA = {
  'desc': 'Telecamere che contano ingressi e mezzi e avvisano fuori orario. Analisi fatta in sede, prova sul posto prima di decidere. Per aziende in tutta Italia.',
  'chip': 'Telecamere che contano',
  'h1': 'Quante persone entrano? <span class="me">La telecamera le conta.</span>',
- 'lead': 'Ingressi in negozio, mezzi al cancello, passaggi fuori orario. La telecamera trasforma quello che vede in un numero o in un avviso, e prima di decidere la proviamo sul tuo ingresso.',
+ 'lead': 'Ingressi in negozio, mezzi al cancello, passaggi fuori orario. Conta chi attraversa una linea e ti avvisa a sede chiusa. Il numero lo vedi nell’app, e prima di decidere la proviamo sul tuo ingresso.',
  'cta1': ('Chiedi una prova', '/configuratore/'),
  'cta2': ('Guarda come funziona', '#conta'),
  'fisa': [
@@ -20,9 +20,9 @@ PAGINA = {
  'demo': open(os.path.join(os.path.dirname(__file__), 'telecamere-demo.html'), encoding='utf-8').read(),
  'distingue': ('Perché', 'Un numero vale più di dieci ore di video.', 'Una telecamera normale registra, e qualcuno poi deve guardare. Questa riconosce persone e veicoli e conta chi attraversa una linea che disegniamo insieme a te. Così hai un dato su cui ragionare: quanti ingressi, quanti mezzi, quanti passaggi a sede chiusa.', 'Dicci cosa vuoi contare', '/configuratore/'),
  'righe': {'chip': 'Tre servizi', 'tit': 'Scegli cosa vuoi sapere.', 'fin': 'Partiamo da una porta', 'cta': 'Chiedi una prova', 'href': '/configuratore/',
-  'righe': [('Conta ingressi', 'Per negozi, musei, sale e uffici aperti al pubblico. Ricevi il numero di entrate e di uscite. La prova: 100 passaggi reali, anche con persone affiancate, e il risultato della telecamera confrontato con il conteggio fatto a mano.'),
-            ('Conta mezzi', 'Per cantieri, depositi e piazzali. Ricevi il numero di passaggi per direzione. La prova: 50 passaggi reali al varco, nei due sensi.'),
-            ('Avviso fuori orario', 'Per magazzini e sedi chiuse di notte. Ricevi un avviso quando una persona o un veicolo supera la linea negli orari che scegli tu. La prova: passaggi concordati, di giorno e di notte, per vedere anche i falsi allarmi.')]},
+  'righe': [('Conta ingressi', 'Per negozi, musei, sale e uffici aperti al pubblico. Vedi nell’app il numero di entrate e di uscite. La prova: 100 passaggi reali, anche con persone affiancate, e il risultato della telecamera confrontato con il conteggio fatto a mano.'),
+            ('Conta mezzi', 'Per cantieri, depositi e piazzali. Vedi nell’app il numero di passaggi per direzione. La prova: 50 passaggi reali al varco, nei due sensi.'),
+            ('Avviso fuori orario', 'Per magazzini e sedi chiuse di notte. Ricevi un avviso quando una persona o un veicolo supera la linea negli orari che scegli tu. La prova: passaggi concordati, di giorno e di notte, per regolare la linea e ridurre i falsi allarmi.')]},
  'linguette': {'chip': 'A cosa serve', 'tit': 'La stessa telecamera, lavori diversi.', 'sotto': 'Cambia la domanda, non l’impianto.', 'voci': [
   {'nome': 'Negozi', 'chip': 'Negozi e cooperative', 'h': 'Quando serve una persona in più?', 'p': 'Il numero degli ingressi ti aiuta a decidere i turni e a capire se una promozione ha portato gente.', 'img': P('unifi-g6-dome'), 'bh': 'Una linea sulla porta', 'bp': 'Conta le entrate e le uscite.'},
   {'nome': 'Cantieri', 'chip': 'Cantieri e depositi', 'h': 'Quanti camion sono entrati oggi?', 'p': 'Il conteggio dei passaggi al varco, e un avviso se qualcuno entra quando il cantiere è chiuso.', 'img': P('unifi-g6-bullet'), 'bh': 'Anche senza fibra', 'bp': 'Con una linea mobile e un router nostro.'},
