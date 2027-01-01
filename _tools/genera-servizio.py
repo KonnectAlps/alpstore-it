@@ -171,6 +171,8 @@ def costruisci(p):
     q = [f'<link rel="stylesheet" href="/assets/ka-stile.css"><main id="app" class="ks" style="--acc:{p["acc"]}">', apertura(p), marq(p['marq']) if p.get('marq') else loghi(p['loghi'])]
     q.append(lista2(p['lista'])) if p.get('lista') else None
     q.append(palco(p['palco'])) if p.get('palco') else None
+    if p.get('demo'):  # blocco già pronto (es. dimostrazione interattiva)
+        q.append(p['demo'].strip())
     q.append('<div class="chiaro">')
     for k, f in [('distingue', distingue), ('kit', kit), ('righe', righe), ('prezzi', prezzi), ('giostra', giostra), ('linguette', linguette), ('grafico', grafico), ('coppia', coppia), ('confronto', confronto), ('metodo', metodo), ('vprod', vprod), ('domande', domande), ('finali', finali)]:
         if p.get(k):
@@ -197,6 +199,26 @@ def main():
         base = _re.sub(r'(<meta property="og:url" content=")[^"]*', lambda x: x.group(1) + u, base)
         base = _re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + __import__('json').dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': m['title'], 'description': m['desc'], 'url': u, 'inLanguage': 'it-IT', 'publisher': {'@type': 'Organization', 'name': 'KonnectAlps S.r.l.', 'url': 'https://alpstore.it/'}}, ensure_ascii=False) + '</script>', base, count=1, flags=_re.S)
         os.makedirs(os.path.join(ROOT, os.path.dirname(rel)), exist_ok=True)
+    if p.get('titolo'):  # pagina esistente che cambia titolo, descrizione e domande per i motori di ricerca
+        import re
+        t, d = e(p['titolo']), e(p['desc'])
+        base = re.sub(r'<title>.*?</title>', lambda _: f'<title>{t}</title>', base, count=1, flags=re.S)
+        for k, v in (('name="description"', d), ('property="og:description"', d), ('name="twitter:description"', d), ('property="og:title"', t), ('name="twitter:title"', t)):
+            base = re.sub(rf'(<meta {k} content=")[^"]*', lambda m: m.group(1) + v, base)
+        pulito = lambda x: H.unescape(re.sub(r'<[^>]+>', '', x))
+        faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': pulito(r_)}} for q, r_ in p['domande']['voci']]}
+
+        def dati(m):
+            try:
+                j = json.loads(m.group(1))
+            except ValueError:
+                return m.group(0)
+            if j.get('@type') == 'FAQPage':
+                j = faq
+            elif j.get('@type') == 'Service':
+                j['name'], j['description'] = p['titolo'].split(' · ')[0], p['desc']
+            return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + '</script>'
+        base = re.sub(r'<script type="application/ld\+json">(.*?)</script>', dati, base, flags=re.S)
     a = base.index('<main'); b = base.index('</main>') + 7
     out = base[:a] + costruisci(p) + base[b:]
     open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(out)

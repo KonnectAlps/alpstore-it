@@ -45,6 +45,7 @@ PAGINA = {
   ('Le telecamere riconoscono i volti?', 'No. Riconoscono persone e veicoli e leggono le targhe, per esempio per aprire una sbarra. Il riconoscimento facciale per identificare le persone non lo usiamo: in Italia è fortemente limitato dalla normativa privacy.'),
   ('Le immagini finiscono nel cloud?', 'No: i video restano sul registratore nella tua sede. Il cloud Ubiquiti serve per l’accesso da lontano e per gli aggiornamenti, con un collegamento cifrato, non per conservare i video.'),
   ('Cosa serve prima della consegna?', 'Il contratto firmato e i documenti privacy: cartelli, informativa e, se si possono riprendere lavoratori, l’accordo sindacale o l’autorizzazione dell’Ispettorato.'),
+  ('Mi serve solo un conteggio: ingressi o mezzi.', 'Allora parti da qui: <a href="/settori/telecamere/">telecamere che contano</a>. Facciamo una prova sul tuo ingresso prima di installare.'),
   ('Fisse o motorizzate?', 'Spesso bastano due telecamere fisse, messe nel punto giusto. Dove l’area è ampia ne aggiungiamo una motorizzata che segue il movimento.'),
   ('E dove non c’è la fibra?', 'Colleghiamo tutto con un router 5G e la nostra <a href="/5g/">Connessione 5G</a>.')]},
  'finali': [
