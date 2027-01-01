@@ -47,6 +47,24 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/(privacy|documenti|condizioni-sim|condizioni-generali)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/(privacy|documenti|condizioni-sim|condizioni-generali)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ]
 }
