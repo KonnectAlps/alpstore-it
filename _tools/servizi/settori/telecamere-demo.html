@@ -22,7 +22,7 @@
 <path class="li" d="M400 150V330" stroke="#ff9799" stroke-width="6" stroke-dasharray="14 10"/></svg></div>
 <div class="pn"><div class="nn"><div><span>Entrati</span><b id="conta-e">0</b></div><div><span>Usciti</span><b id="conta-u">0</b></div></div>
 <div class="bb"><button type="button" class="pr" data-v="e">Fai entrare</button><button type="button" data-v="u">Fai uscire</button><button type="button" id="conta-n" aria-pressed="false">Simula la chiusura</button></div>
-<p class="sg" id="conta-s" role="status">Premi «Fai entrare» e guarda la linea.</p><p class="mu" style="font-size:14px;color:#a5aaa7;margin-top:auto">Disegnata da noi per farti capire l’idea. Il tuo ingresso lo proviamo dal vero.</p></div></div></div>
+<p class="sg" id="conta-s" role="status">Premi «Fai entrare» e guarda la linea.</p><p class="mu" style="font-size:14px;color:#a5aaa7;margin-top:auto">Disegnata da noi per farti capire l’idea.</p></div></div></div>
 <script>(function(){var r=document.getElementById('conta'),m=document.getElementById('conta-m'),v=document.getElementById('conta-v'),s=document.getElementById('conta-s'),n=document.getElementById('conta-n'),c={e:0,u:0},occ=false,ch=false,rid=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function pos(x,y,sub){if(sub)m.style.transition='none';m.style.transform='translate('+x+'px,'+y+'px)';if(sub){m.getBoundingClientRect();m.style.transition=''}}
 function passa(d){if(occ)return;occ=true;var a=d==='e';v.setAttribute('transform',a?'':'translate(150 0) scale(-1 1)');pos(a?-190:830,a?246:160,true);m.classList.add('vis');requestAnimationFrame(function(){pos(a?830:-190,a?246:160)});
