@@ -34,7 +34,7 @@ PAGINA = {
  'confronto': {'chip': 'Con onestà', 'tit': 'Cosa fa bene e cosa no.', 'sotto': 'Un conteggio sbagliato è peggio di nessun conteggio. Ecco cosa è semplice e cosa va studiato caso per caso.', 'noi': 'Funziona bene', 'loro': 'Va studiato',
   'righe': [('Passaggi', 'Una porta o un varco ben definiti', 'Folla fitta, persone che si coprono a vicenda'),
             ('Luce', 'Luce regolare, linea ben visibile', 'Controluce forte e riflessi'),
-            ('Dato', 'Entrate e uscite da una linea', 'Code, posti liberi e capi di bestiame: solo su progetto'),
+            ('Dato', 'Entrate e uscite da una linea', 'Code, posti liberi e capi di bestiame: da valutare su progetto'),
             ('Persone', 'Quanti passaggi', 'Chi sono: il riconoscimento dei volti non lo usiamo')]},
  'metodo': {'chip': 'Come lavoriamo', 'tit': 'Dalla domanda all’impianto acceso.', 'passi': [
   ('1', 'Una domanda', 'Cosa vuoi sapere, e cosa farai con quel numero.'),
