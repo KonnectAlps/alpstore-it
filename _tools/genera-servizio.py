@@ -45,7 +45,7 @@ def apertura(p):
 <span class="chipa" data-su>{p["chip"]}</span>
 <div style="display:grid;gap:28px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
 <h1 data-su>{p["h1"]}</h1>
-<div data-su="2"><p class="lead" style="max-width:48ch">{p["lead"]}</p><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">{btn("Progetta la tua soluzione", "/configuratore/")}{b2}</p></div></div>
+<div data-su="2"><p class="lead" style="max-width:48ch">{p["lead"]}</p><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">{btn(*p.get("cta1", ("Progetta la tua soluzione", "/configuratore/")))}{b2}</p></div></div>
 {sotto}</div></section>'''
 
 
